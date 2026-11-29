@@ -1,4 +1,4 @@
-# KALIA future adaptations — concept roadmap (2030–2075)
+# KALIA future adaptations — concept roadmap (2030–2080)
 
 Status: **concept-only, 2026-11-29.** No module in this document is integrated
 into KALIA. `model.py`, `train.py`, the 150M weights, configs and checkpoints
@@ -29,6 +29,7 @@ pre-registered experiment.
 | **2060** | Sleep-cycle consolidation | dedup near-identical memories, merge values, keep most-used | concept |
 | **2065** | Federated memory governance | provenance, sensitivity/access control, local-only shards, audit trail | concept |
 | **2070** | Memory consensus / provenance federation | N fabrics agree on facts without a central server; quorum, trust, conflict retention, audit | concept |
+| **2075** | Self-healing cognition | detect contradictions and stale facts; re-derive with tools/verifier; quarantine, repair, audit | concept |
 
 ## What each era contributes
 
@@ -40,6 +41,7 @@ pre-registered experiment.
 - **2060 fabric** gives it namespaces, sync and consolidation.
 - **2065 governance** gives it provenance, access control and audit.
 - **2070 consensus** gives it agreement without a central server.
+- **2075 self-healing** gives it repair without retraining.
 
 ## 2065 prediction for a 150M model
 
@@ -88,6 +90,22 @@ fabric**:
 - on narrow tasks, roughly **2040-frontier** capability;
 - still not AGI, still far below the 2070 frontier.
 
+## 2075 feature: self-healing cognition
+
+Concept:
+
+- build a **contradiction graph** across memories, provenance and confidence;
+- detect stale, conflicting or unsupported facts;
+- re-derive the answer with a tool, verifier, or another fabric;
+- **quarantine** a bad memory instead of deleting it silently;
+- repair by replacement, merge, or a disputed record;
+- every repair is logged and reversible;
+- the 150M controller orchestrates the loop: detect → re-derive → quarantine →
+  repair → audit.
+
+The model no longer just retrieves; it notices when its memory is wrong and
+repairs it without retraining the base.
+
 ## 2075 prediction for a 150M model
 
 By 2075, a 150M model is a **self-healing cognitive primitive in a
@@ -103,11 +121,28 @@ consensus-based planetary fabric**:
 - on narrow tasks, roughly **2050-frontier** capability;
 - still not AGI, still far below the 2075 frontier.
 
+## 2080 prediction for a 150M model
+
+By 2080, a 150M model is a **self-healing cognitive primitive in a
+consensus-based planetary fabric**:
+
+- effectively unbounded context through hierarchical, federated memory;
+- zettabyte-scale shared memory with signed provenance, quorum and dispute logs;
+- lifelong learning, consolidation, deliberate forgetting and self-repair;
+- native text/image/audio/video/action/touch;
+- tools, verifier, world model and autonomous repair loops;
+- runs in infrastructure, homes, vehicles, robots, glasses, implants;
+- 2-bit/4-bit, ambient energy, 100+ tok/s;
+- on narrow tasks, roughly **2060-frontier** capability;
+- still not AGI, still far below the 2080 frontier.
+
 One line:
 
 > **2026: a model in a chat box. 2065: a self-governing cognitive cell.
 > 2070: a cognitive primitive in a self-governing planetary fabric. 2075: a
-> self-healing cognitive primitive in a consensus-based planetary fabric.**
+> self-healing cognitive primitive in a consensus-based planetary fabric.
+> 2080: a self-healing cognitive primitive in a consensus-based planetary
+> fabric, with autonomous repair.**
 
 ## Status
 
