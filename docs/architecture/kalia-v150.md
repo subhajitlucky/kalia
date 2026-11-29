@@ -453,8 +453,9 @@ No release if any gate fails. A negative result is logged, not tuned away.
 
 ## 13. Future adaptations
 
-The 2030–2055 adaptation roadmap is in
-`docs/architecture/kalia-future-adaptations.md`. The first implemented module
-is the 2055 persistent memory adapter in `memory_adapter.py`: frozen base,
-write/read/forget memory, zero-init read gate. It is a capability module, not
-a replacement for the base checkpoint.
+The 2030–2065 adaptation roadmap is in
+`docs/architecture/kalia-future-adaptations.md`. The first implemented modules
+are the 2055 persistent memory adapter and the 2060 multi-namespace memory
+fabric in `memory_adapter.py`: frozen base, write/read/forget memory, zero-init
+read gate, cross-device sync and dedup. They are capability modules, not a
+replacement for the base checkpoint.

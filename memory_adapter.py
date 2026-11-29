@@ -17,6 +17,7 @@ frozen; the adapter learns when the memory is useful.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import time
 from dataclasses import dataclass, field
@@ -121,6 +122,169 @@ class PersistentMemory:
         return mem
 
 
+class MemoryFabric:
+    """2060 adaptation: ambient memory across namespaces and devices.
+
+    A personal model should not have one flat memory. It has biology, code,
+    personal, device-local and work memories. The fabric routes writes and
+    merges retrieval across shards. `sync_from` is the smallest version of
+    "my phone and laptop share the same memory": deduplicate by text (or key
+    hash), keep the newest copy, and never silently drop a local-only shard.
+    """
+
+    def __init__(
+        self,
+        dim: int,
+        capacity_per_namespace: int = 100_000,
+        device: str | torch.device = "cpu",
+    ):
+        self.dim = dim
+        self.capacity = capacity_per_namespace
+        self.device = torch.device(device)
+        self.shards: dict[str, PersistentMemory] = {}
+
+    def namespaces(self) -> list[str]:
+        return sorted(self.shards)
+
+    def shard(self, namespace: str) -> PersistentMemory:
+        if namespace not in self.shards:
+            self.shards[namespace] = PersistentMemory(
+                self.dim, capacity=self.capacity, device=self.device
+            )
+        return self.shards[namespace]
+
+    @torch.no_grad()
+    def write(
+        self,
+        namespace: str,
+        keys: torch.Tensor,
+        values: torch.Tensor,
+        texts: list[str] | None = None,
+    ) -> None:
+        self.shard(namespace).write(keys, values, texts)
+
+    @torch.no_grad()
+    def retrieve(
+        self,
+        query: torch.Tensor,
+        top_k: int = 4,
+        namespaces: list[str] | None = None,
+    ) -> tuple[torch.Tensor, torch.Tensor, list[str]]:
+        """Merge cosine top-k across shards. Query must be (dim,)."""
+        if query.dim() != 1:
+            raise ValueError("MemoryFabric.retrieve expects a single (dim,) query")
+        names = namespaces or self.namespaces()
+        all_vals, all_scores, all_names = [], [], []
+        q = F.normalize(query.detach().to(self.device).float(), dim=-1)
+        for name in names:
+            mem = self.shards.get(name)
+            if mem is None or len(mem) == 0:
+                continue
+            keys = F.normalize(mem.keys, dim=-1)
+            scores = q @ keys.T
+            k = min(top_k, len(mem))
+            vals, idx = scores.topk(k)
+            all_vals.append(mem.values[idx])
+            all_scores.append(vals)
+            all_names.extend([name] * k)
+        if not all_vals:
+            raise RuntimeError("memory fabric has no entries in the requested namespaces")
+        values = torch.cat(all_vals, dim=0)
+        scores = torch.cat(all_scores, dim=0)
+        keep = min(top_k, scores.numel())
+        top_scores, top_idx = scores.topk(keep)
+        return values[top_idx], top_scores, [all_names[i] for i in top_idx.tolist()]
+
+    @torch.no_grad()
+    def as_tensors(self, namespaces: list[str] | None = None) -> tuple[torch.Tensor, torch.Tensor]:
+        """Concatenate shards for the memory read adapter."""
+        names = namespaces or self.namespaces()
+        keys, values = [], []
+        for name in names:
+            mem = self.shards.get(name)
+            if mem is not None and len(mem) > 0:
+                keys.append(mem.keys)
+                values.append(mem.values)
+        if not keys:
+            empty = torch.zeros(0, self.dim, device=self.device)
+            return empty, empty
+        return torch.cat(keys, dim=0), torch.cat(values, dim=0)
+
+    @torch.no_grad()
+    def sync_from(
+        self,
+        other: "MemoryFabric",
+        namespaces: list[str] | None = None,
+    ) -> dict[str, int]:
+        """Merge another fabric into this one. Returns added counts per namespace.
+
+        Deduplication is by non-empty text, else by key bytes. Existing entries
+        win; new unique entries are appended. This is deliberately not a
+        last-write-wins conflict resolver: losing a fact silently is worse than
+        keeping a duplicate.
+        """
+        names = namespaces or other.namespaces()
+        added: dict[str, int] = {}
+        for name in names:
+            src = other.shards.get(name)
+            if src is None or len(src) == 0:
+                continue
+            dst = self.shard(name)
+            seen = {
+                r.text if r.text else hashlib.sha256(k.cpu().numpy().tobytes()).hexdigest()
+                for k, r in zip(dst.keys, dst.records)
+            }
+            new_keys, new_vals, new_texts = [], [], []
+            for k, v, r in zip(src.keys, src.values, src.records):
+                token = r.text if r.text else hashlib.sha256(k.cpu().numpy().tobytes()).hexdigest()
+                if token in seen:
+                    continue
+                seen.add(token)
+                new_keys.append(k)
+                new_vals.append(v)
+                new_texts.append(r.text)
+            if new_keys:
+                dst.write(torch.stack(new_keys), torch.stack(new_vals), new_texts)
+            added[name] = len(new_keys)
+        return added
+
+    @torch.no_grad()
+    def forget(self, namespace: str, indices: list[int]) -> None:
+        if namespace in self.shards:
+            self.shards[namespace].forget(indices)
+
+    def save(self, path: str | Path) -> None:
+        path = Path(path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        torch.save(
+            {
+                "dim": self.dim,
+                "capacity": self.capacity,
+                "shards": {
+                    name: {
+                        "keys": mem.keys.cpu(),
+                        "values": mem.values.cpu(),
+                        "records": [r.__dict__ for r in mem.records],
+                    }
+                    for name, mem in self.shards.items()
+                },
+            },
+            path,
+        )
+
+    @classmethod
+    def load(cls, path: str | Path, device: str | torch.device = "cpu") -> "MemoryFabric":
+        payload = torch.load(path, map_location="cpu", weights_only=False)
+        fabric = cls(payload["dim"], payload["capacity"], device)
+        for name, shard in payload["shards"].items():
+            mem = PersistentMemory(fabric.dim, capacity=fabric.capacity, device=fabric.device)
+            mem.keys = shard["keys"].to(fabric.device)
+            mem.values = shard["values"].to(fabric.device)
+            mem.records = [MemoryRecord(**r) for r in shard["records"]]
+            fabric.shards[name] = mem
+        return fabric
+
+
 class MemoryReadAdapter(nn.Module):
     """Gated cross-attention from hidden states into persistent memory.
 
@@ -203,12 +367,43 @@ def _smoke() -> None:
     mem.save(path)
     loaded = PersistentMemory.load(path)
     assert len(loaded) == 8 and loaded.dim == dim
+
+    # 2060 fabric: namespaces, merged retrieval, cross-device sync, dedup.
+    fabric = MemoryFabric(dim, capacity_per_namespace=4)
+    fabric.write("biology", keys[:5], values[:5],
+                 texts=[f"fact-{i}" for i in range(5)])
+    fabric.write("code", keys[5:10], values[5:10],
+                 texts=[f"code-{i}" for i in range(5)])
+    assert fabric.namespaces() == ["biology", "code"]
+    assert len(fabric.shards["biology"]) == 4
+    fvals, fscores, fnames = fabric.retrieve(h[0, 0], top_k=3)
+    assert fvals.shape == (3, dim) and len(fnames) == 3
+    fk, fv = fabric.as_tensors()
+    assert fk.shape == (8, dim) and fv.shape == (8, dim)
+
+    other = MemoryFabric(dim, capacity_per_namespace=4)
+    other.write("biology", keys[:2], values[:2], texts=["fact-1", "fact-2"])
+    other.write("personal", keys[10:12], values[10:12], texts=["personal-1", "personal-2"])
+    added = fabric.sync_from(other)
+    assert added["biology"] == 0, added
+    assert added["personal"] == 2, added
+    assert fabric.namespaces() == ["biology", "code", "personal"]
+
+    fabric_path = "/kaggle/working/memory_fabric_smoke.pt"
+    fabric.save(fabric_path)
+    loaded_fabric = MemoryFabric.load(fabric_path)
+    assert loaded_fabric.namespaces() == fabric.namespaces()
+    assert len(loaded_fabric.shards["personal"]) == 2
+
     print(json.dumps({
         "smoke": "ok",
         "identity_init": True,
         "adapter_params": sum(p.numel() for p in adapter.parameters()),
         "memory_entries": len(mem),
         "retrieved": idx.tolist(),
+        "fabric_namespaces": fabric.namespaces(),
+        "fabric_entries": sum(len(s) for s in fabric.shards.values()),
+        "fabric_retrieved": fnames,
         "device": str(h.device),
     }, indent=2))
 

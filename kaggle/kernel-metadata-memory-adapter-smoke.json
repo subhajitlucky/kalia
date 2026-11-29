@@ -1,0 +1,16 @@
+{
+  "id": "subhajitlucky/kalia-memory-adapter-smoke",
+  "title": "KALIA memory adapter smoke",
+  "code_file": "memory_adapter.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "machine_shape": "",
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

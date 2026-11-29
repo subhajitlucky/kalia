@@ -1,6 +1,6 @@
-# KALIA future adaptations — 2030 to 2055
+# KALIA future adaptations — 2030 to 2065
 
-Status: **research roadmap, 2026-11-29.** These are principles we can adapt
+Status: **research roadmap, updated 2026-11-29.** These are principles we can adapt
 now, not claims that we can build 2030–2055 technology today. The base model
 stays the 150M; each item is a capability module or a small architecture arm.
 
@@ -23,6 +23,7 @@ We adapt the **principle**, not the scale:
 | **2045** | Model ecosystems | router: 58M/150M + biology retrieval + math tool + code executor | planned | route accuracy; domain gain |
 | **2050** | Lifelong memory | persistent read/write/forget memory, no base retraining | **implemented** `memory_adapter.py` | recall gain; no base regression |
 | **2055** | Personal cognitive kernel | base + memory + tools + verifier as one runtime | **started** | end-to-end task success |
+| **2060** | Ambient memory fabric | multi-namespace memory, cross-device sync, dedup, local-only shards | **implemented** `memory_adapter.py` | sync correctness; no data loss |
 
 ## The 2055 adaptation we implemented
 
@@ -56,6 +57,36 @@ and the adapter learns when memory is useful.
 - It is reversible: the base checkpoint is untouched.
 - It is the foundation for 2030 Engram and 2050 lifelong memory.
 
+## The 2060 adaptation we implemented: `MemoryFabric`
+
+`MemoryFabric` is the smallest version of the 2060 ambient fabric:
+
+- **namespaces** — `biology`, `code`, `personal`, `device:phone`, etc.;
+- **merged retrieval** — top-k across shards, with the namespace attached;
+- **cross-device sync** — `sync_from(other)` merges a second fabric;
+- **dedup** — by non-empty text, else by key hash; existing entries win;
+- **local-only shards** — a namespace can be omitted from sync;
+- **save/load** — the whole fabric persists.
+
+This is how a personal model stops having one flat memory: knowledge is partitioned,
+synced, and audited. The 2060 version would be exabyte-scale; ours is 4–10
+entries in the smoke, 100k+ in a real shard.
+
+### Kaggle CPU smoke: passed
+
+```json
+{
+  "smoke": "ok",
+  "identity_init": true,
+  "adapter_params": 20865,
+  "memory_entries": 8,
+  "fabric_namespaces": ["biology", "code", "personal"],
+  "fabric_entries": 10,
+  "fabric_retrieved": ["biology", "code", "biology"],
+  "device": "cpu"
+}
+```
+
 ## What each earlier era contributes
 
 - **2030 Engram** gives the memory a sparse, hashed lookup table.
@@ -85,10 +116,32 @@ The one-line version:
 > **2026: a model in a chat box. 2055: a personal cognitive kernel. 2060: a
 > cognitive cell in an ambient fabric.**
 
+## 2065 prediction for a 150M model
+
+By 2065, a 150M model is not a product. It is a **cognitive cell** in a
+planetary cognitive fabric:
+
+- 100M+ effective context through hierarchical memory;
+- exabyte-scale personal/global memory, editable and auditable;
+- lifelong learning with consolidation and forgetting;
+- native text/image/audio/video/action/touch;
+- tools, verifier, and a learned world model built in;
+- runs in glasses, implants, robots, vehicles, and everyday objects;
+- 2-bit/4-bit, 100+ tok/s, ambient energy;
+- on narrow tasks, roughly **2035-frontier** capability;
+- still not AGI, and still far below the 2065 frontier.
+
+The one-line version:
+
+> **2026: a model in a chat box. 2055: a personal cognitive kernel.
+> 2060: an ambient memory fabric. 2065: a cognitive cell in a planetary
+> fabric.**
+
 ## Status
 
-- The **2055 memory adapter** is implemented and passed a Kaggle CPU smoke:
-  identity init, 20,865 adapter params, 8-entry FIFO, retrieval, save/load.
-- Next: train the adapter on biology QA after the 150M base finishes.
+- The **2055 memory adapter** and the **2060 memory fabric** are implemented
+  and passed Kaggle CPU smokes.
+- Next: train the adapter on biology QA after the 150M base finishes; then
+  connect the fabric to the router and tool layer.
 - The other rows are research arms, not the public base.
 - Public base remains **v0.3.1** until the 150M clears the 9-task gate.
