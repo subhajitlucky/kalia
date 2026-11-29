@@ -450,3 +450,11 @@ No release if any gate fails. A negative result is logged, not tuned away.
 - L20-Edu-135M, arXiv:2606.22189, 2026 (negative RLVR at 135M).
 - Yang et al., *Gated Delta Networks: Improving Mamba2 with Delta Rule*,
   arXiv:2412.06464, 2024.
+
+## 13. Future adaptations
+
+The 2030–2055 adaptation roadmap is in
+`docs/architecture/kalia-future-adaptations.md`. The first implemented module
+is the 2055 persistent memory adapter in `memory_adapter.py`: frozen base,
+write/read/forget memory, zero-init read gate. It is a capability module, not
+a replacement for the base checkpoint.
