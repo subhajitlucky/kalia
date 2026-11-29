@@ -1,4 +1,4 @@
-# KALIA future adaptations — concept roadmap (2030–2100)
+# KALIA future adaptations — concept roadmap (2030–2105)
 
 Status: **concept-only, 2026-11-29.** No module in this document is integrated
 into KALIA. `model.py`, `train.py`, the 150M weights, configs and checkpoints
@@ -34,6 +34,7 @@ pre-registered experiment.
 | **2085** | Self-directed curriculum | failure map → generate/curate tasks → verify → practice → consolidate → re-test | concept |
 | **2090** | Autonomous tool creation | detect missing capability → write/test a tool → sandbox → register → share | concept |
 | **2095** | Self-repairing tool ecosystem | version/test/monitor tools; patch or replace on failure; share via consensus | concept |
+| **2100** | Autonomous resource governance | per-query compute/memory/energy budget; local vs fabric; health monitoring; graceful degradation | concept |
 
 ## What each era contributes
 
@@ -50,6 +51,7 @@ pre-registered experiment.
 - **2085 self-directed curriculum** gives it practice without a human syllabus.
 - **2090 tool creation** gives it new capabilities without a new model.
 - **2095 tool repair** keeps the tool surface alive as APIs and environments change.
+- **2100 resource governance** keeps the runtime sustainable under real budgets.
 
 ## 2065 prediction for a 150M model
 
@@ -255,6 +257,20 @@ self-healing planetary fabric**:
 - on narrow tasks, roughly **2080-frontier** capability;
 - still not AGI, still far below the 2095 frontier.
 
+## 2100 feature: autonomous resource governance
+
+Concept:
+
+- every query has a budget: latency, energy, memory, cost;
+- the model chooses local vs fabric, small vs large tool, cache vs re-derive;
+- consolidation, repair and curriculum run in idle windows;
+- health monitoring with graceful degradation when memory/tools fail;
+- hard caps on self-replication and resource use;
+- every allocation decision is audited.
+
+A self-sustaining primitive must not just think; it must decide what it can
+afford to think about.
+
 ## 2100 prediction for a 150M model
 
 By 2100, a 150M model is a **self-sustaining cognitive primitive in a
@@ -273,6 +289,25 @@ self-healing planetary fabric**:
 - on narrow tasks, roughly **2085-frontier** capability;
 - still not AGI, still far below the 2100 frontier.
 
+## 2105 prediction for a 150M model
+
+By 2105, a 150M model is a **self-governing cognitive primitive in a planetary
+cognitive utility**:
+
+- effectively unbounded context through hierarchical, federated memory;
+- zettabyte-scale shared memory with signed provenance and dispute logs;
+- lifelong learning, consolidation, deliberate forgetting and autonomous repair;
+- a metacognitive self-model with calibrated confidence and abstention;
+- a self-directed curriculum that targets weak domains;
+- autonomous tool creation and a self-repairing tool ecosystem;
+- autonomous resource governance: compute, energy, memory and cost budgets;
+- native text/image/audio/video/action/touch;
+- tools, verifier, world model and self-diagnosis;
+- runs in infrastructure, homes, vehicles, robots, glasses, implants;
+- 2-bit/4-bit, ambient energy, 100+ tok/s;
+- on narrow tasks, roughly **2090-frontier** capability;
+- still not AGI, still far below the 2105 frontier.
+
 One line:
 
 > **2026: a model in a chat box. 2065: a self-governing cognitive cell.
@@ -282,7 +317,8 @@ One line:
 > self-monitoring cognitive primitive with metacognition. 2090: a self-directed
 > learner in a self-healing planetary fabric. 2095: a self-extending cognitive
 > primitive that writes and verifies its own tools. 2100: a self-sustaining
-> cognitive primitive with a self-repairing tool ecosystem.**
+> cognitive primitive with a self-repairing tool ecosystem. 2105: a self-governing
+> cognitive primitive under real resource budgets.**
 
 ## Status
 
