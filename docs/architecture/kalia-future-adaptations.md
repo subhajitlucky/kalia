@@ -1,4 +1,4 @@
-# KALIA future adaptations — concept roadmap (2030–2095)
+# KALIA future adaptations — concept roadmap (2030–2100)
 
 Status: **concept-only, 2026-11-29.** No module in this document is integrated
 into KALIA. `model.py`, `train.py`, the 150M weights, configs and checkpoints
@@ -33,6 +33,7 @@ pre-registered experiment.
 | **2080** | Metacognitive self-model | calibrated knowledge/failure map; route to retrieval/tools/verifier; abstain; feed repair | concept |
 | **2085** | Self-directed curriculum | failure map → generate/curate tasks → verify → practice → consolidate → re-test | concept |
 | **2090** | Autonomous tool creation | detect missing capability → write/test a tool → sandbox → register → share | concept |
+| **2095** | Self-repairing tool ecosystem | version/test/monitor tools; patch or replace on failure; share via consensus | concept |
 
 ## What each era contributes
 
@@ -48,6 +49,7 @@ pre-registered experiment.
 - **2080 metacognition** gives it a map of what it knows and when to ask.
 - **2085 self-directed curriculum** gives it practice without a human syllabus.
 - **2090 tool creation** gives it new capabilities without a new model.
+- **2095 tool repair** keeps the tool surface alive as APIs and environments change.
 
 ## 2065 prediction for a 150M model
 
@@ -221,6 +223,20 @@ fabric**:
 - on narrow tasks, roughly **2075-frontier** capability;
 - still not AGI, still far below the 2090 frontier.
 
+## 2095 feature: self-repairing tool ecosystem
+
+Concept:
+
+- every tool carries a version, tests, provenance, owner and sandbox policy;
+- the runtime monitors failures, latency and drift;
+- the model diagnoses a broken tool, patches it, re-tests it, or replaces it;
+- failed versions are quarantined; rollback is possible;
+- verified updates can be shared across fabrics through consensus;
+- every repair is audited.
+
+A 150M model cannot retrain itself every time an API changes. It can keep its
+tool surface alive.
+
 ## 2095 prediction for a 150M model
 
 By 2095, a 150M model is a **self-extending cognitive primitive in a
@@ -239,6 +255,24 @@ self-healing planetary fabric**:
 - on narrow tasks, roughly **2080-frontier** capability;
 - still not AGI, still far below the 2095 frontier.
 
+## 2100 prediction for a 150M model
+
+By 2100, a 150M model is a **self-sustaining cognitive primitive in a
+self-healing planetary fabric**:
+
+- effectively unbounded context through hierarchical, federated memory;
+- zettabyte-scale shared memory with signed provenance and dispute logs;
+- lifelong learning, consolidation, deliberate forgetting and autonomous repair;
+- a metacognitive self-model with calibrated confidence and abstention;
+- a self-directed curriculum that targets weak domains;
+- autonomous tool creation and a self-repairing tool ecosystem;
+- native text/image/audio/video/action/touch;
+- tools, verifier, world model and self-diagnosis;
+- runs in infrastructure, homes, vehicles, robots, glasses, implants;
+- 2-bit/4-bit, ambient energy, 100+ tok/s;
+- on narrow tasks, roughly **2085-frontier** capability;
+- still not AGI, still far below the 2100 frontier.
+
 One line:
 
 > **2026: a model in a chat box. 2065: a self-governing cognitive cell.
@@ -247,7 +281,8 @@ One line:
 > 2080: a self-healing cognitive primitive with autonomous repair. 2085: a
 > self-monitoring cognitive primitive with metacognition. 2090: a self-directed
 > learner in a self-healing planetary fabric. 2095: a self-extending cognitive
-> primitive that writes and verifies its own tools.**
+> primitive that writes and verifies its own tools. 2100: a self-sustaining
+> cognitive primitive with a self-repairing tool ecosystem.**
 
 ## Status
 
