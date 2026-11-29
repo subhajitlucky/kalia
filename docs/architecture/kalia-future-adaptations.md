@@ -24,6 +24,7 @@ We adapt the **principle**, not the scale:
 | **2050** | Lifelong memory | persistent read/write/forget memory, no base retraining | **implemented** `memory_adapter.py` | recall gain; no base regression |
 | **2055** | Personal cognitive kernel | base + memory + tools + verifier as one runtime | **started** | end-to-end task success |
 | **2060** | Ambient memory fabric | multi-namespace memory, cross-device sync, dedup, local-only shards | **implemented** `memory_adapter.py` | sync correctness; no data loss |
+| **2060** | Sleep-cycle consolidation | dedup near-identical memories, merge values, keep most-used | **implemented** `MemoryFabric.consolidate` | merged count; no data loss |
 
 ## The 2055 adaptation we implemented
 
@@ -87,6 +88,22 @@ entries in the smoke, 100k+ in a real shard.
 }
 ```
 
+### 2060 feature: consolidation (sleep cycle)
+
+`MemoryFabric.consolidate` is the smallest version of a sleep cycle:
+
+- replay the namespace;
+- merge near-identical keys (`similarity=0.98` default);
+- average their values;
+- keep the most-used entries when capacity is tight;
+- never invent a summary.
+
+Kaggle CPU smoke:
+
+```json
+"consolidated": {"before": 8, "after": 6, "merged": 2, "dropped": 0}
+```
+
 ## What each earlier era contributes
 
 - **2030 Engram** gives the memory a sparse, hashed lookup table.
@@ -123,7 +140,8 @@ planetary cognitive fabric:
 
 - 100M+ effective context through hierarchical memory;
 - exabyte-scale personal/global memory, editable and auditable;
-- lifelong learning with consolidation and forgetting;
+- lifelong learning with sleep-cycle consolidation and forgetting;
+- memory governance: provenance, access control, local-only shards;
 - native text/image/audio/video/action/touch;
 - tools, verifier, and a learned world model built in;
 - runs in glasses, implants, robots, vehicles, and everyday objects;
@@ -139,8 +157,8 @@ The one-line version:
 
 ## Status
 
-- The **2055 memory adapter** and the **2060 memory fabric** are implemented
-  and passed Kaggle CPU smokes.
+- The **2055 memory adapter**, **2060 memory fabric** and **2060 sleep-cycle
+  consolidation** are implemented and passed Kaggle CPU smokes.
 - Next: train the adapter on biology QA after the 150M base finishes; then
   connect the fabric to the router and tool layer.
 - The other rows are research arms, not the public base.

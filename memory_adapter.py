@@ -249,6 +249,66 @@ class MemoryFabric:
         return added
 
     @torch.no_grad()
+    def consolidate(
+        self,
+        namespace: str,
+        similarity: float = 0.98,
+        min_usage: int = 0,
+        max_entries: int | None = None,
+    ) -> dict[str, int]:
+        """2060 sleep cycle: dedup near-identical memories, merge values, keep the useful.
+
+        This is deliberately conservative: it only merges entries whose keys are
+        nearly identical, averages their values, and never invents a summary.
+        A real 2060 consolidator would summarize; ours is auditable.
+        """
+        mem = self.shards.get(namespace)
+        if mem is None or len(mem) == 0:
+            return {"before": 0, "after": 0, "merged": 0, "dropped": 0}
+        if not 0.0 < similarity <= 1.0:
+            raise ValueError("similarity must be in (0, 1]")
+        keys = F.normalize(mem.keys, dim=-1)
+        keep: list[int] = []
+        merged = 0
+        dropped = 0
+        for i in range(len(mem)):
+            if mem.records[i].usage < min_usage:
+                dropped += 1
+                continue
+            duplicate = None
+            for j in keep:
+                if float(keys[i] @ keys[j]) >= similarity:
+                    duplicate = j
+                    break
+            if duplicate is None:
+                keep.append(i)
+                continue
+            mem.values[duplicate] = (mem.values[duplicate] + mem.values[i]) / 2
+            mem.records[duplicate].usage += mem.records[i].usage
+            mem.records[duplicate].timestamp = max(
+                mem.records[duplicate].timestamp, mem.records[i].timestamp
+            )
+            merged += 1
+        if max_entries is not None and len(keep) > max_entries:
+            keep = sorted(
+                keep,
+                key=lambda i: (mem.records[i].usage, mem.records[i].timestamp),
+                reverse=True,
+            )[:max_entries]
+        before = len(mem)
+        keep_t = torch.tensor(keep, dtype=torch.long, device=mem.keys.device)
+        mem.keys = mem.keys[keep_t]
+        mem.values = mem.values[keep_t]
+        mem.records = [mem.records[i] for i in keep]
+        after = len(mem)
+        return {
+            "before": before,
+            "after": after,
+            "merged": merged,
+            "dropped": before - after - merged,
+        }
+
+    @torch.no_grad()
     def forget(self, namespace: str, indices: list[int]) -> None:
         if namespace in self.shards:
             self.shards[namespace].forget(indices)
@@ -395,6 +455,15 @@ def _smoke() -> None:
     assert loaded_fabric.namespaces() == fabric.namespaces()
     assert len(loaded_fabric.shards["personal"]) == 2
 
+    # 2060 sleep cycle: near-identical keys merge, values average, count drops.
+    cons = MemoryFabric(dim, capacity_per_namespace=16)
+    cons.write("bio", keys[:6], values[:6], texts=[f"bio-{i}" for i in range(6)])
+    cons.write("bio", keys[:2] + 0.0001, values[:2], texts=["dupe-0", "dupe-1"])
+    report = cons.consolidate("bio", similarity=0.99)
+    assert report["merged"] == 2, report
+    assert report["after"] == 6, report
+    assert len(cons.shards["bio"]) == 6
+
     print(json.dumps({
         "smoke": "ok",
         "identity_init": True,
@@ -404,6 +473,7 @@ def _smoke() -> None:
         "fabric_namespaces": fabric.namespaces(),
         "fabric_entries": sum(len(s) for s in fabric.shards.values()),
         "fabric_retrieved": fnames,
+        "consolidated": report,
         "device": str(h.device),
     }, indent=2))
 
