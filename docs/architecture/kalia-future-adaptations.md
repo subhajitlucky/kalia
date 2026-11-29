@@ -1,4 +1,4 @@
-# KALIA future adaptations — concept roadmap (2030–2080)
+# KALIA future adaptations — concept roadmap (2030–2085)
 
 Status: **concept-only, 2026-11-29.** No module in this document is integrated
 into KALIA. `model.py`, `train.py`, the 150M weights, configs and checkpoints
@@ -30,6 +30,7 @@ pre-registered experiment.
 | **2065** | Federated memory governance | provenance, sensitivity/access control, local-only shards, audit trail | concept |
 | **2070** | Memory consensus / provenance federation | N fabrics agree on facts without a central server; quorum, trust, conflict retention, audit | concept |
 | **2075** | Self-healing cognition | detect contradictions and stale facts; re-derive with tools/verifier; quarantine, repair, audit | concept |
+| **2080** | Metacognitive self-model | calibrated knowledge/failure map; route to retrieval/tools/verifier; abstain; feed repair | concept |
 
 ## What each era contributes
 
@@ -42,6 +43,7 @@ pre-registered experiment.
 - **2065 governance** gives it provenance, access control and audit.
 - **2070 consensus** gives it agreement without a central server.
 - **2075 self-healing** gives it repair without retraining.
+- **2080 metacognition** gives it a map of what it knows and when to ask.
 
 ## 2065 prediction for a 150M model
 
@@ -121,6 +123,22 @@ consensus-based planetary fabric**:
 - on narrow tasks, roughly **2050-frontier** capability;
 - still not AGI, still far below the 2075 frontier.
 
+## 2080 feature: metacognitive self-model
+
+Concept:
+
+- a **per-domain knowledge map** with calibrated confidence;
+- a **failure predictor**: will this query need retrieval, a tool, a verifier,
+  or abstention?
+- a routing policy to memory, tools, another fabric, or a human;
+- an abstention policy: say "I don't know" instead of hallucinating;
+- feeds the self-repair loop and the audit log;
+- explicitly **not consciousness** — it is a learned uncertainty and routing
+  model, not a self-aware entity.
+
+A 150M model cannot know everything. Metacognition lets it know **what it does
+not know**, which is often more valuable than another parameter.
+
 ## 2080 prediction for a 150M model
 
 By 2080, a 150M model is a **self-healing cognitive primitive in a
@@ -136,13 +154,30 @@ consensus-based planetary fabric**:
 - on narrow tasks, roughly **2060-frontier** capability;
 - still not AGI, still far below the 2080 frontier.
 
+## 2085 prediction for a 150M model
+
+By 2085, a 150M model is a **self-monitoring cognitive primitive in a
+self-healing planetary fabric**:
+
+- effectively unbounded context through hierarchical, federated memory;
+- zettabyte-scale shared memory with signed provenance and dispute logs;
+- lifelong learning, consolidation, deliberate forgetting and autonomous repair;
+- a metacognitive self-model: calibrated confidence, failure prediction,
+  abstention and routing;
+- native text/image/audio/video/action/touch;
+- tools, verifier, world model and self-diagnosis;
+- runs in infrastructure, homes, vehicles, robots, glasses, implants;
+- 2-bit/4-bit, ambient energy, 100+ tok/s;
+- on narrow tasks, roughly **2070-frontier** capability;
+- still not AGI, still far below the 2085 frontier.
+
 One line:
 
 > **2026: a model in a chat box. 2065: a self-governing cognitive cell.
 > 2070: a cognitive primitive in a self-governing planetary fabric. 2075: a
 > self-healing cognitive primitive in a consensus-based planetary fabric.
-> 2080: a self-healing cognitive primitive in a consensus-based planetary
-> fabric, with autonomous repair.**
+> 2080: a self-healing cognitive primitive with autonomous repair. 2085: a
+> self-monitoring cognitive primitive with metacognition.**
 
 ## Status
 
