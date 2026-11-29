@@ -1,4 +1,4 @@
-# KALIA future adaptations — concept roadmap
+# KALIA future adaptations — concept roadmap (2030–2075)
 
 Status: **concept-only, 2026-11-29.** No module in this document is integrated
 into KALIA. `model.py`, `train.py`, the 150M weights, configs and checkpoints
@@ -28,6 +28,7 @@ pre-registered experiment.
 | **2060** | Ambient memory fabric | multi-namespace memory, cross-device sync, dedup, local-only shards | concept |
 | **2060** | Sleep-cycle consolidation | dedup near-identical memories, merge values, keep most-used | concept |
 | **2065** | Federated memory governance | provenance, sensitivity/access control, local-only shards, audit trail | concept |
+| **2070** | Memory consensus / provenance federation | N fabrics agree on facts without a central server; quorum, trust, conflict retention, audit | concept |
 
 ## What each era contributes
 
@@ -38,6 +39,7 @@ pre-registered experiment.
 - **2050 lifelong memory** gives it write/forget and personalization.
 - **2060 fabric** gives it namespaces, sync and consolidation.
 - **2065 governance** gives it provenance, access control and audit.
+- **2070 consensus** gives it agreement without a central server.
 
 ## 2065 prediction for a 150M model
 
@@ -55,6 +57,22 @@ fabric**:
 - on narrow tasks, roughly **2035-frontier** capability;
 - still not AGI, still far below the 2065 frontier.
 
+## 2070 feature: memory consensus / provenance federation
+
+Concept:
+
+- every memory entry carries a signed content hash, provenance, timestamp and
+  confidence;
+- a query fans out to N fabrics — phone, home, lab, organization;
+- responses merge by trust-weighted quorum;
+- conflicts are retained as **disputed**, not silently overwritten;
+- local-only entries never leave the device;
+- every agreement and dispute is audited.
+
+A 150M model can then use knowledge from many fabrics without a central
+database and without silently accepting a wrong fact. The model does not decide
+truth alone; the federation exposes provenance and disagreement.
+
 ## 2070 prediction for a 150M model
 
 By 2070, a 150M model is a **cognitive primitive in a self-governing planetary
@@ -70,10 +88,26 @@ fabric**:
 - on narrow tasks, roughly **2040-frontier** capability;
 - still not AGI, still far below the 2070 frontier.
 
+## 2075 prediction for a 150M model
+
+By 2075, a 150M model is a **self-healing cognitive primitive in a
+consensus-based planetary fabric**:
+
+- 10B+ effective context through hierarchical, federated memory;
+- exabyte-scale shared memory with signed provenance, quorum and dispute logs;
+- lifelong learning, consolidation and deliberate forgetting;
+- native text/image/audio/video/action/touch;
+- tools, verifier, world model and self-repair loops;
+- runs in infrastructure, homes, vehicles, robots, glasses, implants;
+- 2-bit/4-bit, ambient energy, 100+ tok/s;
+- on narrow tasks, roughly **2050-frontier** capability;
+- still not AGI, still far below the 2075 frontier.
+
 One line:
 
 > **2026: a model in a chat box. 2065: a self-governing cognitive cell.
-> 2070: a cognitive primitive in a self-governing planetary fabric.**
+> 2070: a cognitive primitive in a self-governing planetary fabric. 2075: a
+> self-healing cognitive primitive in a consensus-based planetary fabric.**
 
 ## Status
 
