@@ -1,4 +1,4 @@
-# KALIA future adaptations — 2030 to 2065
+# KALIA future adaptations — 2030 to 2070
 
 Status: **research roadmap, updated 2026-11-29.** These are principles we can adapt
 now, not claims that we can build 2030–2055 technology today. The base model
@@ -25,6 +25,7 @@ We adapt the **principle**, not the scale:
 | **2055** | Personal cognitive kernel | base + memory + tools + verifier as one runtime | **started** | end-to-end task success |
 | **2060** | Ambient memory fabric | multi-namespace memory, cross-device sync, dedup, local-only shards | **implemented** `memory_adapter.py` | sync correctness; no data loss |
 | **2060** | Sleep-cycle consolidation | dedup near-identical memories, merge values, keep most-used | **implemented** `MemoryFabric.consolidate` | merged count; no data loss |
+| **2065** | Federated memory governance | provenance, sensitivity/access control, local-only shards, audit trail | **implemented** `MemoryFabric` | policy enforcement; audit completeness |
 
 ## The 2055 adaptation we implemented
 
@@ -133,6 +134,29 @@ The one-line version:
 > **2026: a model in a chat box. 2055: a personal cognitive kernel. 2060: a
 > cognitive cell in an ambient fabric.**
 
+### 2065 feature: federated memory governance
+
+`MemoryFabric` now records, for every memory:
+
+- **provenance** — web/book/phone/personal;
+- **sensitivity** — public, private, local-only;
+- **owner** — whose memory it is;
+- **policy** — a namespace can be local-only and never syncs;
+- **audit trail** — writes, reads, syncs, consolidations, forgets, policy changes.
+
+Kaggle CPU smoke:
+
+```json
+"governance": {
+  "public_reads": 1,
+  "full_reads": 3,
+  "synced": {"bio": 1},
+  "audit_events": 6
+}
+```
+
+The public read saw only the public entry; the full read with `requester="me"` saw all three; the local-only phone shard never synced.
+
 ## 2065 prediction for a 150M model
 
 By 2065, a 150M model is not a product. It is a **cognitive cell** in a
@@ -152,13 +176,34 @@ planetary cognitive fabric:
 The one-line version:
 
 > **2026: a model in a chat box. 2055: a personal cognitive kernel.
-> 2060: an ambient memory fabric. 2065: a cognitive cell in a planetary
-> fabric.**
+> 2060: an ambient memory fabric. 2065: a self-governing cognitive cell in a
+> planetary fabric.**
+
+## 2070 prediction for a 150M model
+
+By 2070, a 150M model is a **cognitive primitive in a self-governing planetary
+fabric**:
+
+- 1B+ effective context through hierarchical, federated memory;
+- exabyte-scale shared memory with provenance, access control, and audit;
+- lifelong learning with sleep-cycle consolidation and deliberate forgetting;
+- native text/image/audio/video/action/touch;
+- tools, verifier, and a learned world model;
+- runs in infrastructure, homes, vehicles, robots, glasses, implants;
+- 2-bit/4-bit, ambient energy, 100+ tok/s;
+- on narrow tasks, roughly **2040-frontier** capability;
+- still not AGI, still far below the 2070 frontier.
+
+The one-line version:
+
+> **2065: a self-governing cognitive cell in a planetary fabric. 2070: a
+> cognitive primitive in a self-governing planetary fabric.**
 
 ## Status
 
-- The **2055 memory adapter**, **2060 memory fabric** and **2060 sleep-cycle
-  consolidation** are implemented and passed Kaggle CPU smokes.
+- The **2055 memory adapter**, **2060 memory fabric**, **2060 sleep-cycle
+  consolidation**, and **2065 federated memory governance** are implemented
+  and passed Kaggle CPU smokes.
 - Next: train the adapter on biology QA after the 150M base finishes; then
   connect the fabric to the router and tool layer.
 - The other rows are research arms, not the public base.

@@ -33,6 +33,9 @@ class MemoryRecord:
     text: str = ""
     timestamp: float = field(default_factory=time.time)
     usage: int = 0
+    provenance: str = ""
+    sensitivity: int = 0  # 0 public, 1 private, 2 local-only
+    owner: str = ""
 
 
 class PersistentMemory:
@@ -50,7 +53,15 @@ class PersistentMemory:
         return self.keys.size(0)
 
     @torch.no_grad()
-    def write(self, keys: torch.Tensor, values: torch.Tensor, texts: list[str] | None = None) -> None:
+    def write(
+        self,
+        keys: torch.Tensor,
+        values: torch.Tensor,
+        texts: list[str] | None = None,
+        provenance: list[str] | None = None,
+        sensitivity: list[int] | None = None,
+        owner: list[str] | None = None,
+    ) -> None:
         keys = keys.detach().to(self.device).float()
         values = values.detach().to(self.device).float()
         assert keys.shape == values.shape and keys.dim() == 2 and keys.size(1) == self.dim
@@ -58,9 +69,21 @@ class PersistentMemory:
         if n == 0:
             return
         texts = texts or [""] * n
+        provenance = provenance or [""] * n
+        sensitivity = sensitivity or [0] * n
+        owner = owner or [""] * n
+        assert len(texts) == len(provenance) == len(sensitivity) == len(owner) == n
         all_keys = torch.cat([self.keys, keys], dim=0)
         all_values = torch.cat([self.values, values], dim=0)
-        all_records = self.records + [MemoryRecord(text=t) for t in texts]
+        all_records = self.records + [
+            MemoryRecord(
+                text=t,
+                provenance=p,
+                sensitivity=int(s),
+                owner=o,
+            )
+            for t, p, s, o in zip(texts, provenance, sensitivity, owner)
+        ]
         overflow = len(all_keys) - self.capacity
         if overflow > 0:
             # FIFO is deliberate: predictable, auditable, no silent score-based
@@ -142,6 +165,24 @@ class MemoryFabric:
         self.capacity = capacity_per_namespace
         self.device = torch.device(device)
         self.shards: dict[str, PersistentMemory] = {}
+        self.local_only: set[str] = set()
+        self.audit_log: list[dict] = []
+
+    def _audit(self, action: str, namespace: str, count: int = 0, detail: str = "") -> None:
+        self.audit_log.append({
+            "action": action,
+            "namespace": namespace,
+            "count": int(count),
+            "detail": detail,
+            "timestamp": time.time(),
+        })
+
+    def set_policy(self, namespace: str, local_only: bool = False) -> None:
+        if local_only:
+            self.local_only.add(namespace)
+        else:
+            self.local_only.discard(namespace)
+        self._audit("policy", namespace, detail=f"local_only={local_only}")
 
     def namespaces(self) -> list[str]:
         return sorted(self.shards)
@@ -160,8 +201,15 @@ class MemoryFabric:
         keys: torch.Tensor,
         values: torch.Tensor,
         texts: list[str] | None = None,
+        provenance: list[str] | None = None,
+        sensitivity: list[int] | None = None,
+        owner: list[str] | None = None,
     ) -> None:
-        self.shard(namespace).write(keys, values, texts)
+        self.shard(namespace).write(
+            keys, values, texts,
+            provenance=provenance, sensitivity=sensitivity, owner=owner,
+        )
+        self._audit("write", namespace, keys.size(0))
 
     @torch.no_grad()
     def retrieve(
@@ -169,8 +217,15 @@ class MemoryFabric:
         query: torch.Tensor,
         top_k: int = 4,
         namespaces: list[str] | None = None,
+        max_sensitivity: int = 2,
+        requester: str = "",
     ) -> tuple[torch.Tensor, torch.Tensor, list[str]]:
-        """Merge cosine top-k across shards. Query must be (dim,)."""
+        """Merge cosine top-k across shards. Query must be (dim,).
+
+        ``max_sensitivity`` is the highest level the caller may read:
+        0 public, 1 private, 2 local-only. Entries owned by another user are
+        excluded unless ``requester`` matches.
+        """
         if query.dim() != 1:
             raise ValueError("MemoryFabric.retrieve expects a single (dim,) query")
         names = namespaces or self.namespaces()
@@ -180,31 +235,54 @@ class MemoryFabric:
             mem = self.shards.get(name)
             if mem is None or len(mem) == 0:
                 continue
-            keys = F.normalize(mem.keys, dim=-1)
+            valid = [
+                i for i, r in enumerate(mem.records)
+                if r.sensitivity <= max_sensitivity
+                and (not r.owner or r.owner == requester)
+            ]
+            if not valid:
+                continue
+            keys = F.normalize(mem.keys[valid], dim=-1)
             scores = q @ keys.T
-            k = min(top_k, len(mem))
+            k = min(top_k, len(valid))
             vals, idx = scores.topk(k)
-            all_vals.append(mem.values[idx])
+            all_vals.append(mem.values[valid][idx])
             all_scores.append(vals)
             all_names.extend([name] * k)
         if not all_vals:
-            raise RuntimeError("memory fabric has no entries in the requested namespaces")
+            raise RuntimeError("memory fabric has no readable entries in the requested namespaces")
         values = torch.cat(all_vals, dim=0)
         scores = torch.cat(all_scores, dim=0)
         keep = min(top_k, scores.numel())
         top_scores, top_idx = scores.topk(keep)
+        self._audit(
+            "retrieve", ",".join(names), keep,
+            detail=f"max_sensitivity={max_sensitivity};requester={requester}",
+        )
         return values[top_idx], top_scores, [all_names[i] for i in top_idx.tolist()]
 
     @torch.no_grad()
-    def as_tensors(self, namespaces: list[str] | None = None) -> tuple[torch.Tensor, torch.Tensor]:
-        """Concatenate shards for the memory read adapter."""
+    def as_tensors(
+        self,
+        namespaces: list[str] | None = None,
+        max_sensitivity: int = 2,
+        requester: str = "",
+    ) -> tuple[torch.Tensor, torch.Tensor]:
+        """Concatenate readable shards for the memory read adapter."""
         names = namespaces or self.namespaces()
         keys, values = [], []
         for name in names:
             mem = self.shards.get(name)
-            if mem is not None and len(mem) > 0:
-                keys.append(mem.keys)
-                values.append(mem.values)
+            if mem is None or len(mem) == 0:
+                continue
+            valid = [
+                i for i, r in enumerate(mem.records)
+                if r.sensitivity <= max_sensitivity
+                and (not r.owner or r.owner == requester)
+            ]
+            if valid:
+                keys.append(mem.keys[valid])
+                values.append(mem.values[valid])
         if not keys:
             empty = torch.zeros(0, self.dim, device=self.device)
             return empty, empty
@@ -215,9 +293,12 @@ class MemoryFabric:
         self,
         other: "MemoryFabric",
         namespaces: list[str] | None = None,
+        max_sensitivity: int = 0,
     ) -> dict[str, int]:
         """Merge another fabric into this one. Returns added counts per namespace.
 
+        Only entries at or below ``max_sensitivity`` sync (default: public only).
+        Namespaces marked local-only on either side never leave the device.
         Deduplication is by non-empty text, else by key bytes. Existing entries
         win; new unique entries are appended. This is deliberately not a
         last-write-wins conflict resolver: losing a fact silently is worse than
@@ -226,6 +307,8 @@ class MemoryFabric:
         names = namespaces or other.namespaces()
         added: dict[str, int] = {}
         for name in names:
+            if name in self.local_only or name in other.local_only:
+                continue
             src = other.shards.get(name)
             if src is None or len(src) == 0:
                 continue
@@ -235,7 +318,10 @@ class MemoryFabric:
                 for k, r in zip(dst.keys, dst.records)
             }
             new_keys, new_vals, new_texts = [], [], []
+            new_prov, new_sens, new_owner = [], [], []
             for k, v, r in zip(src.keys, src.values, src.records):
+                if r.sensitivity > max_sensitivity:
+                    continue
                 token = r.text if r.text else hashlib.sha256(k.cpu().numpy().tobytes()).hexdigest()
                 if token in seen:
                     continue
@@ -243,9 +329,17 @@ class MemoryFabric:
                 new_keys.append(k)
                 new_vals.append(v)
                 new_texts.append(r.text)
+                new_prov.append(r.provenance)
+                new_sens.append(r.sensitivity)
+                new_owner.append(r.owner)
             if new_keys:
-                dst.write(torch.stack(new_keys), torch.stack(new_vals), new_texts)
+                dst.write(
+                    torch.stack(new_keys), torch.stack(new_vals), new_texts,
+                    provenance=new_prov, sensitivity=new_sens, owner=new_owner,
+                )
             added[name] = len(new_keys)
+        self._audit("sync", ",".join(added), sum(added.values()),
+                    detail=f"max_sensitivity={max_sensitivity}")
         return added
 
     @torch.no_grad()
@@ -301,17 +395,20 @@ class MemoryFabric:
         mem.values = mem.values[keep_t]
         mem.records = [mem.records[i] for i in keep]
         after = len(mem)
-        return {
+        report = {
             "before": before,
             "after": after,
             "merged": merged,
             "dropped": before - after - merged,
         }
+        self._audit("consolidate", namespace, after, detail=str(report))
+        return report
 
     @torch.no_grad()
     def forget(self, namespace: str, indices: list[int]) -> None:
         if namespace in self.shards:
             self.shards[namespace].forget(indices)
+            self._audit("forget", namespace, len(indices))
 
     def save(self, path: str | Path) -> None:
         path = Path(path)
@@ -320,6 +417,8 @@ class MemoryFabric:
             {
                 "dim": self.dim,
                 "capacity": self.capacity,
+                "local_only": sorted(self.local_only),
+                "audit_log": self.audit_log,
                 "shards": {
                     name: {
                         "keys": mem.keys.cpu(),
@@ -336,6 +435,8 @@ class MemoryFabric:
     def load(cls, path: str | Path, device: str | torch.device = "cpu") -> "MemoryFabric":
         payload = torch.load(path, map_location="cpu", weights_only=False)
         fabric = cls(payload["dim"], payload["capacity"], device)
+        fabric.local_only = set(payload.get("local_only", []))
+        fabric.audit_log = payload.get("audit_log", [])
         for name, shard in payload["shards"].items():
             mem = PersistentMemory(fabric.dim, capacity=fabric.capacity, device=fabric.device)
             mem.keys = shard["keys"].to(fabric.device)
@@ -464,6 +565,35 @@ def _smoke() -> None:
     assert report["after"] == 6, report
     assert len(cons.shards["bio"]) == 6
 
+    # 2065 governance: provenance, sensitivity, owner, local-only shards, audit.
+    gov = MemoryFabric(dim, capacity_per_namespace=8)
+    gov.set_policy("phone", local_only=True)
+    gov.write(
+        "bio", keys[:3], values[:3],
+        texts=["pub", "priv", "local"],
+        provenance=["web", "book", "phone"],
+        sensitivity=[0, 1, 2],
+        owner=["", "", "me"],
+    )
+    gov.write("phone", keys[:1], values[:1], texts=["phone-note"],
+              provenance=["phone"], sensitivity=[2], owner=["me"])
+    pub_vals, _, pub_names = gov.retrieve(h[0, 0], top_k=3, max_sensitivity=0)
+    assert pub_names == ["bio"], pub_names
+    full_vals, _, full_names = gov.retrieve(
+        h[0, 0], top_k=3, max_sensitivity=2, requester="me"
+    )
+    assert len(full_names) == 3, full_names
+
+    src = MemoryFabric(dim, capacity_per_namespace=8)
+    src.write("bio", keys[:2], values[:2], texts=["pub2", "priv2"],
+              provenance=["web2", "book2"], sensitivity=[0, 1])
+    src.write("phone", keys[:1], values[:1], texts=["phone-other"],
+              provenance=["phone2"], sensitivity=[0])
+    added_gov = gov.sync_from(src, max_sensitivity=0)
+    assert added_gov["bio"] == 1, added_gov
+    assert "phone" not in added_gov, added_gov
+    assert len(gov.audit_log) >= 6
+
     print(json.dumps({
         "smoke": "ok",
         "identity_init": True,
@@ -474,6 +604,12 @@ def _smoke() -> None:
         "fabric_entries": sum(len(s) for s in fabric.shards.values()),
         "fabric_retrieved": fnames,
         "consolidated": report,
+        "governance": {
+            "public_reads": len(pub_names),
+            "full_reads": len(full_names),
+            "synced": added_gov,
+            "audit_events": len(gov.audit_log),
+        },
         "device": str(h.device),
     }, indent=2))
 
