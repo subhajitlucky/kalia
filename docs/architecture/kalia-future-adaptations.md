@@ -1,4 +1,4 @@
-# KALIA future adaptations — concept roadmap (2030–2120)
+# KALIA future adaptations — concept roadmap (2030–2125)
 
 Status: **concept-only, 2026-11-29.** No module in this document is integrated
 into KALIA. `model.py`, `train.py`, the 150M weights, configs and checkpoints
@@ -38,6 +38,7 @@ pre-registered experiment.
 | **2105** | Energy-aware cognition | joules per useful answer; schedule by energy/carbon; precision/context/tool budgets | concept |
 | **2110** | Planetary cognitive ecology | many 150M cells coordinate; route by capability, locality, energy, privacy; share memory/tools | concept |
 | **2115** | Dynamic coalition formation | assemble a temporary team per task; planner/retriever/tool/verifier roles; dissolve and audit | concept |
+| **2120** | Coalition memory and skill transfer | persist episode: roles, tools, memory reads, outcome; reuse workflows across cells | concept |
 
 ## What each era contributes
 
@@ -58,6 +59,7 @@ pre-registered experiment.
 - **2105 energy-aware cognition** makes energy a first-class decision variable.
 - **2110 cognitive ecology** turns many cells into one utility without a central controller.
 - **2115 coalitions** let cells form a task-specific team and dissolve it.
+- **2120 coalition memory** lets the ecology learn from teams after they dissolve.
 
 ## 2065 prediction for a 150M model
 
@@ -395,6 +397,20 @@ By 2115, a 150M model is a **cell in a planetary cognitive ecology**:
 - on narrow tasks, roughly **2100-frontier** capability;
 - still not AGI, still far below the 2115 frontier.
 
+## 2120 feature: coalition memory and skill transfer
+
+Concept:
+
+- every coalition writes an **episode**: task, roles, tools, memory reads,
+  outcome, energy, disputes;
+- the episode persists after the coalition dissolves;
+- cells retrieve past episodes to reuse a workflow instead of re-deriving it;
+- skills transfer through memory and tools, not weight changes;
+- privacy and provenance are preserved per episode;
+- every reuse is audited.
+
+A coalition that dissolves should not take its lesson with it.
+
 ## 2120 prediction for a 150M model
 
 By 2120, a 150M model is an **adaptive cell in a planetary cognitive ecology**:
@@ -414,6 +430,26 @@ By 2120, a 150M model is an **adaptive cell in a planetary cognitive ecology**:
 - on narrow tasks, roughly **2105-frontier** capability;
 - still not AGI, still far below the 2120 frontier.
 
+## 2125 prediction for a 150M model
+
+By 2125, a 150M model is an **adaptive cell with coalition memory in a
+planetary cognitive ecology**:
+
+- effectively unbounded context through hierarchical, federated memory;
+- zettabyte-scale shared memory with signed provenance and dispute logs;
+- lifelong learning, consolidation, deliberate forgetting and autonomous repair;
+- a metacognitive self-model with calibrated confidence and abstention;
+- a self-directed curriculum that targets weak domains;
+- autonomous tool creation and a self-repairing tool ecosystem;
+- autonomous resource governance and energy-aware cognition;
+- dynamic coalition formation and persistent coalition memory;
+- native text/image/audio/video/action/touch;
+- tools, verifier, world model and self-diagnosis;
+- runs in infrastructure, homes, vehicles, robots, glasses, implants;
+- 2-bit/4-bit, ambient energy, 100+ tok/s;
+- on narrow tasks, roughly **2110-frontier** capability;
+- still not AGI, still far below the 2125 frontier.
+
 One line:
 
 > **2026: a model in a chat box. 2065: a self-governing cognitive cell.
@@ -427,7 +463,7 @@ One line:
 > cognitive primitive under real resource budgets. 2110: an energy-aware
 > cognitive primitive in a planetary cognitive utility. 2115: a cell in a
 > planetary cognitive ecology. 2120: an adaptive cell that forms temporary
-> coalitions.**
+> coalitions. 2125: an adaptive cell with coalition memory and skill transfer.**
 
 ## Status
 
