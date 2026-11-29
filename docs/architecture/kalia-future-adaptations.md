@@ -1,4 +1,4 @@
-# KALIA future adaptations — concept roadmap (2030–2110)
+# KALIA future adaptations — concept roadmap (2030–2115)
 
 Status: **concept-only, 2026-11-29.** No module in this document is integrated
 into KALIA. `model.py`, `train.py`, the 150M weights, configs and checkpoints
@@ -36,6 +36,7 @@ pre-registered experiment.
 | **2095** | Self-repairing tool ecosystem | version/test/monitor tools; patch or replace on failure; share via consensus | concept |
 | **2100** | Autonomous resource governance | per-query compute/memory/energy budget; local vs fabric; health monitoring; graceful degradation | concept |
 | **2105** | Energy-aware cognition | joules per useful answer; schedule by energy/carbon; precision/context/tool budgets | concept |
+| **2110** | Planetary cognitive ecology | many 150M cells coordinate; route by capability, locality, energy, privacy; share memory/tools | concept |
 
 ## What each era contributes
 
@@ -54,6 +55,7 @@ pre-registered experiment.
 - **2095 tool repair** keeps the tool surface alive as APIs and environments change.
 - **2100 resource governance** keeps the runtime sustainable under real budgets.
 - **2105 energy-aware cognition** makes energy a first-class decision variable.
+- **2110 cognitive ecology** turns many cells into one utility without a central controller.
 
 ## 2065 prediction for a 150M model
 
@@ -325,6 +327,20 @@ cognitive utility**:
 - on narrow tasks, roughly **2090-frontier** capability;
 - still not AGI, still far below the 2105 frontier.
 
+## 2110 feature: planetary cognitive ecology
+
+Concept:
+
+- many 150M cells — homes, vehicles, labs, glasses, robots — coordinate;
+- task routing by capability, locality, energy, latency and privacy;
+- shared memory and tools through the consensus layer;
+- no central controller; each cell keeps local autonomy;
+- load balancing and graceful degradation when a cell is offline;
+- every cross-cell decision is audited.
+
+A planetary utility is not one giant model. It is a federation of small cells
+that know when to ask each other.
+
 ## 2110 prediction for a 150M model
 
 By 2110, a 150M model is an **energy-aware cognitive primitive in a planetary
@@ -344,6 +360,25 @@ cognitive utility**:
 - on narrow tasks, roughly **2095-frontier** capability;
 - still not AGI, still far below the 2110 frontier.
 
+## 2115 prediction for a 150M model
+
+By 2115, a 150M model is a **cell in a planetary cognitive ecology**:
+
+- effectively unbounded context through hierarchical, federated memory;
+- zettabyte-scale shared memory with signed provenance and dispute logs;
+- lifelong learning, consolidation, deliberate forgetting and autonomous repair;
+- a metacognitive self-model with calibrated confidence and abstention;
+- a self-directed curriculum that targets weak domains;
+- autonomous tool creation and a self-repairing tool ecosystem;
+- autonomous resource governance and energy-aware cognition;
+- multi-cell coordination: route by capability, locality, energy and privacy;
+- native text/image/audio/video/action/touch;
+- tools, verifier, world model and self-diagnosis;
+- runs in infrastructure, homes, vehicles, robots, glasses, implants;
+- 2-bit/4-bit, ambient energy, 100+ tok/s;
+- on narrow tasks, roughly **2100-frontier** capability;
+- still not AGI, still far below the 2115 frontier.
+
 One line:
 
 > **2026: a model in a chat box. 2065: a self-governing cognitive cell.
@@ -355,7 +390,8 @@ One line:
 > primitive that writes and verifies its own tools. 2100: a self-sustaining
 > cognitive primitive with a self-repairing tool ecosystem. 2105: a self-governing
 > cognitive primitive under real resource budgets. 2110: an energy-aware
-> cognitive primitive in a planetary cognitive utility.**
+> cognitive primitive in a planetary cognitive utility. 2115: a cell in a
+> planetary cognitive ecology.**
 
 ## Status
 
