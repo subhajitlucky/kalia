@@ -57,16 +57,17 @@ class PersistentMemory:
         if n == 0:
             return
         texts = texts or [""] * n
-        overflow = len(self) + n - self.capacity
+        all_keys = torch.cat([self.keys, keys], dim=0)
+        all_values = torch.cat([self.values, values], dim=0)
+        all_records = self.records + [MemoryRecord(text=t) for t in texts]
+        overflow = len(all_keys) - self.capacity
         if overflow > 0:
             # FIFO is deliberate: predictable, auditable, no silent score-based
             # deletion of a fact the user wanted kept.
-            self.keys = self.keys[overflow:]
-            self.values = self.values[overflow:]
-            self.records = self.records[overflow:]
-        self.keys = torch.cat([self.keys, keys], dim=0)
-        self.values = torch.cat([self.values, values], dim=0)
-        self.records.extend(MemoryRecord(text=t) for t in texts)
+            all_keys = all_keys[overflow:]
+            all_values = all_values[overflow:]
+            all_records = all_records[overflow:]
+        self.keys, self.values, self.records = all_keys, all_values, all_records
 
     @torch.no_grad()
     def retrieve(self, query: torch.Tensor, top_k: int = 4) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
