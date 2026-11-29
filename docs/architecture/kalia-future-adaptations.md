@@ -87,7 +87,8 @@ The one-line version:
 
 ## Status
 
-- The **2055 memory adapter** is implemented; it needs a Kaggle smoke and a
-  real QA training run after the 150M base finishes.
+- The **2055 memory adapter** is implemented and passed a Kaggle CPU smoke:
+  identity init, 20,865 adapter params, 8-entry FIFO, retrieval, save/load.
+- Next: train the adapter on biology QA after the 150M base finishes.
 - The other rows are research arms, not the public base.
 - Public base remains **v0.3.1** until the 150M clears the 9-task gate.
