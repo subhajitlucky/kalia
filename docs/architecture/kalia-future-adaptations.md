@@ -99,17 +99,32 @@ authorizes a system experiment:
 
 They remain in git history. They are not part of the model roadmap.
 
+## N4 test log
+
+**Smoke (2026-11-30): format learned, semantics failed.** 10M tokens on four
+templates: training loss 0.18, held-out-template loss 3.47, direct accuracy
+10% (1/10), answer format 100%. The model hallucinated objects, collapsed
+two-step problems to the last operation, mapped "how many more" to addition,
+and continued generating new Q&A after the answer. Four templates teach the
+interface, not the operation mapping.
+
+**v2 corpus (ready).** `kalia-lm/kalia-n4-data` now holds **900M train tokens**
+across 27 compositional math/code families, a **10M held-out val** split, and
+**600 held-out eval problems**. Train/eval splits hold out verbs and question
+phrasings, so the next run tests surface generalization.
+
 ## Next
 
-**N4: in-model math/code training, no tools.**
+**N4 1B: in-model math/code continual pretraining, no tools.**
 
-- procedural arithmetic + code data;
-- full fine-tune or rank-64 LoRA on the frozen 150M;
-- 1B tokens ≈ 33 GPU-hours on Kaggle;
-- evaluate held-out templates directly, no calculator.
+- 900M diverse math/code + 10% replay from the original 2.4B corpus;
+- start from the clean 150M, not the smoke checkpoint;
+- ~1B tokens ≈ 12 GPU-hours (base did 2.5B in ~29h);
+- evaluate the same 600 held-out problems directly, base vs N4, no calculator.
 
-Gate: direct accuracy > 1.25% baseline; target 10–20% on held-out synthetic
-arithmetic. If it fails, the 150M capacity is the boundary, not the wrapper.
+Gate: held-out accuracy > base on the same set; target 10–20% on held-out
+synthetic arithmetic, format ≥90%. If it fails, the boundary is data diversity
+or 150M capacity, not a missing wrapper.
 
 ## Rule
 
