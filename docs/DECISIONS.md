@@ -1869,3 +1869,20 @@ generalization. Format learning and expression learning are separate problems.
 **Decision.** Log the null; no blind extra epochs. The next tool experiment
 uses grammar-constrained decoding or candidate-expression classification,
 then reruns N1/N2 unchanged. Base remains frozen; public base v0.3.1.
+
+## D113 — N3b candidate ranking: null (2026-11-30)
+
+**Result.** On 80 held-out arithmetic problems with 16 candidate expressions,
+the gold expression was present **100%** of the time, but the frozen 150M
+ranked it **6.23/16** on average, selected it top-1 **0%**, and produced a
+correct executed answer **0%**. It preferred `(a+b)*0`, `a+b+c`, and
+`(a+b)*c` over the correct expression.
+
+**Interpretation.** The base model has no arithmetic semantics to rank with.
+Attaching a calculator is not enough; the model must be trained to map the
+problem to the expression, or a larger model must supply the semantics.
+
+**Decision.** Close the zero-shot tool-use line at the 150M checkpoint. Log
+N1/N2/N3b as a coherent negative result. Next options: a dedicated tool-use
+SFT/curriculum with much more data, a separate symbolic solver, or a larger
+base. Base remains frozen; public base v0.3.1.
