@@ -22,7 +22,7 @@ pre-registered experiment.
 |---|---|---|---|
 | **2030** | Sparse conditional memory (Engram) | 5M-entry hashed n-gram memory, 128-dim, gated read into the 150M | concept |
 | **2035** | Adaptive depth / test-time compute | halting head; 2–4 loops on hard tokens, early exit on easy | concept |
-| **2040** | Neurosymbolic reasoning | Python/SymPy + unit-test verifier; generate → execute → verify → repair | concept |
+| **2040** | Neurosymbolic reasoning | Python/SymPy + unit-test verifier; generate → execute → verify → repair | concept; N1 zero-shot null — needs tool-use SFT |
 | **2045** | Model ecosystems | router: 58M/150M + biology retrieval + math tool + code executor | concept |
 | **2050** | Lifelong memory | persistent read/write/forget memory, no base retraining | concept |
 | **2060** | Ambient memory fabric | multi-namespace memory, cross-device sync, dedup, local-only shards | concept |
@@ -508,6 +508,14 @@ One line:
 - The 150M base is clean: no integration, no retraining, no weight changes.
 - Any future test requires a separate pre-registration and the user's explicit
   go-ahead.
+
+## Test log — frozen 150M
+
+- **N1 (2040 neurosymbolic): null.** 80 held-out arithmetic problems, two
+  unseen templates. Direct 1.25%, tool 0%, tool+repair 0%; tool-call rate
+  3.75%. The base model does not follow the `EXPR:` format zero-shot.
+  Next: small tool-use SFT/LoRA, then rerun N1 unchanged.
+- The base checkpoint was frozen; no training or weight changes.
 
 ## Resume point — 2026-11-30
 
