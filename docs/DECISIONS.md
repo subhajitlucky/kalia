@@ -1819,3 +1819,20 @@ Kaggle budget; no pivot to the 58M is needed on throughput grounds.
 **Decision.** Commit to the 4-week X64 full run after the Nov 14 quota
 refresh. Public base remains v0.3.1 until the 9-task gate and capability
 regression pass. Result record: `docs/results/x64-smoke/README.md`.
+
+## D110 — X64 final: val 2.5906, 9-task 0.4435, S-2 fails (2026-11-30)
+
+**Result.** The 147,803,904-param depth-expand finished at **4,801 steps /
+2,517,106,688 tokens**. High-precision held-out val is **2.5906** (bpB
+0.8469, 819,200 tokens), a large improvement over v0.3.1's 2.7579. The
+standard 9-task mean is **0.4435**, only **+1.77 pp (+4.16%)** over 0.4258.
+S-1 passes; **S-2 fails** the 0.468 (+10%) gate. WinoGrande regressed 1.0 pp.
+
+**Interpretation.** More depth at the same 2.4B-token corpus improves loss but
+not benchmark capability enough. The data budget is the ceiling, not the
+parameter count. The 150M is a research base, not the 150M league leader.
+
+**Decision.** No promotion. **v0.3.1 remains the public base.** The next lever
+is 10B+ tokens of new high-quality data, not more steps on the same corpus.
+Result record: `docs/results/x64-full/README.md`; eval artifacts in
+`kalia-lm/kalia-v150-run/evals/`.
