@@ -25,11 +25,11 @@ SHARD_INDICES = list(range(1, 10))
 SHARD_TOKENS = 1_000_000_000
 
 
-def find_code_root() -> Path:
-    hits = sorted(Path("/kaggle/input").glob("**/tools/kalia_n4_data_v2_kernel.py"))
-    preferred = [p for p in hits if "/kalia-code-dev/" in str(p)]
-    assert preferred, f"kalia-code-dev with v2 generator not attached: {hits}"
-    return preferred[0].parent.parent
+def find_v2_path() -> Path:
+    hits = sorted(Path("/kaggle/input").glob("**/kalia_n4_data_v2_kernel.py"))
+    preferred = [p for p in hits if "/kalia-n4-code/" in str(p)]
+    assert preferred or hits, f"N4 v2 generator not attached: {hits}"
+    return (preferred or hits)[0]
 
 
 def find_token() -> str:
@@ -42,8 +42,7 @@ def find_token() -> str:
     raise SystemExit("HF token unavailable")
 
 
-def load_v2(code_root: Path):
-    path = code_root / "tools" / "kalia_n4_data_v2_kernel.py"
+def load_v2(path: Path):
     spec = importlib.util.spec_from_file_location("kalia_n4_v2", path)
     assert spec and spec.loader
     mod = importlib.util.module_from_spec(spec)
@@ -65,9 +64,9 @@ def build_shard(n4, path: Path, target: int, seed: int, enc) -> int:
 def main() -> None:
     token = find_token()
     os.environ["HF_TOKEN"] = token
-    code_root = find_code_root()
-    print("code root", code_root, flush=True)
-    n4 = load_v2(code_root)
+    v2_path = find_v2_path()
+    print("v2 generator", v2_path, flush=True)
+    n4 = load_v2(v2_path)
     try:
         import tiktoken
     except ImportError:

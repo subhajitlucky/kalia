@@ -9,8 +9,8 @@
   "enable_tpu": false,
   "enable_internet": true,
   "dataset_sources": [
-    "subhajitlucky/kalia-code-dev",
-    "subhajitlucky/kalia-hf-token"
+    "subhajitlucky/kalia-hf-token",
+    "subhajitlucky/kalia-n4-code"
   ],
   "competition_sources": [],
   "kernel_sources": [],
