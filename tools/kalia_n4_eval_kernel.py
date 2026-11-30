@@ -55,10 +55,16 @@ def main() -> None:
     from model import GPT, GPTConfig
     from huggingface_hub import HfApi, hf_hub_download
 
-    eval_path = hf_hub_download(HF_DATA, "v2/eval_problems.json",
+    basic_path = hf_hub_download(HF_DATA, "v2/eval_problems.json",
+                                 repo_type="dataset", token=token)
+    hard_path = hf_hub_download(HF_DATA, "v4/hard_eval.json",
                                 repo_type="dataset", token=token)
-    problems = json.loads(Path(eval_path).read_text())
-    print("eval problems", len(problems), flush=True)
+    basic = json.loads(Path(basic_path).read_text())
+    hard = json.loads(Path(hard_path).read_text())
+    problems = ([{"set": "basic", **r} for r in basic]
+                + [{"set": "hard", **r} for r in hard])
+    print("eval problems", len(problems),
+          "basic", len(basic), "hard", len(hard), flush=True)
 
     base_ckpt = hf_hub_download(HF_BASE, "checkpoints/ckpt.pt", token=token,
                                 local_dir="/kaggle/working/base")
@@ -98,22 +104,31 @@ def main() -> None:
             m = re.search(r"The answer is\s*(-?\d+)", text)
             pred = int(m.group(1)) if m else None
             rows.append({
-                "q": rec["q"], "gold": rec["gold"], "family": rec["family"],
-                "pred": pred, "ok": pred == rec["gold"],
-                "format_ok": m is not None, "raw": text,
+                "set": rec["set"], "q": rec["q"], "gold": rec["gold"],
+                "family": rec["family"], "pred": pred,
+                "ok": pred == rec["gold"], "format_ok": m is not None,
+                "raw": text,
             })
             if (i + 1) % 25 == 0:
                 print(name, "evaluated", i + 1, "/", len(problems), flush=True)
 
         n = len(rows)
         by_family = {}
+        by_set = {}
         for row in rows:
-            fam = row["family"]
+            fam = f"{row['set']}/{row['family']}"
             d = by_family.setdefault(fam, {"n": 0, "ok": 0})
             d["n"] += 1
             d["ok"] += int(row["ok"])
+            s = by_set.setdefault(row["set"], {"n": 0, "ok": 0, "format": 0})
+            s["n"] += 1
+            s["ok"] += int(row["ok"])
+            s["format"] += int(row["format_ok"])
         for d in by_family.values():
             d["acc"] = d["ok"] / d["n"]
+        for d in by_set.values():
+            d["acc"] = d["ok"] / d["n"]
+            d["format_rate"] = d["format"] / d["n"]
         metrics = {
             "experiment": f"N4-direct-{name}",
             "checkpoint": ckpt_path,
@@ -122,6 +137,7 @@ def main() -> None:
             "accuracy": sum(r["ok"] for r in rows) / n,
             "format_rate": sum(r["format_ok"] for r in rows) / n,
             "max_new": MAX_NEW,
+            "by_set": by_set,
             "by_family": by_family,
         }
         print(json.dumps(metrics, indent=2, sort_keys=True), flush=True)
