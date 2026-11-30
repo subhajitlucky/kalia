@@ -1836,3 +1836,20 @@ parameter count. The 150M is a research base, not the 150M league leader.
 is 10B+ tokens of new high-quality data, not more steps on the same corpus.
 Result record: `docs/results/x64-full/README.md`; eval artifacts in
 `kalia-lm/kalia-v150-run/evals/`.
+
+## D111 — N1 tool-loop: zero-shot null at 150M (2026-11-30)
+
+**Result.** On 80 held-out arithmetic problems with two unseen templates, the
+frozen 150M scored **1.25%** direct, **0%** with a calculator tool, and **0%**
+with one repair. Tool-call rate was **3.75%**; execution rate **2.5%**. The
+gate (≥10 pp gain, ≥80% calls, ≥90% execution) failed.
+
+**Interpretation.** The base model is not an instruction-follower; it rarely
+emits the `EXPR:` format, so the calculator never receives a usable
+expression. This is a zero-shot format failure, not proof that a 150M cannot
+use tools. Tool use needs a small format SFT/LoRA before the calculator is
+useful.
+
+**Decision.** Log the null. No tuning after the result. Next tool experiment:
+train a small tool-use LoRA on the frozen 150M, then rerun N1 unchanged.
+Base stays clean; public base remains v0.3.1.
