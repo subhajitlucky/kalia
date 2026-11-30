@@ -135,3 +135,34 @@ then the same N1 evaluation.
 
 **Base unchanged.** The checkpoint was frozen; no training, no weight changes.
 Artifacts: `evals/N1_metrics.json`, `evals/N1_results.json`.
+
+## N2 tool-LoRA null — 2026-11-30
+
+**Question:** can a small tool-use LoRA teach the frozen 150M to emit a valid
+`EXPR:` that the calculator can execute?
+
+- Rank-16 LoRA, **5,369,856 trainable params**, 2 epochs / 1,000 steps on
+  8,000 examples from the four N1 training templates.
+- Evaluation: the same 80 held-out problems and two unseen templates as N1.
+
+| metric | value |
+|---|---:|
+| tool-call rate | **1.0000** |
+| tool execution rate | **0.0000** |
+| tool accuracy | **0.0000** |
+| final training loss | ~0.003 |
+| gate | **FAIL** |
+
+**Interpretation.** The LoRA learned the interface — every answer contained
+something after `EXPR:` — but it did not learn the expression grammar. On the
+held-out templates it degenerated into repeated digits (`3 3 3 ...`,
+`13 13 13 ...`), which the executor correctly rejected. The training loss
+near zero shows memorization of the training templates, not arithmetic
+generalization.
+
+**Next.** Do not add more epochs blindly. The next tool experiment should
+constrain the output grammar (digits/operators only) or turn the task into
+classification over candidate expressions, then rerun N1/N2 unchanged.
+
+**Base unchanged.** LoRA only; no base weight changes. Artifacts:
+`evals/N2_metrics.json`, `evals/N2_results.json`, `evals/N2_tool_lora.pt`.
