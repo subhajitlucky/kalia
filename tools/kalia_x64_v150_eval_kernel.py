@@ -86,6 +86,11 @@ subprocess.run([
     "--device", device, "--out", val_md,
 ], check=True)
 
+subprocess.run([
+    sys.executable, "-m", "pip", "install", "-q",
+    "lm-eval==0.4.9", "transformers<5",
+], check=True)
+
 bench_json = "/kaggle/working/bench_9task.json"
 subprocess.run([
     sys.executable, "eval_bench.py",
