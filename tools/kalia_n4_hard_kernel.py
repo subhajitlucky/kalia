@@ -23,6 +23,29 @@ TRAIN_TOKENS = 1_000_000_000
 VAL_TOKENS = 10_000_000
 N_EVAL = 400
 
+HARD_INTROS = [
+    "Let's solve step by step.",
+    "We can solve this step by step.",
+    "Let's break it down.",
+    "Here is the step-by-step solution.",
+    "We can work through this carefully.",
+    "Let's work through it one step at a time.",
+    "Here is one way to solve it.",
+    "We can reason through this.",
+    "Let's go through the calculation.",
+    "I'll solve it step by step.",
+    "Let's compute it carefully.",
+    "Here is the calculation.",
+    "We can find the answer like this.",
+    "Let's take it one step at a time.",
+    "The solution is straightforward.",
+    "Let's work out the answer.",
+    "We can solve it in a few steps.",
+    "Here is the reasoning.",
+    "Let's calculate it.",
+    "We can break the problem into steps.",
+]
+
 
 def find_v2_path() -> Path:
     hits = sorted(Path("/kaggle/input").glob("**/kalia_n4_data_v2_kernel.py"))
@@ -41,10 +64,10 @@ def load_v2(path: Path):
 
 def three_step(n4, rng, split):
     name, obj = rng.choice(n4.NAMES), rng.choice(n4.OBJECTS)
-    a = rng.randint(10, 80)
-    b = rng.randint(2, 30)
+    a = rng.randint(10, 200)
+    b = rng.randint(2, 80)
     c = rng.randint(1, a + b - 1)
-    d = rng.randint(2, 30)
+    d = rng.randint(2, 80)
     add1 = n4.pick(rng, n4.ADD_VERBS, split)
     sub = n4.pick(rng, n4.SUB_VERBS, split)
     add2 = n4.pick(rng, n4.ADD_VERBS, split)
@@ -63,8 +86,8 @@ def three_step(n4, rng, split):
 def three_mul(n4, rng, split):
     name, obj = rng.choice(n4.NAMES), rng.choice(n4.OBJECTS)
     plural, singular = rng.choice(n4.CONTAINERS)
-    a, b = rng.randint(2, 12), rng.randint(2, 12)
-    c = rng.randint(1, 40)
+    a, b = rng.randint(2, 20), rng.randint(2, 20)
+    c = rng.randint(1, 100)
     d = rng.randint(1, a * b + c - 1)
     add = n4.pick(rng, n4.ADD_VERBS, split)
     sub = n4.pick(rng, n4.SUB_VERBS, split)
@@ -80,8 +103,8 @@ def three_mul(n4, rng, split):
 
 
 def percent_discount(n4, rng, split):
-    price = rng.randint(1, 10) * 20
-    p = rng.choice([10, 20, 25, 50])
+    price = rng.randint(1, 100) * 20
+    p = rng.choice(list(range(5, 100, 5)))
     discount = price * p // 100
     ans = price - discount
     item = rng.choice(["shirt", "book", "toy", "hat", "cup"])
@@ -95,8 +118,8 @@ def percent_discount(n4, rng, split):
 
 
 def percent_of(n4, rng, split):
-    a = rng.randint(1, 10) * 20
-    p = rng.choice([10, 20, 25, 50])
+    a = rng.randint(1, 50) * 20
+    p = rng.choice(list(range(5, 100, 5)))
     ans = a * p // 100
     q = f"What is {p}% of {a}?"
     cot = [
@@ -107,8 +130,8 @@ def percent_of(n4, rng, split):
 
 
 def ratio_share(n4, rng, split):
-    a, b = rng.randint(1, 5), rng.randint(1, 5)
-    k = rng.randint(2, 10)
+    a, b = rng.randint(1, 10), rng.randint(1, 10)
+    k = rng.randint(2, 30)
     total = (a + b) * k
     ans = a * k
     q = (f"The ratio of boys to girls is {a}:{b}. There are {total} students. "
@@ -122,8 +145,8 @@ def ratio_share(n4, rng, split):
 
 
 def average(n4, rng, split):
-    n = rng.randint(2, 5)
-    avg = rng.randint(2, 50)
+    n = rng.randint(2, 10)
+    avg = rng.randint(2, 200)
     total = n * avg
     q = f"The sum of {n} numbers is {total}. What is their average?"
     cot = [
@@ -134,8 +157,8 @@ def average(n4, rng, split):
 
 
 def unit_time(n4, rng, split):
-    h = rng.randint(1, 5)
-    m = rng.randint(1, 59)
+    h = rng.randint(1, 24)
+    m = rng.randint(0, 59)
     ans = h * 60 + m
     q = f"How many minutes are in {h} hours and {m} minutes?"
     cot = [
@@ -146,8 +169,8 @@ def unit_time(n4, rng, split):
 
 
 def unit_length(n4, rng, split):
-    m = rng.randint(1, 9)
-    cm = rng.randint(1, 99)
+    m = rng.randint(1, 100)
+    cm = rng.randint(0, 99)
     ans = m * 100 + cm
     q = f"How many centimeters are in {m} meters and {cm} centimeters?"
     cot = [
@@ -158,7 +181,7 @@ def unit_length(n4, rng, split):
 
 
 def rectangle_area(n4, rng, split):
-    w, h = rng.randint(2, 20), rng.randint(2, 20)
+    w, h = rng.randint(2, 60), rng.randint(2, 60)
     ans = w * h
     q = (f"A rectangle is {w} cm wide and {h} cm long. "
          f"What is its area in square centimeters?")
@@ -168,7 +191,7 @@ def rectangle_area(n4, rng, split):
 
 
 def rectangle_perimeter(n4, rng, split):
-    w, h = rng.randint(2, 20), rng.randint(2, 20)
+    w, h = rng.randint(2, 60), rng.randint(2, 60)
     ans = 2 * (w + h)
     q = (f"A rectangle is {w} cm wide and {h} cm long. "
          f"What is its perimeter in centimeters?")
@@ -178,8 +201,8 @@ def rectangle_perimeter(n4, rng, split):
 
 
 def triangle_area(n4, rng, split):
-    base = rng.randint(2, 20)
-    height = rng.randint(2, 20)
+    base = rng.randint(2, 60)
+    height = rng.randint(2, 60)
     if (base * height) % 2:
         height += 1
     ans = base * height // 2
@@ -193,10 +216,10 @@ def triangle_area(n4, rng, split):
 def money_multi(n4, rng, split):
     name = rng.choice(n4.NAMES)
     plural, singular = rng.choice(n4.ITEMS)
-    a = rng.randint(2, 10)
-    b = rng.randint(2, 20)
+    a = rng.randint(2, 20)
+    b = rng.randint(2, 50)
     cost = a * b
-    paid = cost + rng.randint(1, 50)
+    paid = cost + rng.randint(1, 100)
     ans = paid - cost
     q = (f"{name} buys {a} {plural} at {b} dollars each and pays with "
          f"{paid} dollars. How much change does {name} get?")
@@ -209,9 +232,9 @@ def money_multi(n4, rng, split):
 
 def fraction_remaining(n4, rng, split):
     name, obj = rng.choice(n4.NAMES), rng.choice(n4.OBJECTS)
-    den = rng.randint(2, 10)
+    den = rng.randint(2, 12)
     num = rng.randint(1, den - 1)
-    k = rng.randint(2, 10)
+    k = rng.randint(2, 20)
     total = den * k
     eaten = num * k
     ans = total - eaten
@@ -226,9 +249,9 @@ def fraction_remaining(n4, rng, split):
 
 
 def algebra_parentheses(n4, rng, split):
-    a = rng.randint(2, 9)
-    b = rng.randint(1, 20)
-    ans = rng.randint(2, 20)
+    a = rng.randint(2, 15)
+    b = rng.randint(1, 100)
+    ans = rng.randint(2, 100)
     c = a * (ans + b)
     q = f"Solve for x: {a}(x + {b}) = {c}."
     cot = [
@@ -239,9 +262,9 @@ def algebra_parentheses(n4, rng, split):
 
 
 def algebra_linear(n4, rng, split):
-    a = rng.randint(2, 12)
-    ans = rng.randint(2, 20)
-    b = rng.randint(1, 20)
+    a = rng.randint(2, 20)
+    ans = rng.randint(2, 100)
+    b = rng.randint(1, 200)
     c = a * ans + b
     q = f"Solve for x: {a}x + {b} = {c}."
     cot = [
@@ -252,7 +275,7 @@ def algebra_linear(n4, rng, split):
 
 
 def code_loop_even(n4, rng, split):
-    n = rng.randint(6, 12)
+    n = rng.randint(6, 100)
     ans = sum(i for i in range(n) if i % 2 == 0)
     q = ("What is the output of this Python code?\n"
          "total = 0\n"
@@ -270,7 +293,7 @@ def code_loop_even(n4, rng, split):
 
 
 def code_list_index(n4, rng, split):
-    nums = [rng.randint(1, 50) for _ in range(4)]
+    nums = [rng.randint(1, 100) for _ in range(4)]
     k = rng.randint(0, 3)
     ans = nums[k]
     q = ("What is the output of this Python code?\n"
@@ -284,7 +307,7 @@ def code_list_index(n4, rng, split):
 
 
 def code_function_square(n4, rng, split):
-    n = rng.randint(2, 12)
+    n = rng.randint(2, 100)
     ans = n * n + 1
     q = ("What does this Python function return?\n"
          "def f(x):\n"
@@ -299,7 +322,9 @@ def code_function_square(n4, rng, split):
 
 def code_len_slice(n4, rng, split):
     word = rng.choice(["cat", "dog", "sun", "book", "tree", "fish",
-                       "bird", "star", "apple", "light"])
+                       "bird", "star", "apple", "light", "cloud", "river",
+                       "house", "music", "paper", "green", "happy", "stone",
+                       "table", "train"])
     a = rng.randint(0, min(2, len(word) - 2))
     b = rng.randint(a + 2, len(word))
     ans = b - a
@@ -318,8 +343,8 @@ def two_compare_sum(n4, rng, split):
     other = rng.choice([x for x in n4.NAMES if x != name])
     third = rng.choice([x for x in n4.NAMES if x not in (name, other)])
     obj = rng.choice(n4.OBJECTS)
-    b, c = rng.randint(1, 40), rng.randint(1, 40)
-    a = b + c + rng.randint(1, 50)
+    b, c = rng.randint(1, 100), rng.randint(1, 100)
+    a = b + c + rng.randint(1, 200)
     ans = a - (b + c)
     q = (f"{name} has {a} {obj}, {other} has {b} {obj}, and {third} has "
          f"{c} {obj}. How many more {obj} does {name} have than {other} "
@@ -349,7 +374,7 @@ WEIGHTS = [1.0] * len(MATH_FAMILIES) + [0.5] * len(CODE_FAMILIES)
 def make_example(n4, rng, split):
     fam = rng.choices(FAMILIES, weights=WEIGHTS, k=1)[0]
     q, cot, ans, label = fam(n4, rng, split)
-    intro = rng.choice(n4.COT_INTROS)
+    intro = rng.choice(HARD_INTROS)
     text = f"Q: {q}\nA: {intro}\n" + "\n".join(cot) + f"\nThe answer is {ans}.\n"
     return text, q, int(ans), label
 
