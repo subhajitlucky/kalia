@@ -453,7 +453,11 @@ No release if any gate fails. A negative result is logged, not tuned away.
 
 ## 13. Future adaptations
 
-`docs/architecture/kalia-future-adaptations.md` is a **concept-only** roadmap
-from 2030 to 2070. Nothing in it is integrated into this model: the 150M
-weights, `model.py`, `train.py`, configs and checkpoints are unchanged.
-Any future test requires a separate pre-registration and explicit approval.
+`docs/architecture/kalia-future-adaptations.md` is a **model-intrinsic**
+concept roadmap: data scale/curriculum, Engram memory, adaptive depth, a
+metacognitive head, and self-directed curriculum. External tools, routers,
+memory fabrics and multi-agent wrappers are parked as system engineering.
+
+Nothing in it is integrated into this model: the 150M weights, `model.py`,
+`train.py`, configs and checkpoints are unchanged. Any future test requires a
+separate pre-registration and explicit approval.
