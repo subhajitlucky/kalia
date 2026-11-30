@@ -1,0 +1,19 @@
+{
+  "id": "subhajitlucky/kalia-x64-v150-candidate-rank",
+  "title": "KALIA X64 v150 candidate rank",
+  "code_file": "kalia_x64_v150_candidate_rank_kernel.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "machine_shape": "",
+  "enable_internet": true,
+  "dataset_sources": [
+    "subhajitlucky/kalia-code-dev",
+    "subhajitlucky/kalia-hf-token"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
