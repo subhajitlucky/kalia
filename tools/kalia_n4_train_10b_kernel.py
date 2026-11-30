@@ -27,6 +27,7 @@ HF_RUN = "kalia-lm/kalia-n4-run"
 BASE_TOKENS = 2_517_106_688
 PILOT_TOKENS = 1_000_000_000
 SHARD_TOKENS = 1_000_000_000
+BASIC_SHARDS = 8
 TARGET_TOKENS = 10_000_000_000
 TARGET_TOTAL_TOKENS = BASE_TOKENS + TARGET_TOKENS
 MAX_MINUTES = 360
@@ -55,10 +56,11 @@ def find_token() -> str:
 def data_relpath(progress: int) -> str:
     if progress < PILOT_TOKENS:
         return "v2/train.bin"
-    idx = 1 + (progress - PILOT_TOKENS) // SHARD_TOKENS
-    if idx > 9:
-        raise SystemExit(f"no shard for progress {progress:,}")
-    return f"v3/shard_{idx:02d}.bin"
+    basic_end = PILOT_TOKENS + BASIC_SHARDS * SHARD_TOKENS
+    if progress < basic_end:
+        idx = 1 + (progress - PILOT_TOKENS) // SHARD_TOKENS
+        return f"v3/shard_{idx:02d}.bin"
+    return "v4/hard_01.bin"
 
 
 def download_data(token: str, relpath: str) -> Path:
