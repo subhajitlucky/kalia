@@ -1886,3 +1886,25 @@ problem to the expression, or a larger model must supply the semantics.
 N1/N2/N3b as a coherent negative result. Next options: a dedicated tool-use
 SFT/curriculum with much more data, a separate symbolic solver, or a larger
 base. Base remains frozen; public base v0.3.1.
+
+## D114 — N4 smoke: format learned, held-out semantics failed (2026-11-30)
+
+**Result.** A 10M-token continual run on four procedural arithmetic templates
+reached training loss **0.18**, held-out-template loss **3.47**, and **10%**
+direct accuracy (1/10) with **100%** answer-format compliance.
+
+**Failure modes.** The model hallucinated object names, collapsed two-step
+problems to their last operation, mapped "How many more" to addition, and kept
+generating new Q&A after the answer. It learned the interface and the surface
+`+`/`-` pattern, not the question semantics.
+
+**Interpretation.** Four templates and 10M tokens are a memorization test, not
+a capability test. The 150M needs diverse wording and much more data to learn
+the operation mapping. This is exactly the data-scale lever identified in the
+model-intrinsic roadmap; it is not evidence for a tool wrapper.
+
+**Decision.** Log the smoke as a pipeline validation and a data-diversity
+failure. Build the 900M-token diverse v2 corpus (done: 27 families, held-out
+verbs and phrasings, 600 eval problems) and run the 1B-token N4 continual
+pretraining after the Dec 5 GPU refresh. Base remains frozen; public base
+v0.3.1.
