@@ -300,7 +300,7 @@ def code_function_square(n4, rng, split):
 def code_len_slice(n4, rng, split):
     word = rng.choice(["cat", "dog", "sun", "book", "tree", "fish",
                        "bird", "star", "apple", "light"])
-    a = rng.randint(0, 2)
+    a = rng.randint(0, min(2, len(word) - 2))
     b = rng.randint(a + 2, len(word))
     ans = b - a
     q = ("What is the output of this Python code?\n"
