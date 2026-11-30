@@ -1,0 +1,17 @@
+{
+  "id": "subhajitlucky/kalia-n4-data-v2",
+  "title": "KALIA N4 data v2",
+  "code_file": "kalia_n4_data_v2_kernel.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "subhajitlucky/kalia-hf-token"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
