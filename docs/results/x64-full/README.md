@@ -166,3 +166,35 @@ classification over candidate expressions, then rerun N1/N2 unchanged.
 
 **Base unchanged.** LoRA only; no base weight changes. Artifacts:
 `evals/N2_metrics.json`, `evals/N2_results.json`, `evals/N2_tool_lora.pt`.
+
+## N3b candidate-ranking null — 2026-11-30
+
+**Question:** even if the 150M cannot generate an expression, can it **rank** a
+correct candidate above wrong ones?
+
+- 80 held-out problems, **16 candidates** each; gold expression included.
+- Frozen 150M scored each candidate by mean token log-probability; top one
+  executed and compared with the gold answer.
+- CPU-only; no training.
+
+| metric | value |
+|---|---:|
+| gold in candidates | **100%** |
+| mean gold rank | **6.23 / 16** |
+| top-1 is gold | **0%** |
+| top-1 answer accuracy | **0%** |
+| direct baseline | 1.25% |
+| gate | **FAIL** |
+
+**Interpretation.** The model has no arithmetic semantics to rank with. It
+preferred expressions like `(a + b) * 0`, `a + b + c`, or `(a + b) * c` over
+the correct `a - b` or `a + b - c`. The gold expression was always available;
+the model simply could not recognize it.
+
+This closes the zero-shot tool-use line at the 150M checkpoint: N1 could not
+generate the format, N2 learned the format but not the grammar, N3b could not
+rank the correct expression. Tool use at 150M needs a trained tool-use model
+or a larger base, not just a calculator attached to the base.
+
+**Base unchanged.** CPU-only; no training; no weight changes. Artifacts:
+`evals/N3b_metrics.json`, `evals/N3b_results.json`.
