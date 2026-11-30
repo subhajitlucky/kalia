@@ -1853,3 +1853,19 @@ useful.
 **Decision.** Log the null. No tuning after the result. Next tool experiment:
 train a small tool-use LoRA on the frozen 150M, then rerun N1 unchanged.
 Base stays clean; public base remains v0.3.1.
+
+## D112 — N2 tool-LoRA: format learned, grammar failed (2026-11-30)
+
+**Result.** A rank-16 LoRA (5,369,856 trainable params, 1,000 steps) on the
+four N1 training templates produced a **100% tool-call rate** but **0%
+executable expressions** and **0% accuracy** on the two held-out templates.
+Training loss fell to ~0.003. Outputs degenerated into repeated digits
+(`3 3 3 ...`), which the executor rejected.
+
+**Interpretation.** The 150M can learn the `EXPR:` interface with a small LoRA,
+but 8k synthetic examples teach template memorization, not arithmetic grammar
+generalization. Format learning and expression learning are separate problems.
+
+**Decision.** Log the null; no blind extra epochs. The next tool experiment
+uses grammar-constrained decoding or candidate-expression classification,
+then reruns N1/N2 unchanged. Base remains frozen; public base v0.3.1.
