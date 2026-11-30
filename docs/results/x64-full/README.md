@@ -106,3 +106,32 @@ Delete the dataset and rotate the token after the 120h run.
 - Kernel: `subhajitlucky/kalia-x64-v150-full5` (final T4 session)
 - HF checkpoints: `kalia-lm/kalia-v150-run`
 - Runbook: `docs/plans/2026-11-14-x64-full-run.md`
+
+## N1 tool-loop null — 2026-11-30
+
+**Question:** can the frozen 150M call a calculator zero-shot?
+
+- 80 held-out arithmetic word problems; 2 templates never shown in the
+  few-shot prompt.
+- Arms: direct answer / `EXPR:` + Python execution / one repair.
+- Greedy decoding, 48 new tokens, Kaggle GPU.
+
+| metric | value |
+|---|---:|
+| direct accuracy | **0.0125** |
+| tool accuracy | **0.0000** |
+| tool + repair accuracy | **0.0000** |
+| tool-call rate | **0.0375** |
+| tool execution rate | **0.0250** |
+| repair execution rate | **0.0625** |
+| gate (≥10 pp, ≥80% calls, ≥90% exec) | **FAIL** |
+
+**Interpretation.** The base 150M is a next-token model, not an
+instruction-follower. It does not reliably produce the `EXPR:` format, so the
+calculator never gets a usable expression. This is not evidence that a 150M
+cannot use tools; it is evidence that **zero-shot tool use fails at this
+checkpoint**. The next test is a small tool-use SFT/LoRA on the frozen base,
+then the same N1 evaluation.
+
+**Base unchanged.** The checkpoint was frozen; no training, no weight changes.
+Artifacts: `evals/N1_metrics.json`, `evals/N1_results.json`.
