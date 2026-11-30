@@ -148,7 +148,7 @@ train:
   eval_steps: 50
   sample_interval: 0
   sample_tokens: 80
-  checkpoint_interval_minutes: 20
+  checkpoint_interval_minutes: 30
   log_interval: 10
   seed: 2026
   rewarm: true
