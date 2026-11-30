@@ -25,14 +25,53 @@ throughput 6.5–6.9k tok/s on 2×T4. Public base remains v0.3.1.
 | 15 | 2026-12-07 | | | | | eval / retry |
 | 16 | 2026-12-08 | | | | | eval / retry |
 
+## Final evaluation — 2026-11-30
+
+| metric | value |
+|---|---:|
+| held-out val | **2.5906** |
+| bpB | **0.8469** |
+| val tokens | 819,200 (100 batches) |
+| 9-task mean | **0.4435** |
+| v0.3.1 mean | 0.4258 |
+| delta | **+1.77 pp (+4.16%)** |
+
+### Per-task (acc)
+
+| task | v0.3.1 | X64 150M | delta |
+|---|---:|---:|---:|
+| ARC-Easy | 0.480 | **0.5035** | +2.35 |
+| ARC-Challenge | 0.201 | **0.2176** | +1.66 |
+| BoolQ | 0.544 | **0.5895** | +4.55 |
+| HellaSwag | 0.324 | **0.3320** | +0.80 |
+| LAMBADA | 0.270 | **0.2865** | +1.65 |
+| OpenBookQA | 0.164 | **0.1800** | +1.60 |
+| PIQA | 0.620 | **0.6306** | +1.06 |
+| SciQ | 0.708 | **0.7390** | +3.10 |
+| WinoGrande | 0.523 | 0.5130 | −1.00 |
+| **mean** | **0.4258** | **0.4435** | **+1.77** |
+
+### Decision
+
+- **S-1 passes** (2.5906 ≤ 2.70).
+- **S-2 fails** (0.4435 < 0.468, +10% gate).
+- S-3 capability regression not run because S-2 failed.
+- **No promotion. v0.3.1 remains the public base.**
+- The 150M is a research base, not the league leader. The 2.4B-token
+  corpus is the ceiling; the next lever is 10B+ tokens, not more steps on the
+  same data.
+
+Artifacts: `evals/final_val.md`, `evals/bench_9task.json`,
+`evals/eval_manifest.json` in `kalia-lm/kalia-v150-run`.
+
 ## Final gates
 
 | gate | threshold | result |
 |---|---|---|
-| S-1 held-out val | ≤ 2.70 | |
-| S-2 9-task mean | ≥ 0.468 | |
-| S-3 capability regression | all bars | |
-| S-4 provenance | own weights, no distillation | |
+| S-1 held-out val | ≤ 2.70 | **PASS** (2.5906) |
+| S-2 9-task mean | ≥ 0.468 | **FAIL** (0.4435) |
+| S-3 capability regression | all bars | not run (S-2 fail) |
+| S-4 provenance | own weights, no distillation | PASS |
 
 ## Execution notes (2026-11-14)
 
