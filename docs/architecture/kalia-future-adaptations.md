@@ -508,3 +508,20 @@ One line:
 - The 150M base is clean: no integration, no retraining, no weight changes.
 - Any future test requires a separate pre-registration and the user's explicit
   go-ahead.
+
+## Resume point — 2026-11-30
+
+The future-adaptation cycle is paused here so the project can focus on the
+Kaggle 150M run.
+
+- **Last completed:** 2125 feature — reputation and trust; 2130 prediction.
+- **Next when resumed:** add one 2130 feature to this doc (candidate:
+  specialization / role evolution), then predict 2135.
+- **Mode:** doc-only. No code, no integration, no retraining.
+- **Base:** the 150M is clean; `model.py`, `train.py`, weights, configs and
+  checkpoints are unchanged by this roadmap.
+- **Testing rule:** every future test runs on Kaggle CPU/GPU/TPU. No local
+  laptop CPU or GPU tests.
+
+When we resume, continue the same cycle: predict → one feature in the doc →
+predict the next era. Test only when the user explicitly says so.
