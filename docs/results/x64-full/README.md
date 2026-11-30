@@ -19,7 +19,7 @@ throughput 6.5–6.9k tok/s on 2×T4. Public base remains v0.3.1.
 | 9 | 2026-11-28 | 3,508 | 1,839,202,304 | 2.6450 | ~8.5k | S-1 margin 0.055; resumed session 8b |
 | 10 | 2026-11-29 | 3,958 | 2,075,131,904 | 2.6311 | ~8.5k | S-1 margin 0.069; resumed session 9 |
 | 11 | 2026-11-29 | 4,401 | 2,307,391,488 | 2.6164 | ~8.5k | S-1 margin 0.084; resumed session 10 |
-| 12 | 2026-12-01 | | | | | |
+| 12 | 2026-11-29 | 4,801 | 2,517,106,688 | 2.6081 | ~8.7k | final; training complete; 31 steps past 4,770 at LR floor |
 | 13 | 2026-12-05 | | | | | |
 | 14 | 2026-12-06 | | | | | |
 | 15 | 2026-12-07 | | | | | eval / retry |
