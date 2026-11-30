@@ -198,3 +198,39 @@ or a larger base, not just a calculator attached to the base.
 
 **Base unchanged.** CPU-only; no training; no weight changes. Artifacts:
 `evals/N3b_metrics.json`, `evals/N3b_results.json`.
+
+## N4 smoke — in-model math, four templates (2026-11-30)
+
+**Question:** can the 150M learn to answer arithmetic word problems directly,
+from its own weights, with no calculator or parser?
+
+- Continued the clean 150M on **10M tokens** of procedural arithmetic
+  chain-of-thought from four training templates.
+- 305 update steps, final training loss **0.18**.
+- Held-out loss on two unseen templates: **3.47** (bpB 1.55).
+- Direct generation on 10 held-out problems: **format 100%**, accuracy **10%**
+  (1/10).
+
+**Failure modes in the raw generations.**
+
+- It hallucinates the object: "Hugo starts with 66 **pencils**" for a sticker
+  problem.
+- It collapses two-step problems to the last operation: for "66 stickers, buys
+  9 more, then gives away 1", it computes `66 - 1 = 65` and drops the `+9`.
+- It maps "How many more coins does Eli have?" to addition (`57 + 24 = 81`)
+  instead of subtraction.
+- After `The answer is X.` it keeps generating new `Q:`/`A:` pairs.
+
+**Interpretation.** 10M tokens on four templates teach the **format** and the
+simple `+`/`-` surface pattern, but not the **semantics** of held-out wording.
+The model memorizes the training templates; it does not learn the operation
+mapping. This is a data-diversity failure, not a calculator failure.
+
+**Scale-up built the same day.** `kalia-lm/kalia-n4-data` now has a **900M-token
+v2 corpus** across 27 compositional math/code families, plus a 10M-token
+held-out val split and 600 held-out eval problems. Train/eval splits hold out
+verbs and question phrasings, so the next run tests surface generalization.
+
+**Next.** N4 1B: 900M diverse math/code + 10% replay from the original 2.4B
+corpus, starting from the clean 150M. Runs after the Dec 5 GPU refresh. Base
+stays frozen; this is a separate run.
