@@ -52,8 +52,8 @@ def audit_split(name: str, path: Path, enc, expected_tokens: int) -> dict:
         take = min(SAMPLE_DOCS, len(starts))
         idx = np.linspace(0, len(starts) - 1, take, dtype=np.int64)
         for i in idx:
-            doc = toks[int(starts[i]):int(ends[i])].tobytes()
-            sample.append(enc.decode(doc))
+            ids = toks[int(starts[i]):int(ends[i])].tolist()
+            sample.append(enc.decode(ids))
 
     fmt = ans = eq = eq_ok = 0
     for text in sample:
