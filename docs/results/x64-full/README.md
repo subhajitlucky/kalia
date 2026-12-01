@@ -234,3 +234,21 @@ verbs and question phrasings, so the next run tests surface generalization.
 **Next.** N4 1B: 900M diverse math/code + 10% replay from the original 2.4B
 corpus, starting from the clean 150M. Runs after the Dec 5 GPU refresh. Base
 stays frozen; this is a separate run.
+
+## N4 diverse-10M pilots — inconclusive budget failures (2026-12-01)
+
+Two attempts to test whether v2 diversity fixes the four-template failure, using
+the last **0.35h** of GPU quota.
+
+| run | steps | tokens | format | accuracy | setup |
+|---|---:|---:|---:|---:|---|
+| first | 89 | 2.9M | 0% | 0% | grad-accum 8, HF downloads |
+| fast | 5 | 2.6M | 0% | 0% | grad-accum 128, mounted data |
+
+The four-template smoke needed **10M tokens** to learn the answer format; both
+diverse runs are far below that threshold. The 0% is a **token-budget failure**,
+not evidence against the v2 data. Short-run throughput was only ~7–8k tokens/s;
+the real 1B pilot uses 6-hour sessions and the full 30h weekly quota.
+
+The TPU/XLA smoke is now queued as the only pre-Dec-5 compute path. If it
+passes, run the 1B pilot on TPU; otherwise wait for the Dec 5 GPU refresh.
