@@ -1908,3 +1908,18 @@ failure. Build the 900M-token diverse v2 corpus (done: 27 families, held-out
 verbs and phrasings, 600 eval problems) and run the 1B-token N4 continual
 pretraining after the Dec 5 GPU refresh. Base remains frozen; public base
 v0.3.1.
+
+## D115 — N4 diverse-10M pilots inconclusive (2026-12-01)
+
+**Result.** Two short diverse-data pilots on the remaining 0.35h GPU trained
+only **2.9M** and **2.6M** tokens. Both produced **0% format** and **0%**
+accuracy on the held-out N1 problems. The four-template smoke needed 10M
+tokens to learn the format, so both runs are below the learning threshold.
+
+**Interpretation.** This is a token-budget failure, not evidence that v2
+diversity fails. Short-run throughput was ~7–8k tokens/s, far below the
+full-run rate; 6-minute windows cannot reproduce the 10M-token smoke.
+
+**Decision.** Do not scale from these runs. The TPU/XLA smoke is queued; if it
+passes, run the 1B pilot on TPU. Otherwise wait for the Dec 5 GPU refresh. Base
+remains clean; public base v0.3.1.
