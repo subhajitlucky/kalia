@@ -82,6 +82,7 @@ def main() -> None:
     print("data", (data_dir / "train.bin").stat().st_size,
           "base", base_ckpt, flush=True)
 
+    import torch_xla
     import torch_xla.core.xla_model as xm
     import torch_xla.distributed.xla_multiprocessing as xmp
     from data import TokenDataset
@@ -137,7 +138,10 @@ def main() -> None:
                             path_in_repo="evals/tpu_smoke.json", repo_id=HF_OUT)
             print("uploaded TPU smoke", flush=True)
 
-    xmp.spawn(_mp_fn, args=(), nprocs=8)
+    if hasattr(torch_xla, "launch"):
+        torch_xla.launch(_mp_fn, args=())
+    else:
+        xmp.spawn(_mp_fn, args=(), nprocs=8)
 
 
 if __name__ == "__main__":
