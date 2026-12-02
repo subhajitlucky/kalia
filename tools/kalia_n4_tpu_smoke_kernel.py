@@ -60,6 +60,63 @@ def find_token() -> str:
     raise SystemExit("HF token unavailable")
 
 
+def _mp_fn(index, data_path: str, base_ckpt: str):
+    import sys
+    sys.path.insert(0, "/kaggle/working/kalia")
+    import torch_xla.core.xla_model as xm
+    from data import TokenDataset
+    from model import GPT, GPTConfig
+
+    torch.manual_seed(2026 + index)
+    device = xm.xla_device()
+    payload = torch.load(base_ckpt, map_location="cpu", weights_only=False)
+    model = GPT(GPTConfig(**payload["config"]["model"]))
+    model.load_state_dict(payload["model"])
+    model = model.to(device).to(torch.bfloat16)
+    ds = TokenDataset(Path(data_path), CONTEXT)
+    opt = torch.optim.AdamW(model.parameters(), lr=1e-4,
+                            betas=(0.9, 0.95), weight_decay=0.1)
+    t0 = time.time()
+    last = 0.0
+    for step in range(SMOKE_STEPS):
+        x, y, attn, loss_mask = ds.get_batch(BATCH, device, return_masks=True)
+        logits, loss = model(x, targets=y, attn_mask=attn,
+                             loss_mask=loss_mask)
+        loss.backward()
+        xm.reduce_gradients(opt)
+        xm.optimizer_step(opt)
+        opt.zero_grad()
+        xm.mark_step()
+        last = float(loss.detach().cpu())
+        if xm.is_master_ordinal():
+            print("step", step + 1, "loss", f"{last:.4f}",
+                  "sec", f"{time.time() - t0:.1f}", flush=True)
+    if xm.is_master_ordinal():
+        world = xm.xrt_world_size() if hasattr(xm, "xrt_world_size") else 1
+        result = {
+            "experiment": "N4-tpu-smoke",
+            "steps": SMOKE_STEPS,
+            "batch": BATCH,
+            "context": CONTEXT,
+            "replicas": int(world),
+            "tokens": SMOKE_STEPS * BATCH * CONTEXT * int(world),
+            "final_loss": last,
+            "seconds": time.time() - t0,
+            "device": str(device),
+            "dtype": "bfloat16",
+            "optimizer": "adamw",
+        }
+        out = Path("/kaggle/working/tpu_smoke.json")
+        out.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+        print(json.dumps(result, indent=2, sort_keys=True), flush=True)
+        from huggingface_hub import HfApi
+        api = HfApi(token=os.environ["HF_TOKEN"])
+        api.create_repo(HF_OUT, private=True, exist_ok=True)
+        api.upload_file(path_or_fileobj=str(out),
+                        path_in_repo="evals/tpu_smoke.json", repo_id=HF_OUT)
+        print("uploaded TPU smoke", flush=True)
+
+
 def main() -> None:
     token = find_token()
     os.environ["HF_TOKEN"] = token
@@ -83,65 +140,12 @@ def main() -> None:
           "base", base_ckpt, flush=True)
 
     import torch_xla
-    import torch_xla.core.xla_model as xm
     import torch_xla.distributed.xla_multiprocessing as xmp
-    from data import TokenDataset
-    from model import GPT, GPTConfig
-
-    def _mp_fn(index):
-        torch.manual_seed(2026 + index)
-        device = xm.xla_device()
-        payload = torch.load(base_ckpt, map_location="cpu", weights_only=False)
-        model = GPT(GPTConfig(**payload["config"]["model"]))
-        model.load_state_dict(payload["model"])
-        model = model.to(device).to(torch.bfloat16)
-        ds = TokenDataset(data_dir / "train.bin", CONTEXT)
-        opt = torch.optim.AdamW(model.parameters(), lr=1e-4,
-                                betas=(0.9, 0.95), weight_decay=0.1)
-        t0 = time.time()
-        last = 0.0
-        for step in range(SMOKE_STEPS):
-            x, y, attn, loss_mask = ds.get_batch(BATCH, device, return_masks=True)
-            logits, loss = model(x, targets=y, attn_mask=attn,
-                                 loss_mask=loss_mask)
-            loss.backward()
-            xm.reduce_gradients(opt)
-            xm.optimizer_step(opt)
-            opt.zero_grad()
-            xm.mark_step()
-            last = float(loss.detach().cpu())
-            if xm.is_master_ordinal():
-                print("step", step + 1, "loss", f"{last:.4f}",
-                      "sec", f"{time.time() - t0:.1f}", flush=True)
-        if xm.is_master_ordinal():
-            world = xm.xrt_world_size() if hasattr(xm, "xrt_world_size") else 1
-            result = {
-                "experiment": "N4-tpu-smoke",
-                "steps": SMOKE_STEPS,
-                "batch": BATCH,
-                "context": CONTEXT,
-                "replicas": int(world),
-                "tokens": SMOKE_STEPS * BATCH * CONTEXT * int(world),
-                "final_loss": last,
-                "seconds": time.time() - t0,
-                "device": str(device),
-                "dtype": "bfloat16",
-                "optimizer": "adamw",
-            }
-            out = Path("/kaggle/working/tpu_smoke.json")
-            out.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
-            print(json.dumps(result, indent=2, sort_keys=True), flush=True)
-            from huggingface_hub import HfApi
-            api = HfApi(token=os.environ["HF_TOKEN"])
-            api.create_repo(HF_OUT, private=True, exist_ok=True)
-            api.upload_file(path_or_fileobj=str(out),
-                            path_in_repo="evals/tpu_smoke.json", repo_id=HF_OUT)
-            print("uploaded TPU smoke", flush=True)
-
+    args = (str(data_dir / "train.bin"), str(base_ckpt))
     if hasattr(torch_xla, "launch"):
-        torch_xla.launch(_mp_fn, args=())
+        torch_xla.launch(_mp_fn, args=args)
     else:
-        xmp.spawn(_mp_fn, args=(), nprocs=8)
+        xmp.spawn(_mp_fn, args=args, nprocs=8)
 
 
 if __name__ == "__main__":
