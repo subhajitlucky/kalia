@@ -1,0 +1,15 @@
+{
+  "id": "subhajitlucky/kalia-xla-cpu-check",
+  "title": "KALIA XLA CPU check",
+  "code_file": "kalia_xla_cpu_check_kernel.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
