@@ -143,7 +143,7 @@ def main() -> None:
     import torch_xla.distributed.xla_multiprocessing as xmp
     args = (str(data_dir / "train.bin"), str(base_ckpt))
     if hasattr(torch_xla, "launch"):
-        torch_xla.launch(_mp_fn, args=args)
+        torch_xla.launch(_mp_fn, args=args, nprocs=8)
     else:
         xmp.spawn(_mp_fn, args=args, nprocs=8)
 
