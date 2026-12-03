@@ -139,13 +139,9 @@ def main() -> None:
     print("data", (data_dir / "train.bin").stat().st_size,
           "base", base_ckpt, flush=True)
 
-    import torch_xla
     import torch_xla.distributed.xla_multiprocessing as xmp
     args = (str(data_dir / "train.bin"), str(base_ckpt))
-    if hasattr(torch_xla, "launch"):
-        torch_xla.launch(_mp_fn, args=args, nprocs=8)
-    else:
-        xmp.spawn(_mp_fn, args=args, nprocs=8)
+    xmp.spawn(_mp_fn, args=args, nprocs=8, start_method="fork")
 
 
 if __name__ == "__main__":
