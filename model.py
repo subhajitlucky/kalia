@@ -197,11 +197,26 @@ def rope_tables(head_dim: int, max_seq_len: int) -> tuple[torch.Tensor, torch.Te
     return torch.cos(freqs), torch.sin(freqs)
 
 
-def apply_rope(x: torch.Tensor, cos: torch.Tensor, sin: torch.Tensor) -> torch.Tensor:
-    """Rotate adjacent (even, odd) pairs in x: (B, H, T, D)."""
+def apply_rope(
+    x: torch.Tensor,
+    cos: torch.Tensor,
+    sin: torch.Tensor,
+    offset: int = 0,
+) -> torch.Tensor:
+    """Rotate adjacent (even, odd) pairs in x: (B, H, T, D).
+
+    ``offset`` is the absolute position of the first token. Full-sequence
+    training uses 0; incremental decoding passes the number of cached tokens.
+    """
     t = x.size(-2)
-    cos = cos[:t].unsqueeze(0).unsqueeze(0)  # (1, 1, T, D/2)
-    sin = sin[:t].unsqueeze(0).unsqueeze(0)
+    table_len = cos.size(0)
+    cos = cos[offset:offset + t].unsqueeze(0).unsqueeze(0)  # (1, 1, T, D/2)
+    sin = sin[offset:offset + t].unsqueeze(0).unsqueeze(0)
+    if cos.size(2) != t:
+        raise ValueError(
+            f"RoPE offset {offset} + {t} tokens exceeds the "
+            f"{table_len} row table"
+        )
     x_even = x[..., 0::2]
     x_odd = x[..., 1::2]
     out_even = x_even * cos - x_odd * sin
@@ -253,8 +268,10 @@ class CausalSelfAttention(nn.Module):
         self.register_buffer("rope_cos", cos, persistent=False)
         self.register_buffer("rope_sin", sin, persistent=False)
 
-    def forward(self, x: torch.Tensor, attn_mask: torch.Tensor | None = None) -> torch.Tensor:
-        b, t, c = x.shape
+    def _project(
+        self, x: torch.Tensor
+    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+        b, t, _ = x.shape
         q, k, v = self.qkv(x).split(
             [
                 self.n_head * self.head_dim,
@@ -269,12 +286,23 @@ class CausalSelfAttention(nn.Module):
         if self.q_norm is not None:
             q = self.q_norm(q)
             k = self.k_norm(k)
-        q = apply_rope(q, self.rope_cos, self.rope_sin) if self.use_rope else q
-        k = apply_rope(k, self.rope_cos, self.rope_sin) if self.use_rope else k
+        return q, k, v
+
+    def _expand(
+        self, k: torch.Tensor, v: torch.Tensor
+    ) -> tuple[torch.Tensor, torch.Tensor]:
         if self.n_kv_head != self.n_head:
             repeat = self.n_head // self.n_kv_head
             k = k.repeat_interleave(repeat, dim=1)
             v = v.repeat_interleave(repeat, dim=1)
+        return k, v
+
+    def forward(self, x: torch.Tensor, attn_mask: torch.Tensor | None = None) -> torch.Tensor:
+        b, t, c = x.shape
+        q, k, v = self._project(x)
+        q = apply_rope(q, self.rope_cos, self.rope_sin) if self.use_rope else q
+        k = apply_rope(k, self.rope_cos, self.rope_sin) if self.use_rope else k
+        k, v = self._expand(k, v)
         # With a document mask the mask already encodes causality, so is_causal
         # must be off; without one, keep the fused causal fast path.
         if attn_mask is None:
@@ -285,6 +313,36 @@ class CausalSelfAttention(nn.Module):
             y = F.scaled_dot_product_attention(
                 q, k, v, attn_mask=attn_mask, dropout_p=self.dropout if self.training else 0.0
             )
+        y = y.transpose(1, 2).contiguous().view(b, t, c)
+        return self.proj(y)
+
+    def forward_with_cache(
+        self, x: torch.Tensor, cache, layer_index: int
+    ) -> torch.Tensor:
+        """Attend with a preallocated cache; write this step's K/V in place.
+
+        A full prompt (t > 1) must start from an empty cache and uses the
+        fused causal mask. Decode (t == 1) attends to every cached key and
+        must not use ``is_causal``: a single query is already the last row.
+        """
+        b, t, c = x.shape
+        if t > 1 and cache.seen != 0:
+            raise ValueError("cached prefill must start with an empty cache")
+        q, k, v = self._project(x)
+        offset = cache.seen
+        if self.use_rope:
+            q = apply_rope(q, self.rope_cos, self.rope_sin, offset)
+            k = apply_rope(k, self.rope_cos, self.rope_sin, offset)
+        cache.write(layer_index, k, v)
+        k_all, v_all = cache.view(layer_index, offset + t)
+        k_all, v_all = self._expand(k_all, v_all)
+        y = F.scaled_dot_product_attention(
+            q,
+            k_all,
+            v_all,
+            dropout_p=self.dropout if self.training else 0.0,
+            is_causal=t > 1,
+        )
         y = y.transpose(1, 2).contiguous().view(b, t, c)
         return self.proj(y)
 
@@ -853,6 +911,21 @@ class Block(nn.Module):
     def forward(self, x: torch.Tensor, attn_mask: torch.Tensor | None = None) -> torch.Tensor:
         return x + self.forward_delta(x, attn_mask)
 
+    def forward_with_cache(
+        self, x: torch.Tensor, cache, layer_index: int
+    ) -> torch.Tensor:
+        """Single-step block for the plain residual path.
+
+        The gated/branch variants transform the stream before the pre-norm;
+        they are outside what the cache covers and are rejected in
+        ``GPT.supports_kv_cache``.
+        """
+        if self.gated is not None or self.branch is not None:
+            raise ValueError("KV cache is only implemented for the plain block")
+        attn = self.attn.forward_with_cache(self.norm1(x), cache, layer_index)
+        mlp = self.mlp(self.norm2(x + attn))
+        return x + attn + mlp
+
 
 class GPT(nn.Module):
     """Decoder-only transformer language model."""
@@ -1357,6 +1430,55 @@ class GPT(nn.Module):
                     aux = aux + block.mlp.aux_loss
             loss = loss + aux
         return logits, loss
+
+    def supports_kv_cache(self) -> bool:
+        """Whether the incremental cache covers this configuration.
+
+        The cache is token-local. The memory, CRB and event workspaces read
+        across chunks; the copy head reads the input prefix; gated/branch
+        residuals change the block geometry; ``n_loops > 1`` re-runs the same
+        blocks over the same tokens. None of those are served today, and a
+        cache that silently ignored them would be wrong rather than fast.
+        """
+        return (
+            self.event is None
+            and self.crb is None
+            and self.memory is None
+            and self.copy is None
+            and self.cfg.n_loops == 1
+            and not self.cfg.gated_residual
+            and not self.cfg.branch_norm
+        )
+
+    @torch.no_grad()
+    def forward_with_cache(self, idx: torch.Tensor, cache) -> torch.Tensor:
+        """One prefill or decode step; writes K/V into ``cache``.
+
+        ``idx`` is the full prompt on the first call (cache empty), then one
+        token per call. Returns logits shaped like ``idx``. The cache advances
+        only after the whole trunk succeeds, so a failed call leaves it
+        unusable rather than half-valid.
+        """
+        if not self.supports_kv_cache():
+            raise ValueError(
+                "KV cache is not implemented for this configuration; "
+                "use forward() instead"
+            )
+        if idx.dim() != 2 or idx.size(1) == 0:
+            raise ValueError("idx must be (batch, tokens) with at least one token")
+        t = idx.size(1)
+        if t > 1 and cache.seen != 0:
+            raise ValueError("cached prefill must start with an empty cache")
+        x = self.tok_emb(idx)
+        for layer_index, block in enumerate(self.blocks):
+            x = block.forward_with_cache(x, cache, layer_index)
+        h = self.norm_f(x)
+        if self.adapter is not None:
+            h = self.adapter(h)
+        logits = self.lm_head(h)
+        logits, _ = self._finish(logits, None, None)
+        cache.advance(t)
+        return logits
 
     @torch.no_grad()
     def encode(self, idx: torch.Tensor, attn_mask: torch.Tensor | None = None) -> torch.Tensor:

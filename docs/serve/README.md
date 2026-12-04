@@ -69,6 +69,9 @@ python serve_kalia.py \
 
 - `--device auto` picks CUDA when available, otherwise CPU.
 - `--dtype float32` is the safe default. `float16` on CPU is usually slower.
+- `--kv-cache` enables the experimental incremental cache. It stays off by
+  default until the Kaggle correctness and speed gate passes; the design and
+  the gate are in [kv-cache.md](kv-cache.md).
 - `--api-key` (or `KALIA_API_KEY`) requires `Authorization: Bearer ...`.
 - `--v031-ckpt` / `--v150-ckpt` point at local files instead of downloading.
 - `--adapter` attaches the X56 LoRA to the v0.3.1 base for the research-preview
@@ -171,8 +174,10 @@ adapter is loaded.
   copying. Context QA was 0.000; held-out instructions 0.35. Research preview.
 - **150M raw:** a better text model than the 58M, with a 9-task mean of 0.4435.
   It is still a base model, and it has no chat adapter.
-- **No KV cache:** every new token re-runs the context. Short generations are
-  fine on a GPU; CPU is slow. This is a demo server, not a production engine.
+- **KV cache:** an experimental incremental cache (`--kv-cache`) avoids
+  re-running the prefix. It is off by default until the real-checkpoint gate
+  passes; see [kv-cache.md](kv-cache.md). Without it, every new token re-runs
+  the context. This is a demo server, not a production engine.
 
 ## Open WebUI
 

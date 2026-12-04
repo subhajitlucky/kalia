@@ -42,6 +42,7 @@ sys.path.insert(0, str(ROOT))
 import torch  # noqa: E402
 import tiktoken  # noqa: E402
 
+from kv_cache import KVCache  # noqa: E402
 from model import GPT, GPTConfig  # noqa: E402
 
 log = logging.getLogger("kalia.serve")
@@ -150,6 +151,7 @@ class Registry:
         adapter: str | None = None,
         adapter_model: str | None = None,
         max_new_tokens: int = DEFAULT_MAX_NEW_TOKENS,
+        use_kv_cache: bool = False,
     ) -> None:
         self.specs = {spec.id: spec for spec in specs}
         self.device = device
@@ -158,6 +160,7 @@ class Registry:
         self.adapter = adapter
         self.adapter_model = adapter_model or (specs[0].id if adapter else None)
         self.max_new_tokens = max_new_tokens
+        self.use_kv_cache = use_kv_cache
         self.engines: dict[str, "KaliaEngine"] = {}
         self.errors: dict[str, str] = {}
         self.load_seconds: dict[str, float] = {}
@@ -174,6 +177,7 @@ class Registry:
                     hf_token=self.hf_token,
                     adapter=self.adapter if self.adapter_model == spec.id else None,
                     max_new_tokens=self.max_new_tokens,
+                    use_kv_cache=self.use_kv_cache,
                 )
             except Exception as exc:  # keep the other model serving
                 self.errors[spec.id] = f"{type(exc).__name__}: {exc}"
@@ -377,6 +381,7 @@ class KaliaEngine:
         step: int | None = None,
         max_new_tokens: int = DEFAULT_MAX_NEW_TOKENS,
         chat_template: str | None = None,
+        use_kv_cache: bool = False,
     ) -> None:
         self.spec = spec
         self.model = model
@@ -388,6 +393,13 @@ class KaliaEngine:
         self.context_len = int(model.cfg.context_len)
         self.eos_id = 50256
         self.parameter_count = sum(p.numel() for p in model.parameters())
+        self.kv_cache_active = bool(use_kv_cache and model.supports_kv_cache())
+        if use_kv_cache and not self.kv_cache_active:
+            log.warning(
+                "%s: KV cache requested but this configuration is not "
+                "supported; falling back to full recompute",
+                spec.id,
+            )
         self.lock = threading.Lock()
 
     def encode(self, text: str) -> list[int]:
@@ -497,8 +509,25 @@ class KaliaEngine:
             idx = torch.tensor(
                 [prompt_ids], dtype=torch.long, device=self.device
             )
+            cache = None
+            logits = None
+            if self.kv_cache_active:
+                max_len = min(self.context_len, len(prompt_ids) + max_new)
+                cfg = self.model.cfg
+                cache = KVCache(
+                    n_layer=cfg.n_layer,
+                    batch=1,
+                    n_kv_head=cfg.n_kv_head or cfg.n_head,
+                    head_dim=cfg.n_embd // cfg.n_head,
+                    max_len=max_len,
+                    dtype=next(self.model.parameters()).dtype,
+                    device=self.device,
+                )
+                logits = self.model.forward_with_cache(idx, cache)
+
             for _ in range(max_new):
-                logits, _ = self.model(idx[:, -self.context_len:])
+                if logits is None:
+                    logits, _ = self.model(idx[:, -self.context_len:])
                 next_id = self._sample_next(
                     logits[:, -1, :],
                     generated,
@@ -514,14 +543,8 @@ class KaliaEngine:
                     break
 
                 generated.append(next_id)
-                idx = torch.cat(
-                    (
-                        idx,
-                        torch.tensor(
-                            [[next_id]], dtype=torch.long, device=self.device
-                        ),
-                    ),
-                    dim=1,
+                token = torch.tensor(
+                    [[next_id]], dtype=torch.long, device=self.device
                 )
                 text = decoder.push(next_id)
                 if text:
@@ -531,6 +554,14 @@ class KaliaEngine:
                     if stop_buffer.stopped:
                         stop_hit = True
                         break
+
+                if cache is not None:
+                    if len(generated) >= max_new or cache.remaining <= 0:
+                        break
+                    logits = self.model.forward_with_cache(token, cache)
+                else:
+                    idx = torch.cat((idx, token), dim=1)
+                    logits = None
 
             if not stop_hit:
                 tail = decoder.flush()
@@ -601,6 +632,7 @@ def load_engine(
     hf_token: str | None = None,
     adapter: str | None = None,
     max_new_tokens: int = DEFAULT_MAX_NEW_TOKENS,
+    use_kv_cache: bool = False,
 ) -> KaliaEngine:
     step: int | None = None
     if spec.format == "ckpt":
@@ -688,6 +720,7 @@ def load_engine(
         step=step,
         max_new_tokens=max_new_tokens,
         chat_template="kalia" if adapter else spec.chat_template,
+        use_kv_cache=use_kv_cache,
     )
 
 
@@ -1405,6 +1438,11 @@ def build_arg_parser() -> argparse.ArgumentParser:
         help="hard cap per request (default: 512)",
     )
     parser.add_argument(
+        "--kv-cache",
+        action="store_true",
+        help="incremental KV cache (experimental until the Kaggle gate passes)",
+    )
+    parser.add_argument(
         "--log-level",
         default="info",
         choices=["debug", "info", "warning", "error"],
@@ -1441,6 +1479,7 @@ def main(argv: list[str] | None = None) -> None:
         adapter=args.adapter,
         adapter_model=args.adapter_model,
         max_new_tokens=args.max_new_tokens,
+        use_kv_cache=args.kv_cache,
     )
     registry.load_all()
     if not registry.engines:
