@@ -1,0 +1,11 @@
+# KALIA serving stack. The model itself only needs torch + tiktoken.
+torch>=2.4
+tiktoken>=0.7
+numpy>=1.26
+huggingface_hub>=0.23
+safetensors>=0.4
+
+# HTTP layer
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.7

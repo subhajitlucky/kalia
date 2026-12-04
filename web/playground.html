@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KALIA playground</title>
+<style>
+  :root {
+    --ink: #0a0c10;
+    --panel: #11151b;
+    --panel-2: #151a22;
+    --line: #232b36;
+    --text: #f2ece2;
+    --muted: #9aa4b2;
+    --faint: #667080;
+    --saffron: #e8b45a;
+    --saffron-2: #f6d38c;
+    --green: #7dd3a7;
+    --red: #f08a8a;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { min-height: 100%; }
+  body {
+    margin: 0;
+    color: var(--text);
+    background:
+      radial-gradient(1100px 520px at 78% -10%, rgba(232,180,90,.12), transparent 62%),
+      radial-gradient(900px 500px at -12% 30%, rgba(125,211,167,.055), transparent 60%),
+      var(--ink);
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  a { color: var(--saffron-2); }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 22px 54px; }
+
+  header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 18px; flex-wrap: wrap; margin-bottom: 22px;
+  }
+  .brand {
+    font-family: var(--serif);
+    font-size: clamp(38px, 6vw, 64px);
+    line-height: .92;
+    letter-spacing: -.03em;
+    margin: 0;
+  }
+  .brand span { color: var(--saffron); font-style: italic; }
+  .tagline { color: var(--muted); margin: 8px 0 0; max-width: 56ch; }
+  .badge {
+    border: 1px solid rgba(232,180,90,.34);
+    color: var(--saffron-2);
+    background: rgba(232,180,90,.07);
+    border-radius: 999px;
+    padding: 7px 12px;
+    font-size: 11px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .notice {
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--saffron);
+    background: linear-gradient(90deg, rgba(232,180,90,.075), rgba(232,180,90,.018));
+    color: var(--muted);
+    border-radius: 10px;
+    padding: 11px 14px;
+    margin-bottom: 18px;
+  }
+  .notice strong { color: var(--text); font-weight: 600; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } }
+
+  .panel {
+    background: linear-gradient(180deg, rgba(255,255,255,.018), transparent 36%), var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 18px 50px rgba(0,0,0,.22);
+    overflow: hidden;
+  }
+  .panel-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 12px 15px; border-bottom: 1px solid var(--line);
+    background: rgba(255,255,255,.012);
+  }
+  .panel-head .title { color: var(--muted); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+  .panel-body { padding: 15px; }
+
+  .row { display: flex; gap: 11px; flex-wrap: wrap; }
+  .row > * { flex: 1 1 180px; min-width: 0; }
+  label.field { display: block; }
+  label.field > span {
+    display: block; color: var(--faint); font-size: 10.5px;
+    letter-spacing: .1em; text-transform: uppercase; margin-bottom: 6px;
+  }
+  select, input[type="text"], input[type="password"], textarea {
+    width: 100%;
+    color: var(--text);
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 10px 11px;
+    font: inherit;
+    outline: none;
+  }
+  select:focus, input:focus, textarea:focus { border-color: rgba(232,180,90,.62); }
+  textarea { resize: vertical; min-height: 132px; line-height: 1.55; }
+  .hint { color: var(--faint); font-size: 11px; margin-top: 5px; }
+
+  .chips { display: flex; gap: 7px; flex-wrap: wrap; margin: 10px 0 2px; }
+  .chip {
+    border: 1px solid var(--line); background: transparent; color: var(--muted);
+    border-radius: 999px; padding: 5px 9px; font: inherit; font-size: 11px;
+    cursor: pointer;
+  }
+  .chip:hover { color: var(--text); border-color: rgba(232,180,90,.5); }
+
+  .sliders { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+  @media (max-width: 560px) { .sliders { grid-template-columns: 1fr; } }
+  .slider label { display: flex; justify-content: space-between; gap: 8px; color: var(--faint); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; }
+  .slider output { color: var(--saffron-2); }
+  input[type="range"] { width: 100%; accent-color: var(--saffron); margin: 7px 0 0; }
+
+  .actions { display: flex; gap: 9px; margin-top: 15px; flex-wrap: wrap; }
+  button {
+    font: inherit; border-radius: 9px; padding: 10px 14px; cursor: pointer;
+    border: 1px solid var(--line); background: var(--panel-2); color: var(--text);
+  }
+  button:hover { border-color: rgba(232,180,90,.5); }
+  button.primary {
+    background: linear-gradient(180deg, var(--saffron-2), var(--saffron));
+    color: #201607; border-color: transparent; font-weight: 700;
+  }
+  button.primary:hover { filter: brightness(1.04); }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+
+  .status { color: var(--faint); font-size: 11.5px; margin-top: 10px; min-height: 18px; }
+  .status.err { color: var(--red); }
+  .status.ok { color: var(--green); }
+
+  .output-panel { min-height: 100%; display: flex; flex-direction: column; }
+  .output-panel .panel-body { flex: 1; display: flex; flex-direction: column; }
+  #output {
+    flex: 1;
+    min-height: 300px;
+    max-height: 62vh;
+    overflow: auto;
+    margin: 0;
+    padding: 3px 2px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: var(--mono);
+    font-size: 13.5px;
+    color: #e9e2d6;
+  }
+  #output:empty::before { content: "The continuation appears here."; color: var(--faint); }
+  .cursor::after {
+    content: "▍";
+    color: var(--saffron);
+    animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  .stats { color: var(--faint); font-size: 11px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .stats b { color: var(--muted); font-weight: 500; }
+
+  footer { color: var(--faint); font-size: 11.5px; margin-top: 22px; display: flex; gap: 14px; flex-wrap: wrap; }
+  footer span { color: var(--muted); }
+  .keybox { display: none; margin-bottom: 12px; }
+  .keybox.show { display: block; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1 class="brand">KALIA <span>playground</span></h1>
+      <p class="tagline">A from-scratch language model, served from your own machine. Type a beginning; it continues. That is the whole trick.</p>
+    </div>
+    <div class="badge">base model · not an assistant</div>
+  </header>
+
+  <div class="notice">
+    <strong>What this is.</strong> KALIA is a base model. It predicts the next token; it does not follow instructions.
+    “Continue text” is the honest mode. “Chat (experimental)” only wraps your message in the
+    <code>User:</code> / <code>Assistant:</code> format from the X56 probe — expect strange, narrow answers, not ChatGPT.
+  </div>
+
+  <div class="grid">
+    <section class="panel">
+      <div class="panel-head">
+        <div class="title">prompt</div>
+        <div class="stats" id="model-meta"></div>
+      </div>
+      <div class="panel-body">
+        <div class="keybox" id="keybox">
+          <label class="field">
+            <span>API key</span>
+            <input id="api-key" type="password" autocomplete="off" placeholder="Bearer token for this server">
+          </label>
+          <div class="hint">The server has auth enabled. The key is kept in this browser tab only.</div>
+        </div>
+
+        <div class="row">
+          <label class="field">
+            <span>model</span>
+            <select id="model"></select>
+          </label>
+          <label class="field">
+            <span>mode</span>
+            <select id="mode">
+              <option value="continue">Continue text</option>
+              <option value="chat">Chat (experimental)</option>
+            </select>
+          </label>
+        </div>
+
+        <div style="height:12px"></div>
+        <label class="field">
+          <span id="prompt-label">beginning</span>
+          <textarea id="prompt" spellcheck="false">Once upon a time, in a village by the river,</textarea>
+        </label>
+        <div class="chips" id="chips"></div>
+
+        <div class="sliders">
+          <div class="slider">
+            <label for="max-new">new tokens <output id="max-new-out">160</output></label>
+            <input id="max-new" type="range" min="8" max="512" step="8" value="160">
+          </div>
+          <div class="slider">
+            <label for="temperature">temperature <output id="temperature-out">0.80</output></label>
+            <input id="temperature" type="range" min="0" max="1.5" step="0.05" value="0.8">
+          </div>
+          <div class="slider">
+            <label for="top-k">top-k <output id="top-k-out">200</output></label>
+            <input id="top-k" type="range" min="0" max="500" step="10" value="200">
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="primary" id="run">Generate</button>
+          <button id="stop" disabled>Stop</button>
+          <button id="clear">Clear</button>
+        </div>
+        <div class="status" id="status"></div>
+      </div>
+    </section>
+
+    <section class="panel output-panel">
+      <div class="panel-head">
+        <div class="title">continuation</div>
+        <div class="stats" id="stats"></div>
+      </div>
+      <div class="panel-body">
+        <pre id="output" aria-live="polite"></pre>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <span>every weight learned from scratch</span>
+    <span>free Kaggle training</span>
+    <span>no tools · no retrieval · no borrowed inference</span>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const modelEl = $("model");
+  const modeEl = $("mode");
+  const promptEl = $("prompt");
+  const promptLabel = $("prompt-label");
+  const outputEl = $("output");
+  const statusEl = $("status");
+  const statsEl = $("stats");
+  const modelMetaEl = $("model-meta");
+  const runEl = $("run");
+  const stopEl = $("stop");
+  const clearEl = $("clear");
+  const keybox = $("keybox");
+  const keyEl = $("api-key");
+
+  const maxNewEl = $("max-new");
+  const tempEl = $("temperature");
+  const topKEl = $("top-k");
+  const maxNewOut = $("max-new-out");
+  const tempOut = $("temperature-out");
+  const topKOut = $("top-k-out");
+
+  let config = null;
+  let controller = null;
+  let running = false;
+
+  const examples = {
+    continue: [
+      "Once upon a time, in a village by the river,",
+      "The old astronomer wrote in her notebook:",
+      "The machine woke up and said,",
+      "Q: What is 2 + 2?\nA:",
+    ],
+    chat: [
+      "Hello",
+      "What is your name?",
+      "What is 7 + 5?",
+    ],
+  };
+
+  function fmt(n) {
+    if (n === null || n === undefined) return "";
+    if (n >= 1e9) return (n / 1e9).toFixed(2) + "B";
+    if (n >= 1e6) return (n / 1e6).toFixed(1) + "M";
+    if (n >= 1e3) return (n / 1e3).toFixed(1) + "k";
+    return String(n);
+  }
+
+  function setStatus(text, cls = "") {
+    statusEl.textContent = text || "";
+    statusEl.className = "status" + (cls ? " " + cls : "");
+  }
+
+  function currentModel() {
+    if (!config || !config.models.length) return null;
+    return config.models.find((m) => m.id === modelEl.value) || config.models[0];
+  }
+
+  function refreshModelMeta() {
+    const model = currentModel();
+    if (!model) {
+      modelMetaEl.textContent = "";
+      return;
+    }
+    modelMetaEl.innerHTML = "";
+    const bits = [
+      fmt(model.parameters) + " params",
+      fmt(model.context_length) + " ctx",
+    ];
+    bits.forEach((bit, i) => {
+      if (i) {
+        const sep = document.createElement("span");
+        sep.textContent = "·";
+        modelMetaEl.appendChild(sep);
+      }
+      const span = document.createElement("span");
+      span.textContent = bit;
+      modelMetaEl.appendChild(span);
+    });
+  }
+
+  function fillModels() {
+    modelEl.innerHTML = "";
+    (config.models || []).forEach((model) => {
+      const option = document.createElement("option");
+      option.value = model.id;
+      option.textContent = model.loaded
+        ? model.name || model.id
+        : (model.name || model.id) + " (not loaded)";
+      option.disabled = !model.loaded;
+      modelEl.appendChild(option);
+    });
+    if (config.default_model) modelEl.value = config.default_model;
+    refreshModelMeta();
+  }
+
+  function fillExamples() {
+    const box = $("chips");
+    box.innerHTML = "";
+    const mode = modeEl.value;
+    (examples[mode] || []).forEach((text) => {
+      const button = document.createElement("button");
+      button.className = "chip";
+      button.type = "button";
+      button.textContent = text.split("\n")[0].slice(0, 34) + (text.length > 34 ? "…" : "");
+      button.addEventListener("click", () => {
+        promptEl.value = text;
+        promptEl.focus();
+      });
+      box.appendChild(button);
+    });
+    promptLabel.textContent = mode === "chat" ? "your message" : "beginning";
+  }
+
+  function authHeaders() {
+    const key = keyEl.value.trim() || sessionStorage.getItem("kalia_key") || "";
+    return key ? { "Authorization": "Bearer " + key } : {};
+  }
+
+  async function readError(response) {
+    try {
+      const body = await response.json();
+      if (body && body.error && body.error.message) return body.error.message;
+      if (body && body.detail) return JSON.stringify(body.detail);
+    } catch (_) {}
+    return response.status + " " + response.statusText;
+  }
+
+  function appendOutput(text) {
+    outputEl.textContent += text;
+    outputEl.scrollTop = outputEl.scrollHeight;
+  }
+
+  function setRunning(value) {
+    running = value;
+    runEl.disabled = value;
+    stopEl.disabled = !value;
+    outputEl.classList.toggle("cursor", value);
+  }
+
+  async function generate() {
+    if (running) return;
+    const model = currentModel();
+    if (!model) {
+      setStatus("No model is loaded on the server.", "err");
+      return;
+    }
+    const key = keyEl.value.trim();
+    if (key) sessionStorage.setItem("kalia_key", key);
+
+    const body = {
+      model: model.id,
+      mode: modeEl.value,
+      prompt: promptEl.value,
+      max_new_tokens: Number(maxNewEl.value),
+      temperature: Number(tempEl.value),
+      top_k: Number(topKEl.value),
+      top_p: 1.0,
+      stream: true,
+    };
+
+    outputEl.textContent = "";
+    statsEl.textContent = "";
+    setStatus("loading the model into its forward pass…");
+    setRunning(true);
+    controller = new AbortController();
+    const started = performance.now();
+    let promptTokens = null;
+    let completionTokens = null;
+    let finish = null;
+
+    try {
+      const response = await fetch("/api/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", ...authHeaders() },
+        body: JSON.stringify(body),
+        signal: controller.signal,
+      });
+      if (!response.ok) throw new Error(await readError(response));
+      if (!response.body) throw new Error("This browser does not support streaming responses.");
+
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        let split;
+        while ((split = buffer.indexOf("\n\n")) >= 0) {
+          const block = buffer.slice(0, split);
+          buffer = buffer.slice(split + 2);
+          for (const line of block.split("\n")) {
+            if (!line.startsWith("data: ")) continue;
+            const raw = line.slice(6);
+            if (raw === "[DONE]") continue;
+            let event;
+            try { event = JSON.parse(raw); } catch (_) { continue; }
+            if (event.type === "start") {
+              promptTokens = event.prompt_tokens;
+              setStatus("generating…");
+            } else if (event.type === "text") {
+              appendOutput(event.text);
+            } else if (event.type === "done") {
+              promptTokens = event.usage ? event.usage.prompt_tokens : promptTokens;
+              completionTokens = event.usage ? event.usage.completion_tokens : null;
+              finish = event.finish_reason;
+            } else if (event.type === "error") {
+              throw new Error(event.message);
+            }
+          }
+        }
+      }
+
+      const seconds = (performance.now() - started) / 1000;
+      const rate = completionTokens ? (completionTokens / seconds).toFixed(1) + " tok/s" : "";
+      statsEl.innerHTML = "";
+      const bits = [
+        promptTokens !== null ? promptTokens + " prompt" : "",
+        completionTokens !== null ? completionTokens + " new" : "",
+        rate,
+        finish || "",
+      ].filter(Boolean);
+      bits.forEach((bit, i) => {
+        if (i) {
+          const sep = document.createElement("span");
+          sep.textContent = "·";
+          statsEl.appendChild(sep);
+        }
+        const span = document.createElement("span");
+        span.textContent = bit;
+        statsEl.appendChild(span);
+      });
+      setStatus("done in " + seconds.toFixed(1) + "s", "ok");
+    } catch (error) {
+      if (error.name === "AbortError") {
+        setStatus("stopped", "");
+      } else {
+        setStatus(String(error.message || error), "err");
+      }
+    } finally {
+      controller = null;
+      setRunning(false);
+    }
+  }
+
+  function stop() {
+    if (controller) controller.abort();
+  }
+
+  function clearAll() {
+    outputEl.textContent = "";
+    statsEl.textContent = "";
+    setStatus("");
+  }
+
+  async function boot() {
+    try {
+      const response = await fetch("/api/config");
+      if (!response.ok) throw new Error(await readError(response));
+      config = await response.json();
+      fillModels();
+      fillExamples();
+      if (config.auth_required) {
+        keybox.classList.add("show");
+        keyEl.value = sessionStorage.getItem("kalia_key") || "";
+      }
+      const loaded = (config.models || []).filter((m) => m.loaded).length;
+      if (!loaded) {
+        setStatus("The server has no loaded models. Check /health.", "err");
+      } else {
+        setStatus(loaded + " model" + (loaded === 1 ? "" : "s") + " ready on " + config.device);
+      }
+    } catch (error) {
+      setStatus("Cannot reach the server: " + String(error.message || error), "err");
+    }
+  }
+
+  maxNewEl.addEventListener("input", () => { maxNewOut.textContent = maxNewEl.value; });
+  tempEl.addEventListener("input", () => { tempOut.textContent = Number(tempEl.value).toFixed(2); });
+  topKEl.addEventListener("input", () => { topKOut.textContent = topKEl.value; });
+  modeEl.addEventListener("change", fillExamples);
+  modelEl.addEventListener("change", refreshModelMeta);
+  runEl.addEventListener("click", generate);
+  stopEl.addEventListener("click", stop);
+  clearEl.addEventListener("click", clearAll);
+  promptEl.addEventListener("keydown", (event) => {
+    if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+      event.preventDefault();
+      generate();
+    }
+  });
+
+  boot();
+})();
+</script>
+</body>
+</html>

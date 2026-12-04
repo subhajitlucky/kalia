@@ -201,6 +201,8 @@ kalia/
   ablate.py              # sequential micro-ablation runner (+ Abhimanyu-gap readout)
   optim.py               # Muon / Muon+ / AdamW hybrid optimizer
   sample.py              # generate text from a checkpoint
+  serve_kalia.py         # OpenAI-compatible server + browser playground
+  web/playground.html    # the page served at /
   retrieval.py           # lexical BM25 lookup: the model reads what it cannot store
   best_of_n.py           # sample N continuations, rank by the model's own log-prob
   entity_decode.py       # sample N continuations, keep the one that keeps its characters
@@ -224,6 +226,7 @@ kalia/
   docs/research/         # technique surveys with honest prior-art verdicts
   docs/preregistrations/ # hash-anchored pre-registrations + LEDGER
   docs/legal/            # training-data licence matrix
+  docs/serve/            # local serving + Open WebUI guide
   docs/public/           # model cards, publish checklist,
                          #   and portfolio-full-build-log.md — the whole story,
                          #   chapter by chapter, from the first build to the audit
@@ -258,6 +261,31 @@ convention:
   write that reports success is not evidence the write landed.
 - **Never add a commit trailer.** This repo's history carries none. See
   [`docs/COMMIT_CONVENTION.md`](docs/COMMIT_CONVENTION.md).
+
+## Talk to it
+
+The base model is a **text continuer**, not an assistant. We ship a small local
+harness that does not touch a checkpoint:
+
+```bash
+pip install -r requirements-serve.txt
+python serve_kalia.py --models kalia-v031
+```
+
+Then open <http://127.0.0.1:8000/>. For the private 150M research base:
+
+```bash
+export HF_TOKEN=...
+python serve_kalia.py --models kalia-v031,kalia-v150
+```
+
+The same process exposes an OpenAI-compatible API at `/v1`, so Open WebUI can
+connect to it. The model is unchanged; the harness is a door, not a capability
+release. The X56 chat adapter remains a null research preview.
+
+- [Serving guide](docs/serve/README.md)
+- [Open WebUI setup](docs/serve/open-webui.md)
+- [Why it will feel small](docs/serve/README.md#what-it-will-feel-like)
 
 ## Kaggle runbook
 
