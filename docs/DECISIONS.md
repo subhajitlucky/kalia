@@ -1923,3 +1923,29 @@ full-run rate; 6-minute windows cannot reproduce the 10M-token smoke.
 **Decision.** Do not scale from these runs. The TPU/XLA smoke is queued; if it
 passes, run the 1B pilot on TPU. Otherwise wait for the Dec 5 GPU refresh. Base
 remains clean; public base v0.3.1.
+
+## D116 — Serving KV cache: on by default after a real-checkpoint gate (2026-12-04)
+
+**Change.** `kv_cache.py` preallocates per-layer K/V buffers and writes new
+tokens in place; `model.py` gains offset-aware RoPE and an additive
+`forward_with_cache` path. The training forward path is unchanged. This is an
+inference-only serving change and does not touch the 150M base weights, config,
+or checkpoints.
+
+**Gate.** Kernel `subhajitlucky/kalia-kv-bench` (Kaggle CPU, commit `0a372aa`)
+loaded both real checkpoints. Prefill and 32 teacher-forced decode steps
+matched the recompute path within **3.9e-5** (58M) and **5.3e-5** (150M), with
+32/32 argmax and identical 48-token greedy continuations. Kernel
+`subhajitlucky/kalia-serve-smoke` v4 (commit `f0b2b13`) then produced identical
+greedy text through both paths, 58M and 150M, and both engines reported the
+cache active.
+
+**Speed.** At 128 prompt + 256 new tokens, cached was **16.91×** faster (58M)
+and **14.96×** faster (150M); at 512 + 128, **29.49×** / **24.08×**. Cache
+memory is 41.9 MB (58M) and 159.4 MB (150M) at full 1K context.
+
+**Decision.** `--kv-cache` is the server default; `--no-kv-cache` keeps the old
+full-recompute path for comparison. Rejected: PagedAttention, KV quantization,
+eviction/sliding window, and prefix caching — none pay for themselves at
+batch=1, 1K context, fp32 CPU. Design and rejected alternatives are in
+`docs/serve/kv-cache.md`. Base remains frozen; public base v0.3.1.
