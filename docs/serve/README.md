@@ -205,6 +205,30 @@ prompt rendering, stop handling, auth, and OpenAI chunk shapes **without
 loading any weights or running the model**. Per the project rule, real model
 inference belongs on Kaggle, not the developer laptop.
 
+### Real-model smoke — 2026-12-04
+
+Kernel **subhajitlucky/kalia-serve-smoke** (Kaggle CPU, 4 cores,
+`torch 2.11.0+cpu`) loaded both checkpoints and returned `ok: true`.
+
+| check | result |
+|---|---:|
+| both checkpoints loaded | 58M + 150M |
+| load time, both | 22.6 s |
+| 58M completion, 12 greedy tokens | 0.63 s |
+| 150M completion, 8 greedy tokens | 0.85 s |
+| 58M chat, 12 greedy tokens | 0.43 s |
+| streaming chat | 11 chunks + `[DONE]` |
+| playground SSE | text + `[DONE]` |
+
+The 58M chat reply was:
+
+> `- The name of the person who is in charge of the`
+
+That is not an answer to “Hello”. It is the base model continuing the text. The
+smoke proves the pipe, not the capability. No GPU quota was used.
+
+The run is reproducible from `tools/kalia_serve_smoke_kernel.py`.
+
 ## Design notes
 
 - **One model lock.** Generation is serialized because the model is a single
