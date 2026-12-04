@@ -25,6 +25,8 @@ os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 HF_BASE = "kalia-lm/kalia-v150-run"
 HF_DATA = "kalia-lm/kalia-n4-data"
 HF_RUN = "kalia-lm/kalia-n4-run"
+COMMIT = "N4_TRAIN_COMMIT"
+ROOT = Path("/kaggle/working/kalia")
 TARGET_TOKENS = 1_000_000_000
 TARGET_TOTAL_TOKENS = 2_517_106_688 + TARGET_TOKENS
 MAX_MINUTES = 360
@@ -33,11 +35,25 @@ MICRO_BATCH = 2
 GRAD_ACCUM = 128
 
 
-def find_code_root() -> str:
-    hits = sorted(glob.glob("/kaggle/input/**/train.py", recursive=True))
-    preferred = [p for p in hits if "/kalia-code-dev/" in p]
-    assert preferred, f"kalia-code-dev not attached: {hits}"
-    return os.path.dirname(preferred[0])
+def sh(cmd: list[str]) -> None:
+    print("+", " ".join(cmd), flush=True)
+    subprocess.run(cmd, check=True)
+
+
+def checkout_code() -> Path:
+    """Fetch the exact training code, not the stale kalia-code-dev snapshot.
+
+    The snapshot predates the generator fix that keeps resumed sessions from
+    replaying the same data windows.
+    """
+    if ROOT.exists():
+        sh(["rm", "-rf", str(ROOT)])
+    sh(["git", "init", str(ROOT)])
+    sh(["git", "-C", str(ROOT), "remote", "add", "origin",
+        "https://github.com/subhajitlucky/kalia.git"])
+    sh(["git", "-C", str(ROOT), "fetch", "--depth", "1", "origin", COMMIT])
+    sh(["git", "-C", str(ROOT), "checkout", "FETCH_HEAD"])
+    return ROOT
 
 
 def find_token() -> str:
@@ -85,12 +101,9 @@ def local_ckpt(token: str) -> Path:
 
 
 def main() -> None:
-    code_root = find_code_root()
-    work = "/kaggle/working/kalia"
-    if not os.path.exists(work):
-        shutil.copytree(code_root, work)
+    work = checkout_code()
     os.chdir(work)
-    sys.path.insert(0, work)
+    sys.path.insert(0, str(work))
     for req in ("train.py", "model.py", "optim.py", "data.py", "eval_val.py"):
         assert os.path.exists(req), f"{req} missing"
 
