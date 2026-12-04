@@ -52,7 +52,7 @@ def main() -> None:
     import torch
     from fastapi.testclient import TestClient
 
-    from serve_kalia import DEFAULT_SPECS, Registry, create_app
+    from serve_kalia import DEFAULT_SPECS, KaliaEngine, Registry, create_app
 
     token = hf_token()
     os.environ["HF_TOKEN"] = token
@@ -71,6 +71,7 @@ def main() -> None:
         device=torch.device("cpu"),
         dtype=torch.float32,
         hf_token=token,
+        use_kv_cache=True,
     )
     registry.load_all()
     report["load_seconds"] = round(time.time() - started, 2)
@@ -78,6 +79,10 @@ def main() -> None:
     report["load_errors"] = registry.errors
     report["parameters"] = {
         model_id: engine.parameter_count
+        for model_id, engine in registry.engines.items()
+    }
+    report["kv_cache_active"] = {
+        model_id: engine.kv_cache_active
         for model_id, engine in registry.engines.items()
     }
     if "kalia-v031" not in registry.engines:
@@ -207,6 +212,48 @@ def main() -> None:
             "error": registry.errors.get("kalia-v150"),
         }
 
+    def greedy_text(engine: KaliaEngine, prompt: str, tokens: int = 8) -> str:
+        events = list(
+            engine.generate_events(
+                prompt,
+                max_new_tokens=tokens,
+                temperature=0,
+                top_k=0,
+                top_p=1.0,
+            )
+        )
+        return "".join(
+            event["text"] for event in events if event["type"] == "text"
+        )
+
+    equivalence = {}
+    for model_id, engine in registry.engines.items():
+        plain = KaliaEngine(
+            engine.spec,
+            engine.model,
+            engine.encoding,
+            engine.device,
+            max_new_tokens=engine.max_new_tokens,
+            chat_template=engine.chat_template,
+            use_kv_cache=False,
+        )
+        cached = KaliaEngine(
+            engine.spec,
+            engine.model,
+            engine.encoding,
+            engine.device,
+            max_new_tokens=engine.max_new_tokens,
+            chat_template=engine.chat_template,
+            use_kv_cache=True,
+        )
+        plain_text = greedy_text(plain, "Once upon a time")
+        cached_text = greedy_text(cached, "Once upon a time")
+        equivalence[model_id] = {
+            "match": plain_text == cached_text,
+            "text": cached_text,
+        }
+    report["tests"]["cache_equivalence"] = equivalence
+
     report["ok"] = (
         report["tests"]["health"]["status_code"] == 200
         and report["tests"]["completion_58m"]["status_code"] == 200
@@ -214,6 +261,8 @@ def main() -> None:
         and report["tests"]["chat_stream_58m"]["has_done"]
         and report["tests"]["playground_58m"]["has_done"]
         and ("kalia-v150" in registry.engines)
+        and all(report["kv_cache_active"].values())
+        and all(item["match"] for item in equivalence.values())
     )
     OUT.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     print(json.dumps(report, indent=2, sort_keys=True), flush=True)

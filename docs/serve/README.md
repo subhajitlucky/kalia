@@ -69,9 +69,11 @@ python serve_kalia.py \
 
 - `--device auto` picks CUDA when available, otherwise CPU.
 - `--dtype float32` is the safe default. `float16` on CPU is usually slower.
-- `--kv-cache` enables the experimental incremental cache. It stays off by
-  default until the Kaggle correctness and speed gate passes; the design and
-  the gate are in [kv-cache.md](kv-cache.md).
+- `--kv-cache` is on by default. It preallocates K/V per layer and avoids
+  re-running the prefix; `--no-kv-cache` restores the old path. The design and
+  the real-checkpoint gate are in [kv-cache.md](kv-cache.md). Measured on
+  Kaggle CPU: 14.96× (150M) and 16.91× (58M) at 128 prompt + 256 new tokens,
+  with identical greedy tokens.
 - `--api-key` (or `KALIA_API_KEY`) requires `Authorization: Bearer ...`.
 - `--v031-ckpt` / `--v150-ckpt` point at local files instead of downloading.
 - `--adapter` attaches the X56 LoRA to the v0.3.1 base for the research-preview
@@ -174,10 +176,12 @@ adapter is loaded.
   copying. Context QA was 0.000; held-out instructions 0.35. Research preview.
 - **150M raw:** a better text model than the 58M, with a 9-task mean of 0.4435.
   It is still a base model, and it has no chat adapter.
-- **KV cache:** an experimental incremental cache (`--kv-cache`) avoids
-  re-running the prefix. It is off by default until the real-checkpoint gate
-  passes; see [kv-cache.md](kv-cache.md). Without it, every new token re-runs
-  the context. This is a demo server, not a production engine.
+- **KV cache:** the incremental cache is on by default and avoids re-running
+  the prefix. The real checkpoints matched the old path exactly, and the
+  measured speedup was 14.96× (150M) / 16.91× (58M) at 128 prompt + 256 new
+  tokens. `--no-kv-cache` restores full recompute; see
+  [kv-cache.md](kv-cache.md). This is still a demo server, not a production
+  engine.
 
 ## Open WebUI
 

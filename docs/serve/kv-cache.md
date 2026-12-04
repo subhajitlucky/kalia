@@ -92,6 +92,30 @@ Kaggle CPU, real checkpoints:
 Only then does `--kv-cache` become the server default. If the measurement
 disagrees, the measurement wins and the cache stays off.
 
+## Result — 2026-12-04
+
+Kernel **subhajitlucky/kalia-kv-bench** (Kaggle CPU, 4 threads,
+`torch 2.11.0+cpu`, commit `0a372aa`) loaded both checkpoints and passed every
+check.
+
+| model | prefill diff | decode diff | argmax | greedy | cache @ 1K |
+|---|---:|---:|---:|---:|---:|
+| 58M | 1.62e-5 | 3.89e-5 | 32/32 | identical | 41.9 MB |
+| 150M | 2.05e-5 | 5.25e-5 | 32/32 | identical | 159.4 MB |
+
+Tokens/second, cached against the old full-recompute path:
+
+| prompt + new | 58M | 150M |
+|---|---:|---:|
+| 16 + 32 | 2.95× | 3.09× |
+| 128 + 32 | 7.51× | 5.72× |
+| 128 + 128 | 12.24× | 6.79× |
+| 128 + 256 | 16.91× | 14.96× |
+| 512 + 128 | 29.49× | 24.08× |
+
+The gate passed, so `--kv-cache` is the server default. `--no-kv-cache` keeps
+the old path for comparison or debugging.
+
 ## References
 
 - N. Shazeer, *Fast Transformer Decoding: One Write-Head is All You Need*,

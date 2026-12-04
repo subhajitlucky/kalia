@@ -1439,8 +1439,9 @@ def build_arg_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--kv-cache",
-        action="store_true",
-        help="incremental KV cache (experimental until the Kaggle gate passes)",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="incremental KV cache (default: on; --no-kv-cache recomputes)",
     )
     parser.add_argument(
         "--log-level",

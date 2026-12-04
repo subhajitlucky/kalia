@@ -8,6 +8,7 @@ from serve_kalia import (
     DEFAULT_SPECS,
     Registry,
     StopBuffer,
+    build_arg_parser,
     content_to_text,
     create_app,
     normalize_stop,
@@ -69,6 +70,15 @@ def test_parse_model_ids_rejects_unknown() -> None:
     assert parse_model_ids("kalia-v031, kalia-v150") == ["kalia-v031", "kalia-v150"]
     with pytest.raises(SystemExit):
         parse_model_ids("kalia-v031,not-a-model")
+
+
+def test_kv_cache_is_on_by_default() -> None:
+    parser = build_arg_parser()
+    assert parser.parse_args(["--models", "kalia-v031"]).kv_cache is True
+    assert (
+        parser.parse_args(["--models", "kalia-v031", "--no-kv-cache"]).kv_cache
+        is False
+    )
 
 
 def test_normalize_stop_deduplicates() -> None:
