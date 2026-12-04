@@ -141,7 +141,7 @@ def main() -> None:
 
     import torch_xla.distributed.xla_multiprocessing as xmp
     args = (str(data_dir / "train.bin"), str(base_ckpt))
-    xmp.spawn(_mp_fn, args=args, nprocs=8, start_method="fork")
+    xmp.spawn(_mp_fn, args=args, nprocs=None, start_method="fork")
 
 
 if __name__ == "__main__":
