@@ -22,7 +22,7 @@ from pathlib import Path
 
 import torch
 
-COMMIT = "KV_BENCH_COMMIT"
+COMMIT = "0a372aa9f9208d45193b83a112bd49ec851be63f"
 ROOT = Path("/kaggle/working/kalia")
 OUT = Path("/kaggle/working/kv_bench.json")
 
