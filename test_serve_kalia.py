@@ -26,6 +26,7 @@ class FakeEngine:
         self.spec = DEFAULT_SPECS["kalia-v031"]
         self.parameter_count = 57_856_256
         self.context_len = 1024
+        self.chat_template = "kalia"
         self.last: dict | None = None
 
     def generate_events(self, prompt: str, **kwargs):
@@ -115,6 +116,27 @@ def test_render_chat_uses_x56_format() -> None:
 
 def test_render_chat_plain_mode() -> None:
     assert render_chat([{"role": "user", "content": "Hi"}], "plain") == "Hi\n"
+
+
+def test_base_models_default_to_plain_continuation() -> None:
+    assert DEFAULT_SPECS["kalia-v031"].chat_template == "plain"
+    assert DEFAULT_SPECS["kalia-v150"].chat_template == "plain"
+
+
+def test_chat_plain_mode_does_not_invent_roles() -> None:
+    registry, engine = fake_registry()
+    engine.chat_template = "plain"
+    client = TestClient(create_app(registry))
+    response = client.post(
+        "/v1/chat/completions",
+        json={
+            "model": "kalia-v031",
+            "messages": [{"role": "user", "content": "Hi"}],
+        },
+    )
+    assert response.status_code == 200
+    assert engine.last is not None
+    assert engine.last["prompt"] == "Hi\n"
 
 
 def test_models_endpoint() -> None:

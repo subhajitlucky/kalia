@@ -191,8 +191,9 @@
 
   <div class="notice">
     <strong>What this is.</strong> KALIA is a base model. It predicts the next token; it does not follow instructions.
-    “Continue text” is the honest mode. “Chat (experimental)” only wraps your message in the
-    <code>User:</code> / <code>Assistant:</code> format from the X56 probe — expect strange, narrow answers, not ChatGPT.
+    “Continue text” is the honest mode. “Chat (experimental)” sends your message as a plain
+    continuation; if the server was started with the X56 adapter, it uses the
+    <code>User:</code> / <code>Assistant:</code> format instead. Expect strange, narrow answers, not ChatGPT.
   </div>
 
   <div class="grid">

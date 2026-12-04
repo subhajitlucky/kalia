@@ -16,13 +16,15 @@ KALIA is unchanged.
 |---|---|
 | `serve_kalia.py` | loads a checkpoint, exposes `/v1`, streams tokens |
 | `web/playground.html` | the page at `/` — type a beginning, read the continuation |
-| `/v1/chat/completions` | wraps messages in `User:` / `Assistant:` and returns the continuation |
+| `/v1/chat/completions` | continues the last message; with `--adapter`, wraps in `User:` / `Assistant:` |
 | `/v1/completions` | raw continuation, no chat wrapper |
 | Open WebUI | a polished chat UI that speaks OpenAI; it does not make the model smarter |
 
-The chat endpoint is a **format adapter**, not an instruction-tuning step. A
-58M/150M base model will often ignore the instruction and continue the text.
-That is expected. The honest demo is **Continue text**.
+The chat endpoint is a **format adapter**, not an instruction-tuning step. For
+the base checkpoints it sends the last message as a plain continuation. With
+`--adapter` it uses the X56 `User:` / `Assistant:` format. A 58M/150M base
+model will often ignore the instruction and continue the text. That is
+expected. The honest demo is **Continue text**.
 
 ## Install
 
@@ -140,7 +142,9 @@ curl -N http://127.0.0.1:8000/v1/chat/completions \
 }
 ```
 
-`mode: "chat"` wraps the prompt in the X56 `User:` / `Assistant:` template.
+`mode: "chat"` sends the prompt through the model's chat template: plain
+continuation for the base checkpoints, X56 `User:` / `Assistant:` when an
+adapter is loaded.
 
 ## What is supported
 

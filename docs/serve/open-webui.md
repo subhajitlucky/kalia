@@ -117,16 +117,19 @@ Use the **chat** shape only as an experiment:
 Hello
 ```
 
-The server wraps that as:
+For the base checkpoints, the server treats that as a plain continuation:
+`Hello\n` goes in, and the model continues it. If you started the server with
+`--adapter docs/results/x56-chat-v0/chat_lora.pt`, the server instead wraps it
+as:
 
 ```text
 User: Hello
 Assistant: 
 ```
 
-and returns the continuation. X56 showed that the 58M base can learn the
-surface format but not arithmetic, word manipulation, context QA, or held-out
-instructions. Open WebUI's polished frame does not change that.
+X56 showed that the 58M base can learn the surface format but not arithmetic,
+word manipulation, context QA, or held-out instructions. Open WebUI's polished
+frame does not change that.
 
 ## Troubleshooting
 

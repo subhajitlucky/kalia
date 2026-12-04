@@ -17,9 +17,10 @@ Endpoints:
     POST /v1/chat/completions  OpenAI-style chat completion
 
 Honesty note: both KALIA checkpoints are base language models. They continue
-text. They are not instruction-tuned assistants. The chat endpoint wraps the
-messages in the ``User:`` / ``Assistant:`` format used by X56 and returns the
-continuation; it does not make the model follow instructions.
+text. They are not instruction-tuned assistants. The chat endpoint sends the
+last message as a plain continuation; if ``--adapter`` loads the X56 LoRA it
+uses the ``User:`` / ``Assistant:`` format instead. Neither path makes the
+base model follow instructions.
 """
 
 import argparse
@@ -68,7 +69,7 @@ class ModelSpec:
     private: bool = False
     checkpoint: str | None = None
     config: str | None = None
-    chat_template: str = "kalia"
+    chat_template: str = "plain"
 
 
 DEFAULT_SPECS: dict[str, ModelSpec] = {
@@ -83,7 +84,7 @@ DEFAULT_SPECS: dict[str, ModelSpec] = {
             "Public 58M from-scratch base. Text continuer, not an assistant. "
             "Held-out loss 2.7579."
         ),
-        chat_template="kalia",
+        chat_template="plain",
     ),
     "kalia-v150": ModelSpec(
         id="kalia-v150",
@@ -97,7 +98,7 @@ DEFAULT_SPECS: dict[str, ModelSpec] = {
             "Held-out loss 2.5906; S-2 promotion gate failed."
         ),
         private=True,
-        chat_template="kalia",
+        chat_template="plain",
     ),
 }
 
@@ -375,6 +376,7 @@ class KaliaEngine:
         *,
         step: int | None = None,
         max_new_tokens: int = DEFAULT_MAX_NEW_TOKENS,
+        chat_template: str | None = None,
     ) -> None:
         self.spec = spec
         self.model = model
@@ -382,6 +384,7 @@ class KaliaEngine:
         self.device = device
         self.step = step
         self.max_new_tokens = max_new_tokens
+        self.chat_template = chat_template or spec.chat_template
         self.context_len = int(model.cfg.context_len)
         self.eos_id = 50256
         self.parameter_count = sum(p.numel() for p in model.parameters())
@@ -684,6 +687,7 @@ def load_engine(
         device,
         step=step,
         max_new_tokens=max_new_tokens,
+        chat_template="kalia" if adapter else spec.chat_template,
     )
 
 
@@ -837,9 +841,11 @@ def create_app(
             value = getattr(request, "max_tokens", None)
         return DEFAULT_MAX_TOKENS if value is None else int(value)
 
-    def stops_for(request: Any, *, chat: bool = False) -> list[str]:
+    def stops_for(
+        request: Any, *, chat: bool = False, template: str = "kalia"
+    ) -> list[str]:
         stops = normalize_stop(getattr(request, "stop", None))
-        if chat:
+        if chat and template == "kalia":
             for default_stop in ("\nUser:", "\nSystem:"):
                 if default_stop not in stops:
                     stops.append(default_stop)
@@ -1165,9 +1171,9 @@ def create_app(
         if mode == "chat":
             prompt = render_chat(
                 [{"role": "user", "content": body.prompt}],
-                engine.spec.chat_template,
+                engine.chat_template,
             )
-            stop = stops_for(body, chat=True)
+            stop = stops_for(body, chat=True, template=engine.chat_template)
         else:
             prompt = body.prompt
             stop = stops_for(body)
@@ -1306,8 +1312,8 @@ def create_app(
         if missing:
             return missing
         assert engine is not None
-        prompt = render_chat(body.messages, engine.spec.chat_template)
-        stop = stops_for(body, chat=True)
+        prompt = render_chat(body.messages, engine.chat_template)
+        stop = stops_for(body, chat=True, template=engine.chat_template)
         if body.stream:
             return StreamingResponse(
                 stream_chat(engine, prompt, body, stop),
