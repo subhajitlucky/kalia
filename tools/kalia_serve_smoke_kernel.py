@@ -15,7 +15,7 @@ import sys
 import time
 from pathlib import Path
 
-COMMIT = "5ce1d9607881e097615eba1f3974652e2618c1b2"
+COMMIT = "f0b2b13d5236cdf3bb2ac225beee57eda04885ed"
 ROOT = Path("/kaggle/working/kalia")
 OUT = Path("/kaggle/working/serve_smoke.json")
 
