@@ -238,6 +238,25 @@ smoke proves the pipe, not the capability. No GPU quota was used.
 
 The run is reproducible from `tools/kalia_serve_smoke_kernel.py`.
 
+### Cached smoke — 2026-12-04
+
+Kernel **subhajitlucky/kalia-serve-smoke** version 4, commit `f0b2b13`, with
+the KV cache on (the new default):
+
+| check | result |
+|---|---:|
+| both checkpoints loaded, cache active | 58M + 150M, 21.2 s |
+| cached vs recomputed greedy text | identical on both |
+| 58M completion, 12 tokens | 0.39 s |
+| 150M completion, 8 tokens | 0.52 s |
+| 58M chat, 12 tokens | 0.27 s |
+| streaming chat | 11 chunks + `[DONE]` |
+| playground SSE | text + `[DONE]` |
+
+Both paths produced `, there was a little girl named Lily` from
+“Once upon a time”. The cache changes speed, not the answer. `--no-kv-cache`
+still selects the old recompute path.
+
 ## Design notes
 
 - **One model lock.** Generation is serialized because the model is a single
