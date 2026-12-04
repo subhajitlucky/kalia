@@ -64,6 +64,8 @@ def _mp_fn(index, data_path: str, base_ckpt: str):
     import sys
     sys.path.insert(0, "/kaggle/working/kalia")
     import torch_xla.core.xla_model as xm
+    import torch_xla.runtime as xr
+    import torch_xla
     from data import TokenDataset
     from model import GPT, GPTConfig
 
@@ -92,7 +94,7 @@ def _mp_fn(index, data_path: str, base_ckpt: str):
             print("step", step + 1, "loss", f"{last:.4f}",
                   "sec", f"{time.time() - t0:.1f}", flush=True)
     if xm.is_master_ordinal():
-        world = xm.xrt_world_size() if hasattr(xm, "xrt_world_size") else 1
+        world = xr.world_size()
         result = {
             "experiment": "N4-tpu-smoke",
             "steps": SMOKE_STEPS,
@@ -103,6 +105,7 @@ def _mp_fn(index, data_path: str, base_ckpt: str):
             "final_loss": last,
             "seconds": time.time() - t0,
             "device": str(device),
+            "torch_xla": torch_xla.__version__,
             "dtype": "bfloat16",
             "optimizer": "adamw",
         }
@@ -117,7 +120,29 @@ def _mp_fn(index, data_path: str, base_ckpt: str):
         print("uploaded TPU smoke", flush=True)
 
 
+def configure_tpu_env() -> dict[str, str]:
+    """Drop Kaggle's stale single-address TPU settings before XLA starts.
+
+    The TPU image exports ``TPU_PROCESS_ADDRESSES=local``. torch_xla's
+    ``configure_topology`` uses ``setdefault``, so that value survives and
+    libtpu expects the slice's 8 worker addresses but sees one. Removing it
+    lets torch_xla build the local address list itself.
+    """
+    removed = {}
+    for key in (
+        "TPU_PROCESS_ADDRESSES",
+        "CLOUD_TPU_TASK_ID",
+        "TPU_VISIBLE_CHIPS",
+    ):
+        value = os.environ.pop(key, None)
+        if value is not None:
+            removed[key] = value
+    return removed
+
+
 def main() -> None:
+    removed = configure_tpu_env()
+    print("removed TPU env", removed, flush=True)
     token = find_token()
     os.environ["HF_TOKEN"] = token
     code_root = find_code_root()
@@ -127,7 +152,7 @@ def main() -> None:
     os.chdir(work)
     sys.path.insert(0, work)
 
-    from huggingface_hub import HfApi, hf_hub_download
+    from huggingface_hub import hf_hub_download
     data_dir = Path("/kaggle/working/n4data")
     data_dir.mkdir(parents=True, exist_ok=True)
     train = Path(hf_hub_download(HF_DATA, "v2/train.bin", repo_type="dataset",
@@ -139,7 +164,17 @@ def main() -> None:
     print("data", (data_dir / "train.bin").stat().st_size,
           "base", base_ckpt, flush=True)
 
+    import torch_xla
     import torch_xla.distributed.xla_multiprocessing as xmp
+    print(
+        "torch_xla",
+        torch_xla.__version__,
+        "accelerator",
+        os.environ.get("TPU_ACCELERATOR_TYPE"),
+        "process_addresses",
+        os.environ.get("TPU_PROCESS_ADDRESSES"),
+        flush=True,
+    )
     args = (str(data_dir / "train.bin"), str(base_ckpt))
     xmp.spawn(_mp_fn, args=args, nprocs=None, start_method="fork")
 
