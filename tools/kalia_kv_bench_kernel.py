@@ -100,10 +100,8 @@ def decode_diff(model, ids, extra):
     return biggest, matches
 
 
-def greedy(model, prompt_ids, new_tokens):
-    """Return the sampled ids from a greedy run, without decoding text."""
-    import torch
-
+def greedy_cached(model, prompt_ids, new_tokens):
+    """Return the sampled ids from the cached path, without decoding text."""
     generated: list[int] = []
     with torch.no_grad():
         cache = make_cache(model, prompt_ids.size(1), new_tokens)
@@ -115,6 +113,25 @@ def greedy(model, prompt_ids, new_tokens):
                 break
             logits = model.forward_with_cache(
                 torch.tensor([[token]], dtype=torch.long), cache
+            )
+    return generated
+
+
+def greedy_recompute(model, prompt_ids, new_tokens):
+    """Return the sampled ids from the current full-recompute path."""
+    generated: list[int] = []
+    with torch.no_grad():
+        idx = prompt_ids
+        for _ in range(new_tokens):
+            logits, _ = model(idx[:, -model.cfg.context_len:])
+            token = int(logits[:, -1, :].argmax())
+            generated.append(token)
+            idx = torch.cat(
+                (
+                    idx,
+                    torch.tensor([[token]], dtype=torch.long),
+                ),
+                dim=1,
             )
     return generated
 
@@ -202,8 +219,12 @@ def main() -> None:
         decode_max, matches = decode_diff(
             model, prompt[:, :128], extra
         )
-        greedy_uncached = greedy(model, prompt[:, :128], GREEDY_TOKENS)
-        greedy_cached = greedy(model, prompt[:, :128], GREEDY_TOKENS)
+        greedy_uncached = greedy_recompute(
+            model, prompt[:, :128], GREEDY_TOKENS
+        )
+        greedy_cached_ids = greedy_cached(
+            model, prompt[:, :128], GREEDY_TOKENS
+        )
 
         entry: dict = {
             "parameters": engine.parameter_count,
@@ -211,7 +232,7 @@ def main() -> None:
             "prefill_max_abs_diff": prefill_max,
             "decode_max_abs_diff": decode_max,
             "decode_argmax_matches": f"{matches}/{DECODE_STEPS}",
-            "greedy_match": greedy_uncached == greedy_cached,
+            "greedy_match": greedy_uncached == greedy_cached_ids,
             "cache_mb_1024": round(
                 2
                 * model.cfg.n_layer
