@@ -611,7 +611,7 @@ def load_engine(
             payload = torch.load(
                 path, map_location="cpu", weights_only=False, mmap=True
             )
-        except TypeError:  # older torch without mmap
+        except (TypeError, RuntimeError):  # older torch / non-zip checkpoint
             payload = torch.load(path, map_location="cpu", weights_only=False)
         raw_config = payload.get("config", {})
         if isinstance(raw_config, dict) and "model" in raw_config:
