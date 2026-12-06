@@ -2004,3 +2004,23 @@ equivalence check.
 the real checkpoint. The current queued N4 eval is the **last full-recompute
 run**; do not modify or re-push it. The 9-task lm-eval regression is unaffected.
 This is inference-only and does not touch the base weights.
+
+## D119 — Kaggle CPU is for data and cached evals, not 150M training (2026-12-06)
+
+**Decision.** All model training stays on Kaggle GPU. Kaggle CPU is used for
+dataset construction (the Dolly/OASST1 SFT build) and for generation evals that
+use the KV cache. The queued N4 GPU eval remains the primary gate readout; a
+cached CPU eval is a fallback only if the GPU queue is still stalled at the
+06:15Z check, because launching it now would duplicate the queued run. No model
+or eval workload runs on the laptop CPU.
+
+**Why.** CPU is competitive for tokenization/filtering and for cached batch-1
+decode, but a 150M SFT pass is a GPU job: 6 × 1.5e8 × 16e6 ≈ **14.4 PFLOP**.
+At 50–100 GFLOPS on 4 CPU cores that is **40–80h**, beyond the 12h session cap;
+on a T4 it is ~1h. The N4 eval as written is 4.74 PFLOP only because it
+recomputes the prefix (D118); only the cached path is CPU-viable.
+
+**Data.** `tools/kalia_sft_data_kernel.py` runs on Kaggle CPU, builds human-written
+Dolly/OASST1 train/val/test/eval splits, hashes the manifest, and uploads to
+`kalia-lm/kalia-sft-data`. The X65 pre-registration fixes the SFT recipe and
+bars before training.
