@@ -4,6 +4,10 @@ Evaluates the clean base 150M and the N4-trained 150M on the same 600 held-out
 problems. The model generates its own chain of thought and final answer; there
 is no calculator, parser, retrieval, or external solver. Exact match is read
 from the final "The answer is X." line.
+
+Numerics: fp32 weights with bf16 autocast. The v1 run cast the whole model to
+fp16 and produced word salad in both arms; those artifacts are archived under
+``evals/invalid_v1_fp16/``.
 """
 
 from __future__ import annotations
@@ -86,17 +90,50 @@ def main() -> None:
         cfg = GPTConfig(**payload["config"]["model"])
         model = GPT(cfg)
         model.load_state_dict(payload["model"])
-        model = model.to(device).half().eval()
+        model = model.to(device).float().eval()
         print(name, "params", sum(p.numel() for p in model.parameters()),
               "step", payload.get("step"), flush=True)
 
         def generate(prompt: str) -> str:
             ids = torch.tensor([enc.encode_ordinary(prompt)], dtype=torch.long,
                                device=device)
-            with torch.inference_mode():
+            with torch.inference_mode(), torch.autocast(
+                    device_type="cuda", dtype=torch.bfloat16):
                 out = model.generate(ids, max_new_tokens=MAX_NEW,
                                      temperature=1.0, top_k=1)
             return enc.decode(out[0, ids.size(1):].tolist())
+
+        # Numerics gate: full fp16 weights produced word salad in v1. The N4
+        # arm was trained on this exact template, so a sane instrument must
+        # format a clear majority of the first 25 problems. Abort before the
+        # full 1,000-problem run if it does not.
+        if name == "n4":
+            probe = problems[:25]
+            hits = 0
+            samples = []
+            for rec in probe:
+                text = generate(f"Q: {rec['q']}\nA:")
+                hit = re.search(r"The answer is\s*(-?\d+)", text) is not None
+                hits += int(hit)
+                if len(samples) < 5:
+                    samples.append(text[:240])
+            rate = hits / len(probe)
+            print("numerics probe n4 format_rate", rate, flush=True)
+            for s in samples:
+                print("numerics probe sample", repr(s), flush=True)
+            if rate < 0.5:
+                diag = {"format_rate": rate, "n": len(probe),
+                        "dtype": "fp32_weights+bf16_autocast",
+                        "samples": samples}
+                p = Path("/kaggle/working/n4_eval/abort_diag.json")
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text(json.dumps(diag, indent=2) + "\n")
+                HfApi(token=token).upload_file(
+                    path_or_fileobj=str(p),
+                    path_in_repo="evals/N4_direct_V2_abort.diag.json",
+                    repo_id=HF_RUN)
+                raise SystemExit(
+                    f"numerics probe failed: format_rate {rate:.2f} < 0.50")
 
         rows = []
         for i, rec in enumerate(problems):
@@ -137,6 +174,7 @@ def main() -> None:
             "accuracy": sum(r["ok"] for r in rows) / n,
             "format_rate": sum(r["format_ok"] for r in rows) / n,
             "max_new": MAX_NEW,
+            "inference": "fp32_weights+bf16_autocast",
             "by_set": by_set,
             "by_family": by_family,
         }

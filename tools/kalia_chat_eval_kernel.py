@@ -1,8 +1,9 @@
-"""Kaggle GPU: X65 chat evaluation (C-1..C-7) with the KV cache.
+"""Kaggle GPU: X65 chat evaluation (C-1..C-7), full-recompute reference.
 
 Both arms are evaluated on the same prompts: the X64 base and the human-written
-SFT checkpoint. Greedy decode, incremental KV cache, no recompute. This is the
-D118 path; the N4 eval remains the last full-recompute run.
+SFT checkpoint. Greedy decode with fp32 weights and bf16 autocast. v1 cast the
+model to fp16 and word-saladed; the KV-cache path is not assumed correct until
+it agrees with this reference (D118).
 
 Bars are frozen in docs/preregistrations/2026-12-06-X65-chat-150m.md.
 """
@@ -208,39 +209,31 @@ def load_model(repo: str, token: str, device):
            if k in GPTConfig.__dataclass_fields__}
     model = GPT(GPTConfig(**cfg))
     model.load_state_dict(payload["model"])
-    model.to(device).half().eval()
+    model.to(device).float().eval()
     return model, payload, p
 
 
 @torch.no_grad()
 def generate(model, enc, device, prompt: str, max_new: int = MAX_NEW) -> str:
-    from kv_cache import KVCache
-
+    """Full-recompute greedy decode (the KV cache is not assumed correct)."""
     ids = enc.encode_ordinary(prompt)
     ids = ids[-(model.cfg.context_len - max_new - 2):]
     x = torch.tensor([ids], dtype=torch.long, device=device)
-    cache = KVCache(
-        n_layer=model.cfg.n_layer,
-        batch=1,
-        n_kv_head=model.cfg.n_kv_head or model.cfg.n_head,
-        head_dim=model.cfg.n_embd // model.cfg.n_head,
-        max_len=len(ids) + max_new + 2,
-        dtype=next(model.parameters()).dtype,
-        device=device,
-    )
-    logits = model.forward_with_cache(x, cache)
     out: list[int] = []
     text = ""
-    for _ in range(max_new):
-        nxt = int(logits[0, -1].argmax())
-        if nxt == 50256:
-            break
-        out.append(nxt)
-        text = enc.decode(out)
-        if text.endswith("\nUser:") or text.endswith("\n\nUser:"):
-            break
-        logits = model.forward_with_cache(
-            torch.tensor([[nxt]], dtype=torch.long, device=device), cache)
+    with torch.autocast(device_type="cuda", dtype=torch.bfloat16):
+        for _ in range(max_new):
+            logits, _ = model(x)
+            nxt = int(logits[0, -1].argmax())
+            if nxt == 50256:
+                break
+            out.append(nxt)
+            text = enc.decode(out)
+            if text.endswith("\nUser:") or text.endswith("\n\nUser:"):
+                break
+            x = torch.cat(
+                (x, torch.tensor([[nxt]], dtype=torch.long, device=device)),
+                dim=1)
     cut = text.find("\nUser:")
     if cut >= 0:
         text = text[:cut]
