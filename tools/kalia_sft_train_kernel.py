@@ -29,7 +29,7 @@ os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 HF_BASE = "kalia-lm/kalia-v150-run"
 HF_DATA = "kalia-lm/kalia-sft-data"
 HF_RUN = "kalia-lm/kalia-chat-150m"
-COMMIT = "WORKTREE"
+COMMIT = "033c5f8ec34f439559a94ee76720c4b9e75c7e79"
 DATA_DIR = Path("/kaggle/working/sftdata")
 OUT = Path("/kaggle/working/sftout")
 MAX_MINUTES = 150

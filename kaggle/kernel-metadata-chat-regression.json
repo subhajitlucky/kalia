@@ -1,0 +1,18 @@
+{
+  "id": "subhajitlucky/kalia-chat-regression",
+  "title": "KALIA chat regression",
+  "code_file": "kalia_chat_regression_kernel.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "subhajitlucky/kalia-hf-token"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "subhajitlucky/kalia-prep-v2b"
+  ],
+  "model_sources": []
+}
