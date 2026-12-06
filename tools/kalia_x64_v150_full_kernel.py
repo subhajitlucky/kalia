@@ -70,30 +70,17 @@ print("base checkpoint:", base_dir, flush=True)
 
 HF_TOKEN = os.environ.get("HF_TOKEN")
 if not HF_TOKEN:
-    try:
-        from kaggle_secrets import UserSecretsClient
-        HF_TOKEN = UserSecretsClient().get_secret("HF_TOKEN")
-    except Exception as exc:
-        print("HF secret unavailable:", exc, flush=True)
-if not HF_TOKEN:
-    token_hits = sorted(glob.glob("/kaggle/input/**/token.txt", recursive=True))
-    preferred_token = [p for p in token_hits if "/kalia-hf-token/" in p]
-    if preferred_token:
-        HF_TOKEN = Path(preferred_token[0]).read_text().strip()
-        print("HF token loaded from private Kaggle dataset", flush=True)
-assert HF_TOKEN, (
-    "add HF_TOKEN to Kaggle Secrets (Add-ons -> Secrets) and attach it to "
-    "this kernel; without it checkpoints do not survive sessions"
-)
+    from kaggle_secrets import UserSecretsClient
+
+    HF_TOKEN = UserSecretsClient().get_secret("HF_TOKEN")
+if not HF_TOKEN or not HF_TOKEN.strip():
+    raise SystemExit("Attach HF_TOKEN from Kaggle Secrets before launching this kernel")
+HF_TOKEN = HF_TOKEN.strip()
 
 from huggingface_hub import HfApi, list_repo_files  # noqa: E402
 
 api = HfApi(token=HF_TOKEN)
-try:
-    repo_files = list_repo_files(HF_REPO, token=HF_TOKEN)
-except Exception as exc:  # repo may not exist yet
-    print("resume check: repo not readable:", exc, flush=True)
-    repo_files = []
+repo_files = list_repo_files(HF_REPO, token=HF_TOKEN)
 has_ckpt = "checkpoints/ckpt.pt" in repo_files
 has_started = "run_started.json" in repo_files
 print("resume checkpoint present:", has_ckpt, flush=True)

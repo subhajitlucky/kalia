@@ -17,13 +17,28 @@ No model is loaded. This is a pure readout of eval artifacts.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import random
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 HF_RUN = "kalia-lm/kalia-n4-run"
 DEFAULT_DIR = "/tmp/opencode/n4gate"
+EVAL_PREFIX = "evals/n4-direct-v2"
+INFERENCE = "fp32_weights+bf16_autocast"
+CHECKPOINTS = {
+    "base": "29f67da88e66157c1d6910741876e82a071391e22ec3f123d4a6a39b7091e6d3",
+    "n4": "b9f6dff3c3cbce534cfb54f8c3fc04b41aadd08914471d1841934f681a03ecf5",
+}
+ROW_FILES = ("N4_direct_base_results.json", "N4_direct_n4_results.json")
+SET_SIZES = {"basic": 600, "hard": 400}
+DATA_REVISION = "cb1cc5fe25c2b1ce97f1cf683c7a9aae01ed1217"
+EVAL_DATA = {
+    "v2/eval_problems.json": "768030bf2cde1f29242a1f531981c0661d4da143d64e4693372fec63c56adb6c",
+    "v4/hard_eval.json": "1e9a515617acbe62ef2ebf0a2765dd88e0719f6173c6f7fcc36e1e7b75fb056e",
+}
 
 # X64 final 9-task results, docs/results/x64-full/README.md (2026-11-30).
 X64_9TASK = {
@@ -45,24 +60,67 @@ GATE_FORMAT = 0.90
 STRONG_DELTA = 0.030        # +3.0 pp
 
 
-def fetch(dest: Path) -> None:
-    from huggingface_hub import hf_hub_download
+def sha256_file(path: Path) -> str:
+    with path.open("rb") as handle:
+        return hashlib.file_digest(handle, "sha256").hexdigest()
 
-    dest.mkdir(parents=True, exist_ok=True)
-    names = [
-        "N4_direct_summary.json",
-        "N4_direct_base_metrics.json",
-        "N4_direct_n4_metrics.json",
-        "N4_direct_base_results.json",
-        "N4_direct_n4_results.json",
-        "bench_9task.json",
-    ]
+
+def fetch(dest: Path) -> Path:
+    from huggingface_hub import HfApi, hf_hub_download
+    from huggingface_hub.errors import EntryNotFoundError
+
+    info = HfApi().model_info(HF_RUN)
+    if not info.sha:
+        raise SystemExit("Could not pin the Hugging Face revision for N4 evidence")
+    names = ("manifest.json", *ROW_FILES)
     for name in names:
         try:
-            p = hf_hub_download(HF_RUN, f"evals/{name}", local_dir=str(dest))
-            print(f"fetched {name} -> {p}")
-        except Exception as exc:
-            print(f"missing {name}: {type(exc).__name__}: {exc}")
+            hf_hub_download(HF_RUN, f"{EVAL_PREFIX}/{name}", revision=info.sha, local_dir=dest)
+        except EntryNotFoundError as exc:
+            raise SystemExit(f"No complete v2 evaluation at {info.sha}: missing {name}") from exc
+
+    regression_files = {"evals/bench_9task.json", "evals/eval_manifest.json"}
+    if regression_files <= {file.rfilename for file in (info.siblings or [])}:
+        for name in sorted(regression_files):
+            hf_hub_download(HF_RUN, name, revision=info.sha, local_dir=dest)
+    return dest / EVAL_PREFIX
+
+
+def load_evaluation(directory: Path) -> tuple[list[dict], list[dict]]:
+    path = directory / "manifest.json"
+    if not path.is_file():
+        raise SystemExit("Missing v2 evaluation manifest. Legacy FP16 outputs cannot be scored.")
+    manifest = json.loads(path.read_text())
+    if not isinstance(manifest, dict) or manifest.get("schema") != 2:
+        raise SystemExit("Unsupported evaluation manifest")
+    if manifest.get("checkpoints") != CHECKPOINTS:
+        raise SystemExit("Evaluation checkpoint hashes do not match the registered X64 and N4 arms")
+    if manifest.get("eval_data") != EVAL_DATA:
+        raise SystemExit("Evaluation dataset hashes do not match the registered inputs")
+    if manifest.get("inference") != INFERENCE:
+        raise SystemExit("Evaluation inference precision does not match the corrected protocol")
+    probe = manifest.get("numerics_probe")
+    if (not isinstance(probe, dict) or probe.get("n") != 25
+            or type(probe.get("hits")) is not int or not 13 <= probe["hits"] <= 25):
+        raise SystemExit("Evaluation has no passing 25-item N4 numerics probe")
+    hashes = manifest.get("files")
+    arms = []
+    for name in ROW_FILES:
+        rows_path = directory / name
+        if not isinstance(hashes, dict) or not rows_path.is_file() or sha256_file(rows_path) != hashes.get(name):
+            raise SystemExit(f"Missing or mismatched result file hash: {name}")
+        rows = load_rows(rows_path)
+        counts = dict.fromkeys(SET_SIZES, 0)
+        for row in rows:
+            if (not isinstance(row, dict) or not isinstance(row.get("set"), str) or row["set"] not in counts
+                    or not isinstance(row.get("q"), str) or type(row.get("gold")) is not int
+                    or type(row.get("ok")) is not bool or type(row.get("format_ok")) is not bool):
+                raise SystemExit(f"Invalid evaluation row in {name}")
+            counts[row["set"]] += 1
+        if counts != SET_SIZES:
+            raise SystemExit(f"Wrong evaluation set sizes in {name}: {counts}")
+        arms.append(rows)
+    return arms[0], arms[1]
 
 
 def load_rows(path: Path) -> list[dict]:
@@ -70,12 +128,6 @@ def load_rows(path: Path) -> list[dict]:
     if not isinstance(rows, list):
         raise SystemExit(f"{path}: expected a JSON list")
     return rows
-
-
-def as_bool(value) -> bool:
-    if isinstance(value, bool):
-        return value
-    return bool(value)
 
 
 def percentile(sorted_values: list[float], q: float) -> float:
@@ -114,14 +166,14 @@ def paired_stats(base_rows: list[dict], n4_rows: list[dict], n_boot: int,
     if len(base_rows) != len(n4_rows):
         raise SystemExit(f"{label}: length mismatch {len(base_rows)} vs {len(n4_rows)}")
     for i, (a, b) in enumerate(zip(base_rows, n4_rows)):
-        if a.get("q") != b.get("q") or a.get("gold") != b.get("gold"):
+        if (a["set"], a["q"], a["gold"]) != (b["set"], b["q"], b["gold"]):
             raise SystemExit(f"{label}: pair {i} is not aligned")
 
     n = len(base_rows)
-    a = [int(as_bool(r.get("ok"))) for r in base_rows]
-    b = [int(as_bool(r.get("ok"))) for r in n4_rows]
-    af = [int(as_bool(r.get("format_ok"))) for r in base_rows]
-    bf = [int(as_bool(r.get("format_ok"))) for r in n4_rows]
+    a = [int(r["ok"]) for r in base_rows]
+    b = [int(r["ok"]) for r in n4_rows]
+    af = [int(r["format_ok"]) for r in base_rows]
+    bf = [int(r["format_ok"]) for r in n4_rows]
     diffs = [y - x for x, y in zip(a, b)]
 
     acc_a = sum(a) / n
@@ -183,6 +235,14 @@ def math_band(stats: dict) -> str:
 def bench_stats(path: Path) -> dict | None:
     if not path.exists():
         return None
+    manifest_path = path.with_name("eval_manifest.json")
+    if not manifest_path.is_file():
+        raise SystemExit("9-task results require a checkpoint-bound eval_manifest.json")
+    provenance = json.loads(manifest_path.read_text())
+    if (provenance.get("checkpoint", {}).get("sha256") != CHECKPOINTS["n4"]
+            or provenance.get("bench_sha256") != sha256_file(path)
+            or set(provenance.get("tasks", [])) != set(X64_9TASK) or provenance.get("limit") != 2000):
+        raise SystemExit("9-task provenance does not match the registered N4 checkpoint and protocol")
     raw = json.loads(path.read_text())
     # Accept either the flat lm-eval map or a {"results": {...}} wrapper.
     results = raw.get("results", raw)
@@ -190,10 +250,10 @@ def bench_stats(path: Path) -> dict | None:
     for task in X64_9TASK:
         rec = results.get(task)
         if not isinstance(rec, dict):
-            return None
+            raise SystemExit(f"Missing task in N4 regression: {task}")
         acc = rec.get("acc,none", rec.get("acc"))
-        if acc is None:
-            return None
+        if type(acc) not in (float, int) or not 0 <= acc <= 1:
+            raise SystemExit(f"Invalid accuracy in N4 regression: {task}")
         out[task] = float(acc)
     mean = sum(out.values()) / len(out)
     deltas = {t: out[t] - X64_9TASK[t] for t in out}
@@ -232,7 +292,7 @@ def render(stats: dict, bench: dict | None, band: str, gate: dict) -> str:
 
     lines.append("## 9-task regression\n")
     if bench is None:
-        lines.append("**Pending.** No `bench_9task.json` yet. Do not launch it unless the math band is not `fail`.\n")
+        lines.append("**Pending.** No attested nine-task regression is available.\n")
     else:
         lines.append("| task | X64 | N4 | delta |")
         lines.append("|---|---:|---:|---:|")
@@ -272,25 +332,20 @@ def main() -> None:
     args = ap.parse_args()
 
     dest = Path(args.direct_dir)
-    if args.fetch:
-        fetch(dest)
-
-    base_path = dest / "N4_direct_base_results.json"
-    n4_path = dest / "N4_direct_n4_results.json"
-    if not base_path.exists() or not n4_path.exists():
-        raise SystemExit(f"missing direct-eval rows under {dest}; use --fetch")
-
-    base_rows = load_rows(base_path)
-    n4_rows = load_rows(n4_path)
+    with TemporaryDirectory(prefix="kalia-n4-eval-") as staging:
+        evaluation_dir = fetch(Path(staging)) if args.fetch else dest
+        base_rows, n4_rows = load_evaluation(evaluation_dir)
+        default_bench = Path(staging) / "evals/bench_9task.json" if args.fetch else dest / "bench_9task.json"
+        bench_path = Path(args.bench) if args.bench else default_bench
+        if args.bench and not bench_path.is_file():
+            raise SystemExit(f"Requested 9-task results file is missing: {bench_path}")
+        bench = bench_stats(bench_path)
 
     overall = paired_stats(base_rows, n4_rows, args.n_boot, "all")
     basic = paired_stats(subset(base_rows, "basic"), subset(n4_rows, "basic"),
                          args.n_boot, "basic")
     hard_base, hard_n4 = subset(base_rows, "hard"), subset(n4_rows, "hard")
     hard = paired_stats(hard_base, hard_n4, args.n_boot, "hard") if hard_base else None
-
-    bench_path = Path(args.bench) if args.bench else dest / "bench_9task.json"
-    bench = bench_stats(bench_path)
 
     gate = {
         "math_pass": basic["delta"] > 0,

@@ -19,6 +19,7 @@ import torch
 
 os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 HF_REPO = "kalia-lm/kalia-n4-run"
+N4_REVISION = "8cb32b475159660e2cf317c1c9ea5965b66a0e71"
 TASKS = "arc_easy,arc_challenge,boolq,hellaswag,lambada_openai,openbookqa,piqa,sciq,winogrande"
 LIMIT = "2000"
 
@@ -42,25 +43,16 @@ assert train_hits, "attach subhajitlucky/kalia-prep-v2b for val.bin"
 val_bin = train_hits[0]
 print("val:", val_bin, flush=True)
 
-HF_TOKEN = os.environ.get("HF_TOKEN")
-if not HF_TOKEN:
-    try:
-        from kaggle_secrets import UserSecretsClient
-        HF_TOKEN = UserSecretsClient().get_secret("HF_TOKEN")
-    except Exception as exc:
-        print("HF secret unavailable:", exc, flush=True)
-if not HF_TOKEN:
-    token_hits = sorted(glob.glob("/kaggle/input/**/token.txt", recursive=True))
-    preferred_token = [p for p in token_hits if "/kalia-hf-token/" in p]
-    if preferred_token:
-        HF_TOKEN = Path(preferred_token[0]).read_text().strip()
-        print("HF token loaded from private Kaggle dataset", flush=True)
-assert HF_TOKEN, "add HF_TOKEN or attach kalia-hf-token"
+from tools.analyze_n4_gate import CHECKPOINTS
+from tools.kalia_n4_eval_kernel import require_token
 
-from huggingface_hub import HfApi, hf_hub_download  # noqa: E402
+read_token = require_token("HF_READ_TOKEN")
+write_token = require_token("HF_WRITE_TOKEN")
+
+from huggingface_hub import CommitOperationAdd, HfApi, hf_hub_download  # noqa: E402
 
 ckpt = hf_hub_download(
-    HF_REPO, "checkpoints/ckpt.pt", token=HF_TOKEN,
+    HF_REPO, "checkpoints/ckpt.pt", revision=N4_REVISION, token=read_token,
     local_dir="/kaggle/working/checkpoint",
 )
 print("checkpoint:", ckpt, flush=True)
@@ -72,6 +64,11 @@ def sha256_file(path):
         for block in iter(lambda: fh.read(1 << 20), b""):
             h.update(block)
     return h.hexdigest()
+
+
+checkpoint_hash = sha256_file(ckpt)
+if checkpoint_hash != CHECKPOINTS["n4"]:
+    raise SystemExit("Regression checkpoint hash differs from the registered N4 checkpoint")
 
 
 device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -104,7 +101,7 @@ m = re.search(r"Val loss:\s*([0-9.]+)", text)
 val = float(m.group(1)) if m else None
 manifest = {
     "experiment": "N4-1b-regression",
-    "checkpoint": {"path": ckpt, "sha256": sha256_file(ckpt)},
+    "checkpoint": {"revision": N4_REVISION, "sha256": checkpoint_hash},
     "val_bin": {"path": val_bin, "sha256": sha256_file(val_bin)},
     "device": device,
     "gpus": torch.cuda.device_count(),
@@ -113,17 +110,21 @@ manifest = {
     "val_loss": val,
     "val_md": val_md,
     "bench_json": bench_json,
+    "bench_sha256": sha256_file(bench_json),
 }
 Path("/kaggle/working/eval_manifest.json").write_text(
     json.dumps(manifest, indent=2, sort_keys=True) + "\n"
 )
 print(json.dumps(manifest, indent=2, sort_keys=True), flush=True)
 
-api = HfApi(token=HF_TOKEN)
-for local, remote in (
-    (val_md, "evals/n4_regression_val.md"),
-    (bench_json, "evals/bench_9task.json"),
-    ("/kaggle/working/eval_manifest.json", "evals/eval_manifest.json"),
-):
-    api.upload_file(path_or_fileobj=local, path_in_repo=remote, repo_id=HF_REPO)
+api = HfApi(token=write_token)
+operations = [
+    CommitOperationAdd(path_in_repo=remote, path_or_fileobj=local)
+    for local, remote in (
+        (val_md, "evals/n4_regression_val.md"),
+        (bench_json, "evals/bench_9task.json"),
+        ("/kaggle/working/eval_manifest.json", "evals/eval_manifest.json"),
+    )
+]
+api.create_commit(repo_id=HF_REPO, operations=operations, commit_message="Publish checkpoint-bound N4 regression")
 print("uploaded evals to", HF_REPO, flush=True)

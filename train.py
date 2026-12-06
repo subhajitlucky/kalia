@@ -4,6 +4,7 @@ import argparse
 import csv
 import math
 import os
+import shutil
 import time
 from pathlib import Path
 
@@ -263,9 +264,43 @@ def pull_from_hub(repo_id: str, path_in_repo: str, local_path: Path) -> bool:
     # Write to a temp file and atomically swap it in, so concurrent readers
     # can never observe a partially written checkpoint.
     tmp_path = local_path.with_suffix(local_path.suffix + ".tmp")
-    tmp_path.write_bytes(Path(downloaded).read_bytes())
+    shutil.copyfile(downloaded, tmp_path)
     os.replace(tmp_path, local_path)
     return True
+
+
+def resolve_resume_checkpoint(args, is_master: bool, world: int) -> Path | None:
+    if not (args.resume or args.resume_from):
+        return None
+
+    checkpoint = args.out_dir / "ckpt.pt"
+    source = Path(args.resume_from) if args.resume_from else None
+    if source is not None and (source.exists() or source.is_absolute() or source.suffix == ".pt"):
+        checkpoint = source / "ckpt.pt" if source.is_dir() else source
+        repo = None
+    else:
+        repo = args.resume_from or args.hub_repo
+
+    if repo or args.hub_repo:
+        args.hub_repo = args.hub_repo or repo
+        error = [None]
+        if is_master:
+            try:
+                if repo and not pull_from_hub(repo, "checkpoints/ckpt.pt", checkpoint):
+                    raise RuntimeError(f"Hub checkpoint unavailable in {repo}")
+                if not repo or args.hub_repo == repo:
+                    for name in ("train_log.csv", "val_log.csv"):
+                        pull_from_hub(args.hub_repo, f"logs/{name}", args.out_dir / name)
+            except Exception as exc:
+                error[0] = f"Could not restore Hub checkpoint or logs from {repo or args.hub_repo}: {exc}"
+        if world > 1:
+            torch.distributed.broadcast_object_list(error, src=0)
+        if error[0]:
+            raise RuntimeError(error[0])
+
+    if not checkpoint.is_file():
+        raise FileNotFoundError(f"resume checkpoint not found: {checkpoint}")
+    return checkpoint
 
 
 @torch.no_grad()
@@ -402,6 +437,12 @@ def main(argv=None) -> None:
 
     rank, world = setup_distributed()
     is_master = rank == 0
+    try:
+        resume_path = resolve_resume_checkpoint(args, is_master, world)
+    except Exception:
+        if world > 1:
+            torch.distributed.destroy_process_group()
+        raise
     device = (
         torch.device("cuda", torch.cuda.current_device())
         if torch.cuda.is_available()
@@ -477,84 +518,56 @@ def main(argv=None) -> None:
     # failed. The full suite is what caught it.
     lr_origin = 0
     ckpt_path = args.out_dir / "ckpt.pt"
-    if args.resume_from and not args.resume:
-        src = Path(args.resume_from)
-        if src.exists():
-            import shutil
-            if src.is_dir():
-                src = src / "ckpt.pt"
-            assert src.exists(), f"resume checkpoint not found: {src}"
-            ckpt_path.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(src, ckpt_path)
-            if is_master:
-                print(f"resume: staged local checkpoint {src} -> {ckpt_path}")
-            args.resume = True
+    if resume_path is not None:
+        ckpt = torch.load(resume_path, map_location="cpu", weights_only=False)
+        model.load_state_dict(ckpt["model"])
+        if "optimizer" in ckpt:
+            optimizer.load_state_dict(ckpt["optimizer"])
         else:
-            args.hub_repo = args.hub_repo or args.resume_from
-            args.resume = True
-    if args.resume:
-        if args.hub_repo:
+            # The public HF checkpoints are weights-only. A continued run
+            # from those weights must start a fresh optimizer rather than
+            # fail; this is the same optimizer the run would build at step 0.
+            print("resume: checkpoint has no optimizer state; "
+                  "starting a fresh optimizer")
+        start_step, tokens_seen = ckpt["step"], ckpt["tokens"]
+        # Schedule origin, for continual updates.
+        #
+        # A resumed run must NOT continue the source run's schedule. Resuming
+        # v0.2.0 at step 4770 of 4770 makes base_lr_scale return min_lr_ratio
+        # for every remaining step, so the LR sits at its decayed floor
+        # forever -- which is exactly the condition Ibrahim et al. (2403.08763)
+        # identify as the worst case for continual adaptation, and exactly what
+        # the re-warm arm in Step 2 exists to test. Without this, the re-warm
+        # arm would silently be a no-re-warm arm and the experiment would report
+        # a null for a mechanism it never ran.
+        #
+        # `lr_step_origin` is where the new schedule's step 0 sits. The weights
+        # resume; the clock does not. tokens_seen still accumulates across the
+        # boundary so data accounting stays continuous.
+        # `rewarm` decides the schedule origin, and it defaults to False.
+        #
+        # Two bugs met here, both of which would have made Step 2 compare two
+        # identical arms and report a meaningless null:
+        #
+        # 1. The origin was rebased unconditionally, so the "no re-warm"
+        #    control also restarted its warmup and climbed back to the same
+        #    peak (measured: both arms peak at 0.00060).
+        # 2. `rewarm` defaulted to True, so a plain `--resume` with no such key
+        #    silently changed the schedule of every resumed run in the project.
+        #    Resuming v0.2.0 mid-run used to continue its cosine; now it would
+        #    have restarted it. That is a behaviour change to historical runs
+        #    and must be opt-in.
+        if train_cfg.get("rewarm", False):
+            lr_origin = start_step
             if is_master:
-                pull_from_hub(args.hub_repo, "checkpoints/ckpt.pt", ckpt_path)
-                # Restore logs so a resumed session appends instead of replacing them.
-                pull_from_hub(args.hub_repo, "logs/train_log.csv", args.out_dir / "train_log.csv")
-                pull_from_hub(args.hub_repo, "logs/val_log.csv", args.out_dir / "val_log.csv")
-            if world > 1:
-                # Wait for rank0 to finish writing before any rank reads.
-                if torch.cuda.is_available():
-                    torch.distributed.barrier(device_ids=[torch.cuda.current_device()])
-                else:
-                    torch.distributed.barrier()
-        if ckpt_path.exists():
-            ckpt = torch.load(ckpt_path, map_location="cpu", weights_only=False)
-            model.load_state_dict(ckpt["model"])
-            if "optimizer" in ckpt:
-                optimizer.load_state_dict(ckpt["optimizer"])
-            else:
-                # The public HF checkpoints are weights-only. A continued run
-                # from those weights must start a fresh optimizer rather than
-                # fail; this is the same optimizer the run would build at step 0.
-                print("resume: checkpoint has no optimizer state; "
-                      "starting a fresh optimizer")
-            start_step, tokens_seen = ckpt["step"], ckpt["tokens"]
-            # Schedule origin, for continual updates.
-            #
-            # A resumed run must NOT continue the source run's schedule. Resuming
-            # v0.2.0 at step 4770 of 4770 makes base_lr_scale return min_lr_ratio
-            # for every remaining step, so the LR sits at its decayed floor
-            # forever -- which is exactly the condition Ibrahim et al. (2403.08763)
-            # identify as the worst case for continual adaptation, and exactly what
-            # the re-warm arm in Step 2 exists to test. Without this, the re-warm
-            # arm would silently be a no-re-warm arm and the experiment would report
-            # a null for a mechanism it never ran.
-            #
-            # `lr_step_origin` is where the new schedule's step 0 sits. The weights
-            # resume; the clock does not. tokens_seen still accumulates across the
-            # boundary so data accounting stays continuous.
-            # `rewarm` decides the schedule origin, and it defaults to False.
-            #
-            # Two bugs met here, both of which would have made Step 2 compare two
-            # identical arms and report a meaningless null:
-            #
-            # 1. The origin was rebased unconditionally, so the "no re-warm"
-            #    control also restarted its warmup and climbed back to the same
-            #    peak (measured: both arms peak at 0.00060).
-            # 2. `rewarm` defaulted to True, so a plain `--resume` with no such key
-            #    silently changed the schedule of every resumed run in the project.
-            #    Resuming v0.2.0 mid-run used to continue its cosine; now it would
-            #    have restarted it. That is a behaviour change to historical runs
-            #    and must be opt-in.
-            if train_cfg.get("rewarm", False):
-                lr_origin = start_step
-                if is_master:
-                    print("  LR schedule: re-warm from step 0 of the update budget")
-            else:
-                lr_origin = 0
-                if is_master:
-                    print(
-                        f"  LR schedule: continue the source run's cosine from "
-                        f"step {start_step:,} (rewarm disabled)"
-                    )
+                print("  LR schedule: re-warm from step 0 of the update budget")
+        else:
+            lr_origin = 0
+            if is_master:
+                print(
+                    f"  LR schedule: continue the source run's cosine from "
+                    f"step {start_step:,} (rewarm disabled)"
+                )
 
     if world > 1:
         model = torch.nn.parallel.DistributedDataParallel(

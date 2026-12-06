@@ -23,6 +23,9 @@ pipeline_tag: text-generation
 A **57,856,256-parameter** language model, released as a **weight-space merge**
 of v0.2.0 and v0.3.0. It is the same architecture and training recipe as v0.3.0;
 no training, no distillation and no new data were used for this release.
+The parent checkpoints learned their weights from scratch. Their training
+mixture included model-generated TinyStories and Cosmopedia text. The
+v0.3.1 merge inherits that data lineage.
 
 The merge is:
 
@@ -143,16 +146,19 @@ the published artifact is the one that was measured.
 
 ## Usage
 
-```python
-from transformers import AutoModelForCausalLM, AutoTokenizer
-
-tok = AutoTokenizer.from_pretrained("kalia-lm/kalia-v031")
-model = AutoModelForCausalLM.from_pretrained(
-    "kalia-lm/kalia-v031", trust_remote_code=True
-)
-ids = tok("Once upon a time", return_tensors="pt")
-print(tok.decode(model.generate(**ids, max_new_tokens=80)[0]))
+```bash
+git clone https://github.com/subhajitlucky/kalia
+cd kalia
+python -m pip install -r requirements-serve.txt
+python serve_kalia.py --models kalia-v031
 ```
+
+Open [the local playground](http://127.0.0.1:8000/) and enter a story prefix such
+as `Once upon a time`. The KALIA loader reads the published SafeTensors checkpoint
+and serves text continuation. The [serving guide](https://github.com/subhajitlucky/kalia/blob/main/docs/serve/README.md)
+covers the OpenAI-compatible completions endpoint and offline loading. The export
+stores two copies of the tied input/output embedding, so the Hub's serialized
+tensor count includes both copies. The instantiated model shares those weights.
 
 ## Older releases
 

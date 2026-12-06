@@ -36,12 +36,13 @@ EVAL_N = 400
 
 def find_token() -> str:
     token = os.environ.get("HF_TOKEN")
-    if token:
-        return token.strip()
-    for p in sorted(Path("/kaggle/input").rglob("token.txt")):
-        if "kalia-hf-token" in str(p):
-            return p.read_text().strip()
-    raise SystemExit("HF token unavailable: attach subhajitlucky/kalia-hf-token")
+    if not token:
+        from kaggle_secrets import UserSecretsClient
+
+        token = UserSecretsClient().get_secret("HF_TOKEN")
+    if not token or not token.strip():
+        raise SystemExit("Attach HF_TOKEN from Kaggle Secrets before launching this kernel")
+    return token.strip()
 
 
 def norm(text: str) -> str:

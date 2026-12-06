@@ -56,6 +56,8 @@ REQUIRED = [
     "eval_composition_benchmark.py",
     "eval_entities.py",
     "tools/forgetting_probe.py",
+    "tools/analyze_n4_gate.py",
+    "tools/kalia_n4_eval_kernel.py",
     "eval/probe_sentences.json",
     "eval/probe_prompts.json",
     "eval/ttt_probe_stories.json",

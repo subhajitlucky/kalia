@@ -1,9 +1,8 @@
 """Kaggle GPU: N4 direct in-model math evaluation, base vs N4.
 
-Evaluates the clean base 150M and the N4-trained 150M on the same 600 held-out
-problems. The model generates its own chain of thought and final answer; there
-is no calculator, parser, retrieval, or external solver. Exact match is read
-from the final "The answer is X." line.
+Evaluates the X64 base and the N4 checkpoint on 600 basic and 400 exploratory
+held-out problems. The model generates text without tools. The scorer extracts
+the answer from that text using the registered answer pattern.
 
 Numerics: fp32 weights with bf16 autocast. The v1 run cast the whole model to
 fp16 and produced word salad in both arms; those artifacts are archived under
@@ -19,6 +18,7 @@ import re
 import shutil
 import sys
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import torch
 
@@ -27,6 +27,10 @@ os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 HF_BASE = "kalia-lm/kalia-v150-run"
 HF_RUN = "kalia-lm/kalia-n4-run"
 HF_DATA = "kalia-lm/kalia-n4-data"
+REVISIONS = {
+    "base": "1248370c1c42fed1d62c676123cc81ac6ba1b114",
+    "n4": "8cb32b475159660e2cf317c1c9ea5965b66a0e71",
+}
 MAX_NEW = 96
 
 
@@ -37,19 +41,24 @@ def find_code_root() -> str:
     return os.path.dirname(preferred[0])
 
 
-def find_token() -> str:
-    token = os.environ.get("HF_TOKEN")
-    if token:
-        return token
-    for p in sorted(glob.glob("/kaggle/input/**/token.txt", recursive=True)):
-        if "kalia-hf-token" in p:
-            return Path(p).read_text().strip()
-    raise SystemExit("HF token unavailable")
+def require_token(name: str) -> str:
+    value = os.environ.get(name)
+    if not value:
+        from kaggle_secrets import UserSecretsClient
+
+        value = UserSecretsClient().get_secret(name)
+    if not value or not value.strip():
+        raise SystemExit(f"Attach {name} from Kaggle Secrets before launching this kernel")
+    return value.strip()
 
 
 def main() -> None:
-    token = find_token()
-    os.environ["HF_TOKEN"] = token
+    if not torch.cuda.is_available() or not torch.cuda.is_bf16_supported():
+        raise SystemExit("N4 v2 needs a CUDA accelerator with native BF16 (use L4)")
+    if torch.cuda.get_device_capability()[0] < 8:
+        raise SystemExit("N4 v2 needs a CUDA accelerator with native BF16 (use L4)")
+    read_token = require_token("HF_READ_TOKEN")
+    write_token = require_token("HF_WRITE_TOKEN")
     code_root = find_code_root()
     work = "/kaggle/working/kalia"
     if not os.path.exists(work):
@@ -58,34 +67,37 @@ def main() -> None:
     sys.path.insert(0, work)
     from model import GPT, GPTConfig
     from huggingface_hub import HfApi, hf_hub_download
+    from tools.analyze_n4_gate import CHECKPOINTS, DATA_REVISION, EVAL_DATA, EVAL_PREFIX, INFERENCE
+    from tools.analyze_n4_gate import ROW_FILES, SET_SIZES, sha256_file
 
-    basic_path = hf_hub_download(HF_DATA, "v2/eval_problems.json",
-                                 repo_type="dataset", token=token)
-    hard_path = hf_hub_download(HF_DATA, "v4/hard_eval.json",
-                                repo_type="dataset", token=token)
-    basic = json.loads(Path(basic_path).read_text())
-    hard = json.loads(Path(hard_path).read_text())
+    datasets = []
+    for name, expected_hash in EVAL_DATA.items():
+        path = Path(hf_hub_download(
+            HF_DATA, name, repo_type="dataset", revision=DATA_REVISION, token=read_token,
+        ))
+        if sha256_file(path) != expected_hash:
+            raise SystemExit(f"Wrong evaluation data file: {name}")
+        datasets.append(json.loads(path.read_text()))
+    basic, hard = datasets
+    if (len(basic), len(hard)) != (SET_SIZES["basic"], SET_SIZES["hard"]):
+        raise SystemExit("Wrong N4 problem count")
     problems = ([{"set": "basic", **r} for r in basic]
                 + [{"set": "hard", **r} for r in hard])
     print("eval problems", len(problems),
           "basic", len(basic), "hard", len(hard), flush=True)
 
-    base_ckpt = hf_hub_download(HF_BASE, "checkpoints/ckpt.pt", token=token,
-                                local_dir="/kaggle/working/base")
-    try:
-        n4_ckpt = hf_hub_download(HF_RUN, "checkpoints/ckpt.pt", token=token,
-                                  local_dir="/kaggle/working/n4")
-    except Exception as exc:
-        print("N4 checkpoint unavailable:", exc, flush=True)
-        n4_ckpt = None
-
     import tiktoken
     enc = tiktoken.get_encoding("gpt2")
-    device = "cuda" if torch.cuda.is_available() else "cpu"
-    assert device == "cuda", "N4 eval needs a GPU"
-    print("device", device, flush=True)
+    device = "cuda"
+    probe_summary = {}
 
-    def evaluate(name: str, ckpt_path: str) -> dict:
+    def evaluate(name: str, repo: str) -> dict:
+        ckpt_path = Path(hf_hub_download(
+            repo, "checkpoints/ckpt.pt", revision=REVISIONS[name], token=read_token,
+            local_dir=f"/kaggle/working/{name}",
+        ))
+        if sha256_file(ckpt_path) != CHECKPOINTS[name]:
+            raise SystemExit(f"{name} checkpoint hash does not match the registered arm")
         payload = torch.load(ckpt_path, map_location="cpu", weights_only=False)
         cfg = GPTConfig(**payload["config"]["model"])
         model = GPT(cfg)
@@ -118,20 +130,15 @@ def main() -> None:
                 if len(samples) < 5:
                     samples.append(text[:240])
             rate = hits / len(probe)
+            probe_summary.update(n=len(probe), hits=hits)
             print("numerics probe n4 format_rate", rate, flush=True)
             for s in samples:
                 print("numerics probe sample", repr(s), flush=True)
             if rate < 0.5:
-                diag = {"format_rate": rate, "n": len(probe),
-                        "dtype": "fp32_weights+bf16_autocast",
-                        "samples": samples}
+                diag = {"format_rate": rate, "n": len(probe), "dtype": INFERENCE, "samples": samples}
                 p = Path("/kaggle/working/n4_eval/abort_diag.json")
                 p.parent.mkdir(parents=True, exist_ok=True)
                 p.write_text(json.dumps(diag, indent=2) + "\n")
-                HfApi(token=token).upload_file(
-                    path_or_fileobj=str(p),
-                    path_in_repo="evals/N4_direct_V2_abort.diag.json",
-                    repo_id=HF_RUN)
                 raise SystemExit(
                     f"numerics probe failed: format_rate {rate:.2f} < 0.50")
 
@@ -168,48 +175,48 @@ def main() -> None:
             d["format_rate"] = d["format"] / d["n"]
         metrics = {
             "experiment": f"N4-direct-{name}",
-            "checkpoint": ckpt_path,
+            "checkpoint": CHECKPOINTS[name],
             "step": int(payload.get("step", -1)),
             "n": n,
             "accuracy": sum(r["ok"] for r in rows) / n,
             "format_rate": sum(r["format_ok"] for r in rows) / n,
             "max_new": MAX_NEW,
-            "inference": "fp32_weights+bf16_autocast",
+            "inference": INFERENCE,
             "by_set": by_set,
             "by_family": by_family,
         }
         print(json.dumps(metrics, indent=2, sort_keys=True), flush=True)
         return {"metrics": metrics, "rows": rows}
 
-    out = Path("/kaggle/working/n4_eval")
-    out.mkdir(parents=True, exist_ok=True)
-    all_metrics = {}
-    for name, path in (("base", base_ckpt), ("n4", n4_ckpt)):
-        if path is None:
-            continue
-        result = evaluate(name, path)
-        all_metrics[name] = result["metrics"]
-        (out / f"{name}_results.json").write_text(
-            json.dumps(result["rows"], indent=2) + "\n")
-        (out / f"{name}_metrics.json").write_text(
-            json.dumps(result["metrics"], indent=2, sort_keys=True) + "\n")
-        del result
-        torch.cuda.empty_cache()
+    with TemporaryDirectory(prefix="n4-direct-v2-", dir="/kaggle/working") as staging:
+        out = Path(staging)
+        # N4 first so the numerics probe can abort before the base full run.
+        for name, repo in (("n4", HF_RUN), ("base", HF_BASE)):
+            result = evaluate(name, repo)
+            for kind in ("results", "metrics"):
+                data = result["rows" if kind == "results" else "metrics"]
+                (out / f"N4_direct_{name}_{kind}.json").write_text(json.dumps(data, indent=2) + "\n")
+            del result
+            torch.cuda.empty_cache()
 
-    (out / "summary.json").write_text(
-        json.dumps(all_metrics, indent=2, sort_keys=True) + "\n")
-    print(json.dumps(all_metrics, indent=2, sort_keys=True), flush=True)
-
-    api = HfApi(token=token)
-    api.create_repo(HF_RUN, private=True, exist_ok=True)
-    for name in ("summary.json", "base_metrics.json", "base_results.json",
-                 "n4_metrics.json", "n4_results.json"):
-        p = out / name
-        if p.exists():
-            api.upload_file(path_or_fileobj=str(p),
-                            path_in_repo=f"evals/N4_direct_{name}",
-                            repo_id=HF_RUN)
-    print("uploaded N4 direct eval", flush=True)
+        manifest = {
+            "schema": 2,
+            "inference": INFERENCE,
+            "numerics_probe": probe_summary,
+            "checkpoints": CHECKPOINTS,
+            "checkpoint_revisions": REVISIONS,
+            "eval_data": EVAL_DATA,
+            "eval_data_revision": DATA_REVISION,
+            "accelerator": torch.cuda.get_device_name(),
+            "torch_version": str(torch.__version__),
+            "files": {name: sha256_file(out / name) for name in ROW_FILES},
+        }
+        (out / "manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
+        commit = HfApi(token=write_token).upload_folder(
+            repo_id=HF_RUN, folder_path=out, path_in_repo=EVAL_PREFIX,
+            commit_message="Publish complete v2 N4 evaluation and manifest",
+        )
+        print("uploaded N4 direct eval:", commit.oid, flush=True)
 
 
 if __name__ == "__main__":

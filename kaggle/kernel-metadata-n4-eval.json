@@ -8,8 +8,7 @@
   "enable_gpu": true,
   "enable_internet": true,
   "dataset_sources": [
-    "subhajitlucky/kalia-code-dev",
-    "subhajitlucky/kalia-hf-token"
+    "subhajitlucky/kalia-code-dev"
   ],
   "competition_sources": [],
   "kernel_sources": [],

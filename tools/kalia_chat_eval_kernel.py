@@ -10,7 +10,6 @@ Bars are frozen in docs/preregistrations/2026-12-06-X65-chat-150m.md.
 
 from __future__ import annotations
 
-import glob
 import hashlib
 import json
 import math
@@ -178,12 +177,13 @@ def checkout_code() -> Path:
 
 def find_token() -> str:
     token = os.environ.get("HF_TOKEN")
-    if token:
-        return token
-    for p in sorted(glob.glob("/kaggle/input/**/token.txt", recursive=True)):
-        if "kalia-hf-token" in p:
-            return Path(p).read_text().strip()
-    raise SystemExit("HF token unavailable")
+    if not token:
+        from kaggle_secrets import UserSecretsClient
+
+        token = UserSecretsClient().get_secret("HF_TOKEN")
+    if not token or not token.strip():
+        raise SystemExit("Attach HF_TOKEN from Kaggle Secrets before launching this kernel")
+    return token.strip()
 
 
 def sha256_file(path: Path) -> str:

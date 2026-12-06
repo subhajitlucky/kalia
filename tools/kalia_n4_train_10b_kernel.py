@@ -3,7 +3,7 @@
 Consumes the v2 train shard (900M) for the 1B pilot, then v3 shards 01-09 for
 the remaining 9B. Each session trains on one shard bucket, mixes 10% replay
 from the original 2.4B corpus, checkpoints every 30 minutes, and can resume
-across Kaggle sessions. No tools, no teacher, no base-weight overwrite.
+across Kaggle sessions. Procedural math/code plus historical replay. The X64 base remains frozen.
 """
 
 from __future__ import annotations
@@ -45,12 +45,13 @@ def find_code_root() -> str:
 
 def find_token() -> str:
     token = os.environ.get("HF_TOKEN")
-    if token:
-        return token
-    for p in sorted(glob.glob("/kaggle/input/**/token.txt", recursive=True)):
-        if "kalia-hf-token" in p:
-            return Path(p).read_text().strip()
-    raise SystemExit("HF token unavailable")
+    if not token:
+        from kaggle_secrets import UserSecretsClient
+
+        token = UserSecretsClient().get_secret("HF_TOKEN")
+    if not token or not token.strip():
+        raise SystemExit("Attach HF_TOKEN from Kaggle Secrets before launching this kernel")
+    return token.strip()
 
 
 def data_relpath(progress: int) -> str:
@@ -89,18 +90,22 @@ def download_data(token: str, relpath: str) -> Path:
 
 def local_ckpt(token: str) -> Path:
     from huggingface_hub import hf_hub_download
+    from huggingface_hub.errors import EntryNotFoundError, LocalEntryNotFoundError
 
     try:
-        p = hf_hub_download(HF_RUN, "checkpoints/ckpt.pt", token=token,
-                            local_dir="/kaggle/working/run")
-        print("resume from N4 run", p, flush=True)
-        return Path(p)
-    except Exception as exc:
-        print("no N4 run checkpoint, starting from base:", exc, flush=True)
-    p = hf_hub_download(HF_BASE, "checkpoints/ckpt.pt", token=token,
-                        local_dir="/kaggle/working/base")
-    print("base checkpoint", p, flush=True)
-    return Path(p)
+        path = hf_hub_download(HF_RUN, "checkpoints/ckpt.pt", token=token,
+                               local_dir="/kaggle/working/run")
+    except LocalEntryNotFoundError:
+        raise
+    except EntryNotFoundError as exc:
+        if os.environ.get("KALIA_INIT_N4") != "1":
+            raise RuntimeError("N4 resume checkpoint missing. Set KALIA_INIT_N4=1 only for an empty new run.") from exc
+        path = hf_hub_download(HF_BASE, "checkpoints/ckpt.pt", token=token,
+                               local_dir="/kaggle/working/base")
+        print("initializing N4 from X64", path, flush=True)
+    else:
+        print("resume from N4 run", path, flush=True)
+    return Path(path)
 
 
 def main() -> None:

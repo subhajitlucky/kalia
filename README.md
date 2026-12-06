@@ -8,6 +8,11 @@
 A from-scratch ~58M-parameter language model — trained on free Kaggle GPUs with zero
 fine-tuning, zero pretrained weights, and zero budget.
 
+The public base learned its weights from initialization. Its training lineage
+includes model-generated TinyStories and Cosmopedia data, which is outside the
+current no-teacher-text rule for new training. The private X64 depth expansion
+inherits that lineage. The public v0.3.1 card describes the merge and serving path.
+
 | release | status | tokens | held-out loss | notes |
 |---|---|---|---|---|
 | [`kalia-v012`](https://huggingface.co/kalia-lm/kalia-v012) | released | 1.82B | 3.0533 | stopped at 73% of its schedule |
@@ -292,12 +297,17 @@ release. The X56 chat adapter remains a null research preview.
 1. `notebooks/kalia-prep*.ipynb` (CPU) → `Save Version` → `Output` → `Create Dataset`
    (private). This is the tokenised corpus.
 2. `notebooks/kalia-train-v020.ipynb` (GPU T4 ×2, Internet on, `HF_TOKEN` secret) →
-   every later run resumes from the latest checkpoint on the Hub. Nothing is ever lost.
+   leave `RESUME = True` to require the Hub checkpoint for an existing run.
+   Set `RESUME = False` only for a deliberate fresh run with a new output target.
 3. `notebooks/kalia-v020-final-eval.ipynb` (CPU) → the registered final evaluation.
 4. `tools/publish_model_card.py` → the model card, verified by downloading it back.
 
-`train.py` checkpoints to the Hub every 30 minutes and at session end, so the weekly quota
-caps a session but never the run.
+`train.py` writes periodic checkpoints and a final checkpoint. Recovery resumes
+from the last successfully saved checkpoint and fails if the requested checkpoint
+is unavailable.
+
+For the registered N4 readout and Kaggle Secrets setup, see
+[the N4 handoff](docs/eval/n4-v2-handoff.md).
 
 ## Version history
 

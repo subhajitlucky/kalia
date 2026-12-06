@@ -7,9 +7,7 @@
   "is_private": true,
   "enable_gpu": true,
   "enable_internet": true,
-  "dataset_sources": [
-    "subhajitlucky/kalia-hf-token"
-  ],
+  "dataset_sources": [],
   "competition_sources": [],
   "kernel_sources": [
     "subhajitlucky/kalia-prep-v2b"

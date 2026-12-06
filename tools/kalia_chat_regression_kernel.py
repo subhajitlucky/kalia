@@ -60,11 +60,12 @@ def main() -> None:
 
     token = os.environ.get("HF_TOKEN")
     if not token:
-        hits = sorted(glob.glob("/kaggle/input/**/token.txt", recursive=True))
-        preferred = [p for p in hits if "/kalia-hf-token/" in p]
-        if preferred:
-            token = Path(preferred[0]).read_text().strip()
-    assert token, "add HF_TOKEN or attach kalia-hf-token"
+        from kaggle_secrets import UserSecretsClient
+
+        token = UserSecretsClient().get_secret("HF_TOKEN")
+    if not token or not token.strip():
+        raise SystemExit("Attach HF_TOKEN from Kaggle Secrets before launching this kernel")
+    token = token.strip()
 
     from huggingface_hub import HfApi, hf_hub_download
 
