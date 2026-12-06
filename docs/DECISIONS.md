@@ -1949,3 +1949,38 @@ full-recompute path for comparison. Rejected: PagedAttention, KV quantization,
 eviction/sliding window, and prefix caching — none pay for themselves at
 batch=1, 1K context, fp32 CPU. Design and rejected alternatives are in
 `docs/serve/kv-cache.md`. Base remains frozen; public base v0.3.1.
+
+## D117 — N4 gate readout frozen; CPU eval rejected; no automatic 1B extension (2026-12-06)
+
+**Change.** Before the queued N4 direct eval returned, the readout was frozen in
+`docs/preregistrations/2026-12-06-N4-gate-readout.md` (ledger SHA-256
+`bbb504…`). The primary endpoint is the **600 held-out v2 basic problems**; all
+gold solutions there are ≤85 GPT-2 tokens, so `MAX_NEW=96` does not truncate
+the reference answer. The 400 v4 hard problems are exploratory: 18/400 gold
+solutions exceed 96 tokens (4.5%), so hard accuracy is a lower bound. The
+readout uses a 10,000-resample paired bootstrap and an exact McNemar test.
+**Strong** means delta ≥ +3.0 pp with the 95% CI lower bound above zero.
+
+**Control.** The eval's base arm is `kalia-lm/kalia-v150-run/checkpoints/ckpt.pt`,
+the X64 final at step 4,801 / **2,517,106,688** tokens (last ckpt upload
+2026-11-29T19:05Z). The N4 arm is step 5,535 / **2,901,934,080**, update
+**+384,827,392**, SHA-256
+`b9f6dff3c3cbce534cfb54f8c3fc04b41aadd08914471d1841934f681a03ecf5`. The N4
+repo history was squashed from 77 commits to 1 to clear the org storage error;
+the current tree and checkpoint SHA are unchanged and match the local backup.
+
+**CPU rejected.** The eval is **4.74 PFLOP** (1,000 problems × 2 arms × 8,016
+token-forwards/problem × 2 × 147.8M params). At this laptop's measured
+265 GFLOPS 4-thread matmul peak that is 5.0 h; batch-1 decode is
+memory-bandwidth-bound, so 15–40 h is the realistic range. The kernel also
+asserts `device == "cuda"`. Waiting for the T4 queue is strictly cheaper, and
+laptop model tests are disallowed. On Kaggle CPU it would consume a separate
+quota for longer than the GPU queue is likely to last.
+
+**Decision.** A strong math pass plus a passing 9-task regression justifies
+shipping N4 as a **math stage checkpoint**, not promoting the public base and
+not auto-extending to 1B. The binding public-base gate is the general 9-task
+mean **≥ 0.468**; the v3 corpus is math/code-only, so another 615M N4 tokens do
+not target that gate. Planned remaining GPU: the 150M human-written SFT chat
+(Dolly/OASST1) and a general-data pilot. A weak or failed math result stops N4.
+Public base remains v0.3.1.
