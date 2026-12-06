@@ -430,7 +430,8 @@ def main() -> None:
 
     out = {
         "experiment": "X65-chat-eval",
-        "decode": {"greedy": True, "kv_cache": True, "max_new": MAX_NEW},
+        "decode": {"greedy": True, "kv_cache": False,
+                   "dtype": "fp32_weights+bf16_autocast", "max_new": MAX_NEW},
         "eval_prompts": len(eval_rows),
         "context_rows": len(context_rows),
         "arms": arms,
