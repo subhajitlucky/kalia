@@ -93,28 +93,55 @@ def dolly_records(ds) -> list[dict]:
 
 
 def oasst_records(ds) -> list[dict]:
-    by_id = {row["message_id"]: row for row in ds}
+    stats = Counter()
+    by_id = {row["message_id"]: row for row in ds if row.get("message_id")}
     out = []
     for row in ds:
+        stats["total"] += 1
         if row.get("role") != "assistant":
+            stats["not_assistant"] += 1
             continue
+        stats["assistant"] += 1
         if row.get("lang") != "en":
+            stats["not_english"] += 1
             continue
-        if row.get("deleted") or row.get("synthetic"):
+        stats["english"] += 1
+        if row.get("deleted"):
+            stats["deleted"] += 1
             continue
+        if row.get("synthetic"):
+            stats["synthetic"] += 1
+            continue
+        stats["human"] += 1
         if not row.get("reviewed"):
+            stats["unreviewed_included"] += 1
+        rank = row.get("rank")
+        if rank is None:
+            stats["rank_none"] += 1
             continue
-        if row.get("rank") != 0:
+        try:
+            rank = int(rank)
+        except (TypeError, ValueError):
+            stats["rank_bad"] += 1
             continue
+        if rank != 0:
+            stats["rank_nonzero"] += 1
+            continue
+        stats["rank0"] += 1
         parent = by_id.get(row.get("parent_id"))
-        if not parent or parent.get("role") != "user":
+        if not parent or parent.get("role") not in ("prompter", "user"):
+            stats["no_user_parent"] += 1
             continue
+        stats["user_parent"] += 1
         user = norm(parent.get("text"))
         response = norm(row.get("text"))
         if len(user) < 3 or len(response) < 2:
+            stats["short"] += 1
             continue
         if len(user) > 2000 or len(response) > 4000:
+            stats["long"] += 1
             continue
+        stats["kept"] += 1
         out.append({
             "source": "oasst1",
             "category": "oasst1",
@@ -122,7 +149,9 @@ def oasst_records(ds) -> list[dict]:
             "assistant": response,
             "license": "Apache-2.0",
             "message_id": str(row["message_id"]),
+            "reviewed": bool(row.get("reviewed")),
         })
+    print("oasst filter stats", dict(stats), flush=True)
     return out
 
 
@@ -188,6 +217,9 @@ def main() -> None:
     except Exception:
         oasst = load_dataset("OpenAssistant/oasst1", split="train")
     print("dolly", len(dolly), "oasst1", len(oasst), flush=True)
+    for field in ("role", "lang", "reviewed", "rank", "deleted", "synthetic"):
+        counts = Counter(str(row.get(field)) for row in oasst)
+        print("oasst", field, counts.most_common(8), flush=True)
 
     dolly_raw = dolly_records(dolly)
     oasst_raw = oasst_records(oasst)
@@ -309,7 +341,7 @@ def main() -> None:
         },
         "filters": [
             "Dolly: non-empty instruction and response",
-            "OASST1: English, assistant, reviewed, rank 0, non-synthetic, user parent",
+            "OASST1: English, assistant, rank 0, non-synthetic, user parent; reviewed flag recorded",
             "exact-content dedup across sources",
             "GPT-2 token length <= 1024",
             "Dolly test categories held out entirely: " + ", ".join(sorted(DOLLY_TEST_CATEGORIES)),

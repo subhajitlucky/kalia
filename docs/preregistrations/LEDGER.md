@@ -71,3 +71,4 @@ results by recomputing the hash of the registered file at that commit.
 | 2026-11-10 | X64-amendment-1 | `docs/preregistrations/2026-11-10-X64-amendment-1.md` | `735d5fed7682e34faf4b10936cef4d9b5800c459d35fcd97eeb40c3cc406668f` |
 | 2026-12-06 | N4-gate-readout | `docs/preregistrations/2026-12-06-N4-gate-readout.md` | `bbb50411fbdb6893799725cc54ffadc691fdc68a77e25ba09b6c66decc05c796` |
 | 2026-12-06 | X65-chat-150m | `docs/preregistrations/2026-12-06-X65-chat-150m.md` | `632e4a587e85cc2d1ab3892b9e5c43b1adae19e558be20387658106f56a66d61` |
+| 2026-12-06 | X65-chat-amendment-1 | `docs/preregistrations/2026-12-06-X65-chat-150m-amendment-1.md` | `0d282f7bbb2977ec6528c9be7c85aeb2463d9e3806bb17adb3c0e3953620eb20` |
