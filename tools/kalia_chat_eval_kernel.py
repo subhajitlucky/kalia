@@ -158,15 +158,21 @@ def sh(cmd: list[str]) -> None:
     subprocess.run(cmd, check=True)
 
 
+MODEL_PY_SHA256 = "026b06d15e92e6d8427a5414527577ec98e1b1b09f315db1f1274609ae2a1d87"
+
+
 def checkout_code() -> Path:
+    """Fetch only the pinned model.py; the full repo is ~144MB."""
     root = Path("/kaggle/working/kalia")
     if root.exists():
-        sh(["rm", "-rf", str(root)])
-    sh(["git", "init", str(root)])
-    sh(["git", "-C", str(root), "remote", "add", "origin",
-        "https://github.com/subhajitlucky/kalia.git"])
-    sh(["git", "-C", str(root), "fetch", "--depth", "1", "origin", COMMIT])
-    sh(["git", "-C", str(root), "checkout", "FETCH_HEAD"])
+        shutil.rmtree(root)
+    root.mkdir(parents=True)
+    target = root / "model.py"
+    url = f"https://raw.githubusercontent.com/subhajitlucky/kalia/{COMMIT}/model.py"
+    sh(["curl", "-fsSL", "--retry", "3", "-o", str(target), url])
+    got = sha256_file(target)
+    if got != MODEL_PY_SHA256:
+        raise SystemExit(f"model.py sha mismatch: {got}")
     return root
 
 

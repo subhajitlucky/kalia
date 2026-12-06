@@ -2024,3 +2024,22 @@ recomputes the prefix (D118); only the cached path is CPU-viable.
 Dolly/OASST1 train/val/test/eval splits, hashes the manifest, and uploads to
 `kalia-lm/kalia-sft-data`. The X65 pre-registration fixes the SFT recipe and
 bars before training.
+
+## D120 — Full-fp16 inference is invalid; evals use fp32 weights + bf16 autocast (2026-12-06)
+
+**Finding.** The N4 eval v1 cast the whole model to fp16 (`model.half()`) and
+returned word salad for **both** arms: 0/600 basic, 0/400 hard, format rate
+0.00%. The raw text (`" spokeswoman ast467 greater WAR happiest ..."`) is not a
+math result. Training used fp32 master weights with autocast; this codebase
+already has an fp16 overflow history (`2153d6f`). The same N4 checkpoint on CPU
+in fp32 produced coherent `"Let's solve step by step ... The answer is X."`
+output at format rate 1.00 on the smoke set.
+
+**Decision.** Generation evals load fp32 weights and run the forward pass under
+`torch.autocast(cuda, bfloat16)`. Full-model `.half()` is retired. Every paid
+eval run starts with a small numerics probe on the arm that was trained for the
+format (N4: first 25 basic problems, format rate >= 0.50) and aborts before the
+full run if the probe fails. v1 artifacts are archived under
+`kalia-n4-run/evals/invalid_v1_fp16/` and are not used in any gate. This is an
+inference-numerics change only; problems, prompts, parser, and gate bars are
+unchanged.
