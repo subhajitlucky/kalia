@@ -1984,3 +1984,23 @@ mean **≥ 0.468**; the v3 corpus is math/code-only, so another 615M N4 tokens d
 not target that gate. Planned remaining GPU: the 150M human-written SFT chat
 (Dolly/OASST1) and a general-data pilot. A weak or failed math result stops N4.
 Public base remains v0.3.1.
+
+## D118 — Generation evals must use the KV cache (2026-12-06)
+
+**Finding.** The N4 direct eval calls `GPT.generate`, which recomputes the full
+prefix for every new token. That is why 1,000 problems × 2 arms cost **4.74
+PFLOP**. The KV cache (`kv_cache.py`, `model.forward_with_cache`) is already
+validated at **15–30×** faster and is the serving default (D116), but the eval
+kernel does not use it.
+
+**Cost with the cache.** ~78 TFLOP plus ~57 TB of fp16 weight traffic on GPU
+(~114 TB fp32 on CPU) for the same 1,000 × 2 generations: minutes on a T4,
+roughly **1–1.5 h on 4 CPU cores**. The cache is dtype- and device-aware, so
+fp16 GPU use is supported in principle, but needs a small real-checkpoint
+equivalence check.
+
+**Decision.** Future generation evals use a cached greedy loop
+(`forward_with_cache`) with an equivalence check against the recompute path on
+the real checkpoint. The current queued N4 eval is the **last full-recompute
+run**; do not modify or re-push it. The 9-task lm-eval regression is unaffected.
+This is inference-only and does not touch the base weights.
