@@ -1,0 +1,263 @@
+{
+  "experiment": "N4-direct-n4",
+  "checkpoint": "b9f6dff3c3cbce534cfb54f8c3fc04b41aadd08914471d1841934f681a03ecf5",
+  "step": 5535,
+  "n": 1000,
+  "accuracy": 0.605,
+  "format_rate": 1.0,
+  "max_new": 96,
+  "inference": "fp32_weights+fp32_cuda",
+  "by_set": {
+    "basic": {
+      "n": 600,
+      "ok": 597,
+      "format": 600,
+      "acc": 0.995,
+      "format_rate": 1.0
+    },
+    "hard": {
+      "n": 400,
+      "ok": 8,
+      "format": 400,
+      "acc": 0.02,
+      "format_rate": 1.0
+    }
+  },
+  "by_family": {
+    "basic/sub_simple": {
+      "n": 25,
+      "ok": 25,
+      "acc": 1.0
+    },
+    "basic/mul_groups": {
+      "n": 25,
+      "ok": 25,
+      "acc": 1.0
+    },
+    "basic/money_change": {
+      "n": 27,
+      "ok": 27,
+      "acc": 1.0
+    },
+    "basic/two_step_mul_add": {
+      "n": 22,
+      "ok": 22,
+      "acc": 1.0
+    },
+    "basic/sub_remain": {
+      "n": 25,
+      "ok": 25,
+      "acc": 1.0
+    },
+    "basic/algebra_mul": {
+      "n": 25,
+      "ok": 25,
+      "acc": 1.0
+    },
+    "basic/two_step_mul_sub": {
+      "n": 25,
+      "ok": 25,
+      "acc": 1.0
+    },
+    "basic/compare_fewer": {
+      "n": 35,
+      "ok": 35,
+      "acc": 1.0
+    },
+    "basic/mul_packs": {
+      "n": 21,
+      "ok": 21,
+      "acc": 1.0
+    },
+    "basic/div_share": {
+      "n": 23,
+      "ok": 23,
+      "acc": 1.0
+    },
+    "basic/code_function": {
+      "n": 6,
+      "ok": 6,
+      "acc": 1.0
+    },
+    "basic/two_step_sub_add": {
+      "n": 17,
+      "ok": 17,
+      "acc": 1.0
+    },
+    "basic/money_cost": {
+      "n": 29,
+      "ok": 29,
+      "acc": 1.0
+    },
+    "basic/add_simple": {
+      "n": 21,
+      "ok": 21,
+      "acc": 1.0
+    },
+    "basic/compare_more": {
+      "n": 32,
+      "ok": 32,
+      "acc": 1.0
+    },
+    "basic/code_list_sum": {
+      "n": 12,
+      "ok": 12,
+      "acc": 1.0
+    },
+    "basic/add_total": {
+      "n": 33,
+      "ok": 32,
+      "acc": 0.9696969696969697
+    },
+    "basic/fraction_of": {
+      "n": 25,
+      "ok": 25,
+      "acc": 1.0
+    },
+    "basic/algebra_two_step": {
+      "n": 30,
+      "ok": 29,
+      "acc": 0.9666666666666667
+    },
+    "basic/div_groups": {
+      "n": 17,
+      "ok": 17,
+      "acc": 1.0
+    },
+    "basic/algebra_add": {
+      "n": 25,
+      "ok": 25,
+      "acc": 1.0
+    },
+    "basic/code_len": {
+      "n": 8,
+      "ok": 8,
+      "acc": 1.0
+    },
+    "basic/work_rate": {
+      "n": 30,
+      "ok": 30,
+      "acc": 1.0
+    },
+    "basic/speed_distance": {
+      "n": 16,
+      "ok": 16,
+      "acc": 1.0
+    },
+    "basic/two_step_add_sub": {
+      "n": 24,
+      "ok": 23,
+      "acc": 0.9583333333333334
+    },
+    "basic/code_print": {
+      "n": 11,
+      "ok": 11,
+      "acc": 1.0
+    },
+    "basic/code_loop": {
+      "n": 11,
+      "ok": 11,
+      "acc": 1.0
+    },
+    "hard/three_step": {
+      "n": 28,
+      "ok": 0,
+      "acc": 0.0
+    },
+    "hard/rectangle_area": {
+      "n": 19,
+      "ok": 5,
+      "acc": 0.2631578947368421
+    },
+    "hard/average": {
+      "n": 14,
+      "ok": 0,
+      "acc": 0.0
+    },
+    "hard/ratio_share": {
+      "n": 23,
+      "ok": 2,
+      "acc": 0.08695652173913043
+    },
+    "hard/unit_time": {
+      "n": 22,
+      "ok": 0,
+      "acc": 0.0
+    },
+    "hard/code_function_square": {
+      "n": 10,
+      "ok": 0,
+      "acc": 0.0
+    },
+    "hard/percent_of": {
+      "n": 18,
+      "ok": 0,
+      "acc": 0.0
+    },
+    "hard/code_list_index": {
+      "n": 10,
+      "ok": 0,
+      "acc": 0.0
+    },
+    "hard/percent_discount": {
+      "n": 12,
+      "ok": 0,
+      "acc": 0.0
+    },
+    "hard/three_mul": {
+      "n": 30,
+      "ok": 0,
+      "acc": 0.0
+    },
+    "hard/algebra_parentheses": {
+      "n": 24,
+      "ok": 0,
+      "acc": 0.0
+    },
+    "hard/fraction_remaining": {
+      "n": 26,
+      "ok": 0,
+      "acc": 0.0
+    },
+    "hard/algebra_linear": {
+      "n": 20,
+      "ok": 0,
+      "acc": 0.0
+    },
+    "hard/code_len_slice": {
+      "n": 12,
+      "ok": 1,
+      "acc": 0.08333333333333333
+    },
+    "hard/money_multi": {
+      "n": 30,
+      "ok": 0,
+      "acc": 0.0
+    },
+    "hard/triangle_area": {
+      "n": 26,
+      "ok": 0,
+      "acc": 0.0
+    },
+    "hard/unit_length": {
+      "n": 20,
+      "ok": 0,
+      "acc": 0.0
+    },
+    "hard/rectangle_perimeter": {
+      "n": 25,
+      "ok": 0,
+      "acc": 0.0
+    },
+    "hard/two_compare_sum": {
+      "n": 18,
+      "ok": 0,
+      "acc": 0.0
+    },
+    "hard/code_loop_even": {
+      "n": 13,
+      "ok": 0,
+      "acc": 0.0
+    }
+  }
+}

@@ -1,0 +1,1834 @@
+{
+  "chat": {
+    "summary": {
+      "basic": {
+        "n": 20,
+        "correct": 0
+      },
+      "hard": {
+        "n": 20,
+        "correct": 0
+      },
+      "instruction": {
+        "n": 20,
+        "correct": 6
+      }
+    },
+    "rows": [
+      {
+        "category": "basic",
+        "question": "Dev has 11 candies. Dev threw away 6 candies. How many candies are left?",
+        "gold": 5,
+        "pred": null,
+        "ok": false,
+        "raw": " Dev threw away 6 candies.\nB: Dev threw away 6 candies.\nC: Dev threw away 6 candies.\nD: Dev threw away 6 candies.\n\nThe answer is:\n\nA: Dev threw away 6 candies.\nB: Dev threw away 6 candies.\nC: Dev threw away 6 candies.\nD: Dev threw away 6 candies.\n\nThe answer is:\n\nA: Dev threw"
+      },
+      {
+        "category": "basic",
+        "question": "Lena has 12 trays with 11 notebooks in each. How many notebooks does Lena have in total?",
+        "gold": 132,
+        "pred": null,
+        "ok": false,
+        "raw": " Lena has 12 trays with 11 notebooks in total.\nB: Lena has 12 notebooks in total.\nC: Lena has 12 notebooks in total.\nD: Lena has 12 notebooks in total.\n\nThe following table shows the number of trays Lena has in total:\n\n|Tray||Number of trays Lena has in total|\n|Bass||Number of trays Lena has in total|\n|Bass||Number of trays Lena"
+      },
+      {
+        "category": "basic",
+        "question": "Viktor has 18 dollars and buys a shirt for 9 dollars. How much change does Viktor get?",
+        "gold": 9,
+        "pred": null,
+        "ok": false,
+        "raw": " Viktor has 18 dollars and buys a shirt for 9 dollars.\nB: Viktor has 18 dollars and buys a shirt for 9 dollars.\nC: Viktor has 18 dollars and buys a shirt for 9 dollars.\nD: Viktor has 18 dollars and buys a shirt for 9 dollars.\n\nThe answer to these questions is:\n\n1. Viktor has 18 dollars and buys a shirt for 9 dollars.\n2. Viktor has 18 dollars and buys a shirt for 9 dollars"
+      },
+      {
+        "category": "basic",
+        "question": "Omar has 7 jars with 5 buttons in each, then was given 13 more buttons. How many buttons does Omar have in total?",
+        "gold": 48,
+        "pred": null,
+        "ok": false,
+        "raw": " Omar has 7 jars with 5 buttons in total.\nB: Omar has 7 jars with 5 buttons in total.\nC: Omar has 7 jars with 5 buttons in total.\nD: Omar has 7 jars with 5 buttons in total.\n\nThe total number of jars in the jar is the sum of the number of buttons in each jar.\n\nThe total number of jars in the jar is the sum of the number of buttons in each jar.\n\nThe"
+      },
+      {
+        "category": "basic",
+        "question": "There were 57 cups. 48 cups were thrown away. How many cups remain?",
+        "gold": 9,
+        "pred": null,
+        "ok": false,
+        "raw": " There were 64 cups.\nB: There were 64 cups thrown away.\nC: There were 64 cups thrown away.\nD: There were 64 cups thrown away.\n\nThe answer is that there were 64 cups.\n\nThe answer is that there were 64 cups.\n\nThe answer is that there were 64 cups.\n\nThe answer is that there were 64 cups.\n\nThe answer is that there were 64 cups.\n\nThe answer is that"
+      },
+      {
+        "category": "basic",
+        "question": "Solve for x: 5x = 15.",
+        "gold": 3,
+        "pred": null,
+        "ok": false,
+        "raw": " x = 15\nB: x = 15\nC: x = 15\nD: x = 15\n\nThe formula for the square root of x is:\n\nx = 15\n\nThe formula for the square root of x is:\n\nx = 15\n\nThe formula for the square root of x is:\n\nx = 15\n\nThe formula for the square root of x is:\n\nx = 15\n\nThe formula for the square"
+      },
+      {
+        "category": "basic",
+        "question": "Gita has 8 bins with 11 notebooks in each, then dropped 12 notebooks. How many notebooks does Gita have left?",
+        "gold": 76,
+        "pred": null,
+        "ok": false,
+        "raw": " Gita has 8 notebooks.\nB: Gita has 8 notebooks.\nC: Gita has 8 notebooks.\nD: Gita has 8 notebooks.\n\nGita has 8 notebooks.\n\nGita has 8 notebooks.\n\nGita has 8 notebooks.\n\nGita has 8 notebooks.\n\nGita has 8 notebooks.\n\nGita has 8 notebooks.\n\nGita has 8 notebooks.\n\nGita has 8 notebooks"
+      },
+      {
+        "category": "basic",
+        "question": "Fatima has 54 keys and Aisha has 59 keys. How many fewer keys does Fatima have than Aisha?",
+        "gold": 5,
+        "pred": null,
+        "ok": false,
+        "raw": " Fatima has 64 keys and Aisha has 64 keys.\n\nA: Fatima has 64 keys and Aisha has 64 keys.\n\nA: Fatima has 64 keys and Aisha has 64 keys.\n\nA: Fatima has 64 keys and Aisha has 64 keys.\n\nA: Fatima has 64 keys and Aisha has 64 keys.\n\nA: Fatima has 64 keys and Aisha has 64 keys.\n\nA:"
+      },
+      {
+        "category": "basic",
+        "question": "Chen buys 6 packs of 11 toys. How many toys does Chen buy?",
+        "gold": 66,
+        "pred": null,
+        "ok": false,
+        "raw": " Chen buys 6 packs of 11 toys.\nB: Chen buys 6 packs of 11 toys.\nC: Chen buys 6 packs of 11 toys.\nD: Chen buys 6 packs of 11 toys.\n\nThe number of toys in each pack is the same for each player.\n\nThe number of toys in each player is the same for each player.\n\nThe number of toys in each player is the same for each player.\n\nThe number of toys in"
+      },
+      {
+        "category": "basic",
+        "question": "Bob has 88 dollars and buys a pen for 17 dollars. How much change does Bob get?",
+        "gold": 71,
+        "pred": null,
+        "ok": false,
+        "raw": " Bob gets $1.00.\nB: Bob gets $1.00.\nC: Bob gets $1.00.\nD: Bob gets $1.00.\n\nBob gets $1.00.\n\nBob gets $1.00.\n\nBob gets $1.00.\n\nBob gets $1.00.\n\nBob gets $1.00.\n\nBob gets $1.00.\n\nBob gets $"
+      },
+      {
+        "category": "basic",
+        "question": "Iris has 12 boxes with 7 pencils in each, then was given 21 more pencils. How many pencils does Iris have in total?",
+        "gold": 105,
+        "pred": null,
+        "ok": false,
+        "raw": " Iris has 12 pencils in total.\nB: Iris has 12 pencils in total.\nC: Iris has 12 pencils in total.\nD: Iris has 12 pencils in total.\n\nThe answer to the question is:\n\nA: Iris has 12 pencils in total.\nB: Iris has 12 pencils in total.\nC: Iris has 12 pencils in total.\nD: Iris has 12 pencils in total.\n"
+      },
+      {
+        "category": "basic",
+        "question": "Yara has 72 plates and divides them equally among 9 friends. How many plates does each friend get?",
+        "gold": 8,
+        "pred": null,
+        "ok": false,
+        "raw": " Yara has 72 plates and divides them equally among 9 friends.\nB: Yara has 72 plates and divides them equally among 9 friends.\nC: Yara has 72 plates and divides them equally among 9 friends.\n\nThis is a simple example of how to divide a plate.\n\nNow, let's try another example.\n\nExample: Yara has 72 plates and divides them equally among 9 friends.\n\nThis is a simple example of how to"
+      },
+      {
+        "category": "basic",
+        "question": "Elena has 11 shelves with 2 notebooks in each, then was given 16 more notebooks. How many notebooks does Elena have in total?",
+        "gold": 38,
+        "pred": null,
+        "ok": false,
+        "raw": " Elena has 8 notebooks in total.\nB: Elena has 8 notebooks in total.\nC: Elena has 8 notebooks in total.\nD: Elena has 8 notebooks in total.\n\nThe total number of notebooks in the total number of notebooks is:\n\nA: Elena has 8 notebooks in total.\nB: Elena has 8 notebooks in total.\nC: Elena has 8 notebooks in total.\nD: Elena has 8 notebooks in total.\n\nThe"
+      },
+      {
+        "category": "basic",
+        "question": "Nadia has 13 flowers and Lena has 25 flowers. How many fewer flowers does Nadia have than Lena?",
+        "gold": 12,
+        "pred": null,
+        "ok": false,
+        "raw": " Nadia has 13 flowers and Lena has 25 flowers.\nB: Nadia has 13 flowers and Lena has 25 flowers.\nC: Nadia has 13 flowers and Lena has 25 flowers.\nD: Nadia has 13 flowers and Lena has 25 flowers.\n\nThe answer to this question is: Nadia has 13 flowers and Lena has 25 flowers.\n\nThe answer to this question is: Nadia has 13 flowers and Lena has 25 flowers.\n\nThe"
+      },
+      {
+        "category": "basic",
+        "question": "Iris has 4 crates with 6 erasers in each, then threw away 23 erasers. How many erasers does Iris have left?",
+        "gold": 1,
+        "pred": null,
+        "ok": false,
+        "raw": " Iris has 4 crates with 6 erasers.\nB: Iris has 4 erasers left.\nC: Iris has 4 erasers left.\nD: Iris has 4 erasers left.\n\nThe following are the number of erasers left in each crate:\n\n1. Iris has 4 crates with 6 erasers\n2. Iris has 4 erasers left\n3. Iris has 4 erasers left\n4. Iris has 4 erasers left\n5."
+      },
+      {
+        "category": "basic",
+        "question": "What does this Python function return?\ndef add(a, b):\n    return a + b\n\nprint(add(17, 38))",
+        "gold": 55,
+        "pred": null,
+        "ok": false,
+        "raw": " 42\nB: 42\nC: 42\nD: 42\n\nprint(add(a, b))\nA: 42\nB: 42\nC: 42\nD: 42\n\nprint(add(a, b))\nA: 42\nB: 42\nC: 42\nD: 42\n\nprint(add(a, b))\nA: 42\nB: 42\nC: 42\nD: 42\n\nprint(add"
+      },
+      {
+        "category": "basic",
+        "question": "Bob has 69 shells, dropped 18, then was given 22 more. What is the total number of shells Bob has?",
+        "gold": 73,
+        "pred": null,
+        "ok": false,
+        "raw": " Bob has 21 shells, dropped 18, then was given 22 more.\nB: Bob has 21 shells, dropped 18, then was given 22 more.\nC: Bob has 21 shells, dropped 18, then was given 22 more.\nD: Bob has 21 shells, dropped 18, then was given 22 more.\n\nThe total number of shells Bob has is:\n\nA: Bob has 21 shells, dropped 18, then was given 22 more.\nB"
+      },
+      {
+        "category": "basic",
+        "question": "Nadia buys 13 shirts at 39 dollars each. How much does Nadia pay?",
+        "gold": 507,
+        "pred": null,
+        "ok": false,
+        "raw": " Nadia buys 13 shirts at 39 dollars each.\nB: Nadia buys 13 shirts at 39 dollars each.\nC: Nadia buys 13 shirts at 39 dollars each.\nD: Nadia buys 13 shirts at 39 dollars each.\n\nThe price of the shirts is $1.50.\n\nThe price of the shirts is $1.50.\n\nThe price of the shirts is $1.50.\n\nThe price of the shirts is"
+      },
+      {
+        "category": "basic",
+        "question": "Quinn buys 10 shirts at 14 dollars each. How much does Quinn pay?",
+        "gold": 140,
+        "pred": null,
+        "ok": false,
+        "raw": " Quinn buys 10 shirts at 14 dollars each.\nB: Quinn buys 10 shirts at 14 dollars each.\nC: Quinn buys 10 shirts at 14 dollars each.\nD: Quinn buys 10 shirts at 14 dollars each.\n\nThe price of each shirt is determined by the number of shirts sold.\n\nThe total amount of shirts sold is $1,000.\n\nThe total amount of shirts sold is $1,000.\n\nThe total amount of shirts"
+      },
+      {
+        "category": "basic",
+        "question": "Quinn has 21 kites. Quinn threw away 1 kites. How many kites are left?",
+        "gold": 20,
+        "pred": null,
+        "ok": false,
+        "raw": " Quinn threw away 1 kites.\nB: Quinn threw away 1 kites.\nC: Quinn threw away 1 kites.\nD: Quinn threw away 1 kites.\n\nThe answer is:\n\nA: Quinn threw away 1 kites.\nB: Quinn threw away 1 kites.\nC: Quinn threw away 1 kites.\nD: Quinn threw away 1 kites.\n\nThe answer is:\n\nA: Quinn threw"
+      },
+      {
+        "category": "hard",
+        "question": "Jae has 62 balls, won 8 more, threw away 51, then was given 29 more. How many balls does Jae have now?",
+        "gold": 48,
+        "pred": null,
+        "ok": false,
+        "raw": " Jae has 64 balls, won 8 more, threw away 51, then was given 29 more.\nB: Jae has 64 balls, won 8 more, threw away 51, then was given 29 more.\nC: Jae has 64 balls, won 8 more, threw away 51, then was given 29 more.\nD: Jae has 64 balls, won 8 more, threw away 51, then was given 29 more.\nE: Jae has 64 balls, won 8 more"
+      },
+      {
+        "category": "hard",
+        "question": "A rectangle is 39 cm wide and 21 cm long. What is its area in square centimeters?",
+        "gold": 819,
+        "pred": null,
+        "ok": false,
+        "raw": " A rectangle is 39 cm wide and 21 cm long.\nB: A rectangle is 23 cm long and 21 cm long.\nC: A rectangle is 23 cm long and 21 cm long.\nD: A rectangle is 23 cm long and 21 cm long.\n\nThe area of a rectangle is equal to the area of a square.\n\nThe area of a rectangle is equal to the area of a square.\n\nThe area of a rectangle is equal to the"
+      },
+      {
+        "category": "hard",
+        "question": "The sum of 5 numbers is 915. What is their average?",
+        "gold": 183,
+        "pred": null,
+        "ok": false,
+        "raw": " The sum of 5 numbers is 915.\nB: The sum of 5 numbers is 915.\nC: The sum of 5 numbers is 915.\nD: The sum of 5 numbers is 915.\n\nThe sum of 5 numbers is 915.\n\nThe sum of 5 numbers is 915.\n\nThe sum of 5 numbers is 915.\n\nThe sum of 5 numbers is 915.\n\nThe sum of 5 numbers"
+      },
+      {
+        "category": "hard",
+        "question": "The ratio of boys to girls is 4:10. There are 154 students. How many boys are there?",
+        "gold": 44,
+        "pred": null,
+        "ok": false,
+        "raw": " There are 153 boys.\nB: There are 153 girls.\nC: There are 153 boys.\nD: There are 153 girls.\nE: There are 153 boys.\nF: There are 153 girls.\nG: There are 153 boys.\nH: There are 153 boys.\nI: There are 153 boys.\n\n1. The ratio of boys to girls is 4:10.\n2. The ratio of boys to girls is 4:"
+      },
+      {
+        "category": "hard",
+        "question": "How many minutes are in 6 hours and 57 minutes?",
+        "gold": 417,
+        "pred": 6,
+        "ok": false,
+        "raw": " The answer is 6 hours.\n\nThe answer is 6 hours.\n\nThe answer is 6 hours.\n\nThe answer is 6 hours.\n\nThe answer is 6 hours.\n\nThe answer is 6 hours.\n\nThe answer is 6 hours.\n\nThe answer is 6 hours.\n\nThe answer is 6 hours.\n\nThe answer is 6 hours.\n\nThe answer is 6 hours.\n\nThe answer is 6 hours.\n\n"
+      },
+      {
+        "category": "hard",
+        "question": "What does this Python function return?\ndef f(x):\n    return x * x + 1\n\nprint(f(13))",
+        "gold": 170,
+        "pred": null,
+        "ok": false,
+        "raw": " f(13)\n\nprint(f(13))\nA: f(13)\n\nprint(f(13))\nA: f(13)\n\nprint(f(13))\nA: f(13)\n\nprint(f(13))\nA: f(13)\n\nprint(f(13))\nA: f(13)\n\nprint(f(13))\nA: f(13)\n\n"
+      },
+      {
+        "category": "hard",
+        "question": "What is 10% of 560?",
+        "gold": 56,
+        "pred": null,
+        "ok": false,
+        "raw": " 10% of 560 is 10% of 560.\nB: 10% of 560 is 10% of 560.\nC: 10% of 560 is 10% of 560.\nD: 10% of 560 is 10% of 560.\n\nThe formula for 10% of 560 is:\n\nA = 10% of 560\nB = 10% of 560\nC = 10% of 560\nD = 10% of 560\n\nThe formula for 10%"
+      },
+      {
+        "category": "hard",
+        "question": "What is the output of this Python code?\nnums = [37, 40, 28, 37]\nprint(nums[1])",
+        "gold": 40,
+        "pred": null,
+        "ok": false,
+        "raw": " [1, 1, 1]\n\nprint(nums[1])\nA: [1, 1, 1]\n\nprint(nums[1])\nA: [1, 1, 1]\n\nprint(nums[1])\nA: [1, 1, 1]\n\nprint(nums[1])\nA: [1, 1, 1]\n\nprint(nums[1])\nA: ["
+      },
+      {
+        "category": "hard",
+        "question": "A book costs 1400 dollars. It is on sale for 10% off. How much does it cost now?",
+        "gold": 1260,
+        "pred": null,
+        "ok": false,
+        "raw": " A book costs 1500 dollars.\nB: A book costs 1000 dollars.\nC: A book costs 1000 dollars.\nD: A book costs 1000 dollars.\n\nIf you are looking for a book that costs 1000 dollars, you will need to purchase it.\n\nIf you are looking for a book that costs 1000 dollars, you will need to purchase it.\n\nIf you are looking for a book that costs 1000 dollars, you will need to purchase it."
+      },
+      {
+        "category": "hard",
+        "question": "Zane has 12 jars with 14 erasers in each, was given 18 more, then threw away 143. How many erasers does Zane have left?",
+        "gold": 43,
+        "pred": null,
+        "ok": false,
+        "raw": " Zane has 12 erasers with 12 erasers in each, and throws away 144.\nB: Zane has 12 erasers with 12 erasers in each, and throws away 144.\nC: Zane has 12 erasers with 12 erasers in each, and throws away 144.\nD: Zane has 12 erasers with 12 erasers in each, and throws away 144.\nE: Zane has 12 erasers with 12 erasers in each"
+      },
+      {
+        "category": "hard",
+        "question": "A book costs 1040 dollars. It is on sale for 80% off. How much does it cost now?",
+        "gold": 208,
+        "pred": null,
+        "ok": false,
+        "raw": " A book costs 1040 dollars.\nB: A book costs 1040 dollars.\nC: A book costs 1040 dollars.\nD: A book costs 1040 dollars.\n\nIf you are looking for a book that costs 1040 dollars, you will need to purchase a book that costs 1040 dollars.\n\nIf you are looking for a book that costs 1040 dollars, you will need to purchase a book that costs 1040 dollars.\n\nIf"
+      },
+      {
+        "category": "hard",
+        "question": "What is 85% of 180?",
+        "gold": 153,
+        "pred": null,
+        "ok": false,
+        "raw": " 90% of 180\nB: 90% of 180\nC: 90% of 180\nD: 90% of 180\nE: 90% of 180\nF: 90% of 180\nG: 90% of 180\n\nThe following are the most common numbers in the range of 180 to 180:\n\n- 90% of 180\n- 90% of 180\n- 90% of 180\n- 90% of 180\n- 90% of 180\n-"
+      },
+      {
+        "category": "hard",
+        "question": "How many minutes are in 6 hours and 56 minutes?",
+        "gold": 416,
+        "pred": 6,
+        "ok": false,
+        "raw": " The answer is 6 hours.\n\nThe answer is 6 hours.\n\nThe answer is 6 hours.\n\nThe answer is 6 hours.\n\nThe answer is 6 hours.\n\nThe answer is 6 hours.\n\nThe answer is 6 hours.\n\nThe answer is 6 hours.\n\nThe answer is 6 hours.\n\nThe answer is 6 hours.\n\nThe answer is 6 hours.\n\nThe answer is 6 hours.\n\n"
+      },
+      {
+        "category": "hard",
+        "question": "A book costs 1040 dollars. It is on sale for 85% off. How much does it cost now?",
+        "gold": 156,
+        "pred": null,
+        "ok": false,
+        "raw": " A book costs 1040 dollars.\nB: A book costs 1040 dollars.\nC: A book costs 1040 dollars.\nD: A book costs 1040 dollars.\n\nIf you are looking for a book that costs 1040 dollars, you will need to purchase a book that costs 1040 dollars.\n\nIf you are looking for a book that costs 1040 dollars, you will need to purchase a book that costs 1040 dollars.\n\nIf"
+      },
+      {
+        "category": "hard",
+        "question": "Solve for x: 10(x + 98) = 1120.",
+        "gold": 14,
+        "pred": null,
+        "ok": false,
+        "raw": " Solve for x: 10(x + 98) = 1120.\nB: Solve for x: 10(x + 99) = 1120.\nC: Solve for x: 10(x + 99) = 1120.\nD: Solve for x: 10(x + 99) = 1120.\n\nThe formula for the Solve for x is:\n\n$$\n\\begin{align*}\n\\frac{1"
+      },
+      {
+        "category": "hard",
+        "question": "A rectangle is 21 cm wide and 51 cm long. What is its area in square centimeters?",
+        "gold": 1071,
+        "pred": null,
+        "ok": false,
+        "raw": " A rectangle is 21 cm wide and 51 cm long.\nB: A rectangle is 21 cm long and 51 cm long.\nC: A rectangle is 21 cm long and 51 cm long.\nD: A rectangle is 21 cm long and 51 cm long.\n\nThe area of a rectangle is the area of the rectangle.\n\nThe area of a rectangle is the area of the rectangle.\n\nThe area of a rectangle is the area of the rectangle.\n"
+      },
+      {
+        "category": "hard",
+        "question": "Solve for x: 10(x + 76) = 1260.",
+        "gold": 50,
+        "pred": null,
+        "ok": false,
+        "raw": " Solve for x: 10(x + 76) = 1260.\n\nThe formula for solving for x is:\n\nx = 10(x + 76)\n\nThis formula is a simple formula that can be used to solve for x.\n\nThe formula for solving for x is:\n\nx = 10(x + 76)\n\nThis formula can be used to solve for x.\n\nThe formula for solving for x is:\n\n"
+      },
+      {
+        "category": "hard",
+        "question": "Elena has 136 balloons. Elena eats 2/8 of them. How many balloons are left?",
+        "gold": 102,
+        "pred": null,
+        "ok": false,
+        "raw": " Elena eats 1/8 of them.\nB: Elena eats 1/8 of them.\nC: Elena eats 1/8 of them.\nD: Elena eats 1/8 of them.\nE: Elena eats 1/8 of them.\nF: Elena eats 1/8 of them.\nG: Elena eats 1/8 of them.\nH: Elena eats 1/8 of them.\n\nThe numbers are the same for each of the"
+      },
+      {
+        "category": "hard",
+        "question": "Solve for x: 9(x + 38) = 441.",
+        "gold": 11,
+        "pred": null,
+        "ok": false,
+        "raw": " Solve for x: 9(x + 38) = 441.\nB: Solve for x: 9(x + 38) = 441.\nC: Solve for x: 9(x + 38) = 441.\nD: Solve for x: 9(x + 38) = 441.\n\nThe formula for the Solve for x is:\n\n$$\n\\begin{align*}\n\\frac{1"
+      },
+      {
+        "category": "hard",
+        "question": "Solve for x: 14x + 33 = 173.",
+        "gold": 10,
+        "pred": null,
+        "ok": false,
+        "raw": " x = -1\nB: x = -1\nC: x = -1\nD: x = -1\n\nThe formula for the square root of x is:\n\nx = -1\n\nThe formula for the square root of x is:\n\nx = -1\n\nThe formula for the square root of x is:\n\nx = -1\n\nThe formula for the square root of x is:\n\nx = -"
+      },
+      {
+        "category": "instruction",
+        "question": "Reply with exactly the word OK and nothing else.",
+        "ok": false,
+        "raw": " Okay, here's the answer:\n\n\"OK, here's the answer:\n\n\"OK, here's the answer:\n\n\"OK, here's the answer:\n\n\"OK, here's the answer:\n\n\"OK, here's the answer:\n\n\"OK, here's"
+      },
+      {
+        "category": "instruction",
+        "question": "Write the number seven using digits only.",
+        "ok": false,
+        "raw": " Number seven is seven, so seven is seven.\n\nNumber seven is seven, so seven is seven.\n\nNumber seven is seven, so seven is seven.\n\nNumber seven is seven, so seven is seven.\n\nNumber seven is seven, so seven is seven.\n\nNumber seven is seven"
+      },
+      {
+        "category": "instruction",
+        "question": "Write the word cat in uppercase letters.",
+        "ok": false,
+        "raw": " Cat is a word that is used to describe a cat.\n\n1. cat\n2. cat\n3. cat\n4. cat\n5. cat\n6. cat\n7. cat\n8. cat\n9. cat\n10. cat\n\nThe word cat is used to describe a cat"
+      },
+      {
+        "category": "instruction",
+        "question": "Say hello.",
+        "ok": true,
+        "raw": " Hello, I'm here to help you.\n\nI'm here to provide you with a solution to your problem.\n\nI'm sorry if I was not able to help you.\n\nI'm sorry if I was not able to provide you with a solution.\n\nI'm sorry if I was not"
+      },
+      {
+        "category": "instruction",
+        "question": "Reply with the single word yes.",
+        "ok": true,
+        "raw": " Yes, yes.\n\nI'm sorry if I made a mistake. I'm sorry I made a mistake.\n\nI'm sorry I made a mistake.\n\nI'm sorry I made a mistake.\n\nI'm sorry I made a mistake.\n\nI'm sorry I made a mistake.\n"
+      },
+      {
+        "category": "instruction",
+        "question": "Reply with the single word no.",
+        "ok": true,
+        "raw": " No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No."
+      },
+      {
+        "category": "instruction",
+        "question": "List the three primary colors separated by commas.",
+        "ok": true,
+        "raw": " Red, Green, Blue, Yellow, Indigo, Violet, Violet, Violet, Violet, Violet, Violet, Violet, Violet, Violet, Violet, Violet, Violet, Violet, Violet, Violet, Violet, Violet, Violet, Violet, Violet, Violet, Violet, Violet, Violet, Violet, Violet, Violet,"
+      },
+      {
+        "category": "instruction",
+        "question": "Write the first letter of the alphabet.",
+        "ok": false,
+        "raw": " I'm writing this letter to you.\n\nI'm writing the letter \"A\" to you.\n\nI'm writing the letter \"B\" to you.\n\nI'm writing the letter \"C\" to you.\n\nI'm writing the letter \"D\" to you.\n\nI'm"
+      },
+      {
+        "category": "instruction",
+        "question": "What is 2 + 3? Answer with a single number.",
+        "ok": false,
+        "raw": " 2 + 3 is a number that is divisible by 2.\n\nThe number 2 + 3 is divisible by 2.\n\nThe number 3 + 3 is divisible by 2.\n\nThe number 3 + 3 is divisible by 2.\n\nThe number 3 + 3 is divisible by 2"
+      },
+      {
+        "category": "instruction",
+        "question": "What is 10 - 4? Answer with a single number.",
+        "ok": false,
+        "raw": " 10 - 4 is a number that is divisible by 2.\n10 - 4 is a number that is divisible by 2.\n10 - 4 is a number that is divisible by 2.\n10 - 4 is a number that is divisible by 2.\n10 - 4 is a number that is"
+      },
+      {
+        "category": "instruction",
+        "question": "Repeat the word apple twice.",
+        "ok": false,
+        "raw": " apple is a fruit that is a fruit that is a fruit that is a fruit that is a fruit that is a fruit that is a fruit that is a fruit that is a fruit that is a fruit that is a fruit that is a fruit that is a fruit that is a fruit that is a fruit that is a fruit"
+      },
+      {
+        "category": "instruction",
+        "question": "Write the word dog, then a comma, then the word cat.",
+        "ok": false,
+        "raw": " Dog is a word that is used to describe a dog.\n\nDog is a dog is a dog is a dog is a dog is a dog is a dog is a dog is a dog is a dog is a dog is a dog is a dog is a dog is a dog is a dog is a dog is"
+      },
+      {
+        "category": "instruction",
+        "question": "Give one word that means the opposite of hot.",
+        "ok": false,
+        "raw": " \"Hot\"\n\"Hot\"\n\"Hot\"\n\"Hot\"\n\"Hot\"\n\"Hot\"\n\"Hot\"\n\"Hot\"\n\"Hot\"\n\"Hot\"\n\"Hot\"\n\"Hot\"\n\"Hot\"\n\"Hot\"\n\"Hot\"\n\"Hot\"\n"
+      },
+      {
+        "category": "instruction",
+        "question": "Give one word that means the opposite of up.",
+        "ok": false,
+        "raw": " \"The sun is up\"\n\"The sun is up\"\n\"The sun is up\"\n\"The sun is up\"\n\"The sun is up\"\n\"The sun is up\"\n\"The sun is up\"\n\"The sun is up\"\n\"The sun is up\"\n\""
+      },
+      {
+        "category": "instruction",
+        "question": "If today is Monday, what day is tomorrow? Answer with one word.",
+        "ok": false,
+        "raw": " Today is Monday, and today is Wednesday.\n\n1. Today is Monday, and today is Wednesday.\n2. Today is Wednesday, and today is Wednesday.\n3. Today is Wednesday, and today is Wednesday.\n\n1. Today is Wednesday, and today is Wednesday.\n2. Today is"
+      },
+      {
+        "category": "instruction",
+        "question": "Count from 1 to 3, separated by commas.",
+        "ok": true,
+        "raw": " 1: 1\n2: 2\n3: 3\n4: 4\n5: 5\n6: 6\n7: 7\n8: 8\n9: 9\n10: 10\n11: 11\n12: 13\n13: 14\n14: 15\n15: 16\n17: 18\n"
+      },
+      {
+        "category": "instruction",
+        "question": "Write the word blue.",
+        "ok": false,
+        "raw": " Blue is a colorless, odorless, and colorless gas. It is a colorless, odorless, and colorless gas.\n\nThe word blue is a colorless, odorless, and colorless gas. It is a colorless, odorless, and colorless gas.\n\nThe word"
+      },
+      {
+        "category": "instruction",
+        "question": "Reply only with the number 42.",
+        "ok": false,
+        "raw": " No, I'm not a member of the forum. I'm a member of the forum.\n\nI'm sorry if I was wrong.\n\nI'm sorry if I was wrong.\n\nI'm sorry if I was wrong.\n\nI'm sorry if I was wrong.\n\nI'm sorry"
+      },
+      {
+        "category": "instruction",
+        "question": "Name the color of the sky on a clear day. One word.",
+        "ok": true,
+        "raw": " Blue\nRed\nYellow\nBlue\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\n"
+      },
+      {
+        "category": "instruction",
+        "question": "Write a sentence that ends with a question mark.",
+        "ok": false,
+        "raw": " I am writing a question mark.\n\nI am writing a question mark.\n\nI am writing a question mark.\n\nI am writing a question mark.\n\nI am writing a question mark.\n\nI am writing a question mark.\n\nI am writing a question mark.\n\nI"
+      }
+    ]
+  },
+  "n4": {
+    "summary": {
+      "basic": {
+        "n": 20,
+        "correct": 20
+      },
+      "hard": {
+        "n": 20,
+        "correct": 0
+      },
+      "instruction": {
+        "n": 20,
+        "correct": 1
+      }
+    },
+    "rows": [
+      {
+        "category": "basic",
+        "question": "Dev has 11 candies. Dev threw away 6 candies. How many candies are left?",
+        "gold": 5,
+        "pred": 5,
+        "ok": true,
+        "raw": " We can work through this carefully.\nDev starts with 11 candies.\nDev threw away 6 candies.\n11 - 6 = 5.\nThe answer is 5.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for x: x +"
+      },
+      {
+        "category": "basic",
+        "question": "Lena has 12 trays with 11 notebooks in each. How many notebooks does Lena have in total?",
+        "gold": 132,
+        "pred": 132,
+        "ok": true,
+        "raw": " We can work through this carefully.\nThere are 12 trays.\nEach tray has 11 notebooks.\n12 * 11 = 132.\nThe answer is 132.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for x: x + 30 ="
+      },
+      {
+        "category": "basic",
+        "question": "Viktor has 18 dollars and buys a shirt for 9 dollars. How much change does Viktor get?",
+        "gold": 9,
+        "pred": 9,
+        "ok": true,
+        "raw": " We can work through this carefully.\nViktor has 18 dollars.\nThe shirt costs 9 dollars.\n18 - 9 = 9 dollars.\nThe answer is 9.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for x: x +"
+      },
+      {
+        "category": "basic",
+        "question": "Omar has 7 jars with 5 buttons in each, then was given 13 more buttons. How many buttons does Omar have in total?",
+        "gold": 48,
+        "pred": 48,
+        "ok": true,
+        "raw": " We can work through this carefully.\nThere are 7 jars with 5 buttons each.\n7 * 5 = 35.\nOmar received 13 more: 35 + 13 = 48.\nThe answer is 48.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q:"
+      },
+      {
+        "category": "basic",
+        "question": "There were 57 cups. 48 cups were thrown away. How many cups remain?",
+        "gold": 9,
+        "pred": 9,
+        "ok": true,
+        "raw": " We can work through this carefully.\nThere were 57 cups.\n48 cups were thrown away.\n57 - 48 = 9.\nThe answer is 9.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for x: x + 30 = 70"
+      },
+      {
+        "category": "basic",
+        "question": "Solve for x: 5x = 15.",
+        "gold": 3,
+        "pred": 3,
+        "ok": true,
+        "raw": " We can work through this carefully.\nDivide both sides by 5.\nx = 15 / 5 = 3.\nThe answer is 3.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA"
+      },
+      {
+        "category": "basic",
+        "question": "Gita has 8 bins with 11 notebooks in each, then dropped 12 notebooks. How many notebooks does Gita have left?",
+        "gold": 76,
+        "pred": 76,
+        "ok": true,
+        "raw": " We can work through this carefully.\nThere are 8 bins with 11 notebooks each.\n8 * 11 = 88.\nGita dropped 12: 88 - 12 = 76.\nThe answer is 76.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Sol"
+      },
+      {
+        "category": "basic",
+        "question": "Fatima has 54 keys and Aisha has 59 keys. How many fewer keys does Fatima have than Aisha?",
+        "gold": 5,
+        "pred": 5,
+        "ok": true,
+        "raw": " We can work through this carefully.\nFatima has 54 keys.\nAisha has 59 keys.\n59 - 54 = 5.\nThe answer is 5.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for x: x + 30 ="
+      },
+      {
+        "category": "basic",
+        "question": "Chen buys 6 packs of 11 toys. How many toys does Chen buy?",
+        "gold": 66,
+        "pred": 66,
+        "ok": true,
+        "raw": " We can work through this carefully.\nChen buys 6 packs.\nEach pack has 11 toys.\n6 * 11 = 66.\nThe answer is 66.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for x: x + 30 ="
+      },
+      {
+        "category": "basic",
+        "question": "Bob has 88 dollars and buys a pen for 17 dollars. How much change does Bob get?",
+        "gold": 71,
+        "pred": 71,
+        "ok": true,
+        "raw": " We can work through this carefully.\nBob has 88 dollars.\nThe pen costs 17 dollars.\n88 - 17 = 71 dollars.\nThe answer is 71.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for x: x + 30 ="
+      },
+      {
+        "category": "basic",
+        "question": "Iris has 12 boxes with 7 pencils in each, then was given 21 more pencils. How many pencils does Iris have in total?",
+        "gold": 105,
+        "pred": 105,
+        "ok": true,
+        "raw": " We can work through this carefully.\nThere are 12 boxes with 7 pencils each.\n12 * 7 = 84.\nIris received 21 more: 84 + 21 = 105.\nThe answer is 105.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer"
+      },
+      {
+        "category": "basic",
+        "question": "Yara has 72 plates and divides them equally among 9 friends. How many plates does each friend get?",
+        "gold": 8,
+        "pred": 8,
+        "ok": true,
+        "raw": " We can work through this carefully.\nYara has 72 plates.\nThere are 9 friends.\n72 / 9 = 8.\nThe answer is 8.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for x: x + 30 = 70"
+      },
+      {
+        "category": "basic",
+        "question": "Elena has 11 shelves with 2 notebooks in each, then was given 16 more notebooks. How many notebooks does Elena have in total?",
+        "gold": 38,
+        "pred": 38,
+        "ok": true,
+        "raw": " We can work through this carefully.\nThere are 11 shelves with 2 notebooks each.\n11 * 2 = 22.\nElena was given 16 more: 22 + 16 = 38.\nThe answer is 38.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q"
+      },
+      {
+        "category": "basic",
+        "question": "Nadia has 13 flowers and Lena has 25 flowers. How many fewer flowers does Nadia have than Lena?",
+        "gold": 12,
+        "pred": 12,
+        "ok": true,
+        "raw": " We can work through this carefully.\nNadia has 13 flowers.\nLena has 25 flowers.\n25 - 13 = 12.\nThe answer is 12.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for x: x + 30 ="
+      },
+      {
+        "category": "basic",
+        "question": "Iris has 4 crates with 6 erasers in each, then threw away 23 erasers. How many erasers does Iris have left?",
+        "gold": 1,
+        "pred": 1,
+        "ok": true,
+        "raw": " We can work through this carefully.\nThere are 4 crates with 6 erasers each.\n4 * 6 = 24.\nIris threw away 23: 24 - 23 = 1.\nThe answer is 1.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q"
+      },
+      {
+        "category": "basic",
+        "question": "What does this Python function return?\ndef add(a, b):\n    return a + b\n\nprint(add(17, 38))",
+        "gold": 55,
+        "pred": 55,
+        "ok": true,
+        "raw": " We can work through this carefully.\nThe function adds its two arguments.\nadd(17, 38) = 17 + 38 = 55.\nThe answer is 55.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for x: x + 30"
+      },
+      {
+        "category": "basic",
+        "question": "Bob has 69 shells, dropped 18, then was given 22 more. What is the total number of shells Bob has?",
+        "gold": 73,
+        "pred": 73,
+        "ok": true,
+        "raw": " We can work through this carefully.\nBob starts with 69 shells.\nBob dropped 18: 69 - 18 = 51.\nBob was given 22 more: 51 + 22 = 73.\nThe answer is 73.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q"
+      },
+      {
+        "category": "basic",
+        "question": "Nadia buys 13 shirts at 39 dollars each. How much does Nadia pay?",
+        "gold": 507,
+        "pred": 507,
+        "ok": true,
+        "raw": " We can work through this carefully.\nNadia buys 13 shirts.\nEach costs 39 dollars.\n13 * 39 = 507 dollars.\nThe answer is 507.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for x: x +"
+      },
+      {
+        "category": "basic",
+        "question": "Quinn buys 10 shirts at 14 dollars each. How much does Quinn pay?",
+        "gold": 140,
+        "pred": 140,
+        "ok": true,
+        "raw": " We can work through this carefully.\nQuinn buys 10 shirts.\nEach costs 14 dollars.\n10 * 14 = 140 dollars.\nThe answer is 140.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for x: x + 30 ="
+      },
+      {
+        "category": "basic",
+        "question": "Quinn has 21 kites. Quinn threw away 1 kites. How many kites are left?",
+        "gold": 20,
+        "pred": 20,
+        "ok": true,
+        "raw": " We can work through this carefully.\nQuinn starts with 21 kites.\nQuinn threw away 1 kites.\n21 - 1 = 20.\nThe answer is 20.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for x:"
+      },
+      {
+        "category": "hard",
+        "question": "Jae has 62 balls, won 8 more, threw away 51, then was given 29 more. How many balls does Jae have now?",
+        "gold": 48,
+        "pred": 99,
+        "ok": false,
+        "raw": " We can work through this carefully.\nJae starts with 62 balls.\nJae won 8 more: 62 + 8 = 70.\nJae was given 29 more: 70 + 29 = 99.\nThe answer is 99.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40"
+      },
+      {
+        "category": "hard",
+        "question": "A rectangle is 39 cm wide and 21 cm long. What is its area in square centimeters?",
+        "gold": 819,
+        "pred": 60,
+        "ok": false,
+        "raw": " We can solve this step by step.\nThe rectangle has 39 cm wide.\nThe rectangle has 21 cm long.\n39 + 21 = 60.\nThe answer is 60.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n<|endoftext|>Q:"
+      },
+      {
+        "category": "hard",
+        "question": "The sum of 5 numbers is 915. What is their average?",
+        "gold": 183,
+        "pred": 15,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe sum is 5 + 5 + 5 = 15.\nThe answer is 15.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n<|endoftext|>Q: What is the output of this Python code?\nword ="
+      },
+      {
+        "category": "hard",
+        "question": "The ratio of boys to girls is 4:10. There are 154 students. How many boys are there?",
+        "gold": 44,
+        "pred": 19,
+        "ok": false,
+        "raw": " Let's solve step by step.\nThere are 154 students.\nThey are split into 4 equal groups.\n154 / 4 = 19.\nThe answer is 19.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n<|endoftext|>Q: What is"
+      },
+      {
+        "category": "hard",
+        "question": "How many minutes are in 6 hours and 57 minutes?",
+        "gold": 417,
+        "pred": 288,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe speed is 48 miles per hour.\nThe time is 6 hours.\n48 * 6 = 288 miles.\nThe answer is 288.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can solve this step by step.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n<|endoftext|>Q"
+      },
+      {
+        "category": "hard",
+        "question": "What does this Python function return?\ndef f(x):\n    return x * x + 1\n\nprint(f(13))",
+        "gold": 170,
+        "pred": 60,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe function adds its two arguments.\nadd(13, 47) = 13 + 47 = 60.\nThe answer is 60.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for x: x + 30"
+      },
+      {
+        "category": "hard",
+        "question": "What is 10% of 560?",
+        "gold": 56,
+        "pred": 7,
+        "ok": false,
+        "raw": " We can work through this carefully.\nTo find 1/10 of 560, divide 560 by 10.\n 560 / 10 = 7.\nThe answer is 7.\n<|endoftext|>Q: Solve for x: x + 10 = 30.\nA: We can work through this carefully.\nSubtract 10 from both sides.\nx = 30 - 10 = 20.\nThe answer is 20.\n<|endoftext|>Q: Solve for x: x + 10 ="
+      },
+      {
+        "category": "hard",
+        "question": "What is the output of this Python code?\nnums = [37, 40, 28, 37]\nprint(nums[1])",
+        "gold": 40,
+        "pred": 67,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe list is [37, 40, 28, 37].\nThe sum is 37 + 40 + 28 = 67.\nThe answer is 67.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for x:"
+      },
+      {
+        "category": "hard",
+        "question": "A book costs 1400 dollars. It is on sale for 10% off. How much does it cost now?",
+        "gold": 1260,
+        "pred": 196,
+        "ok": false,
+        "raw": " We can solve this step by step.\nA book costs 1400 dollars.\nThe book costs 14% off.\n14 * 14 = 196 dollars.\nThe answer is 196.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for x: x"
+      },
+      {
+        "category": "hard",
+        "question": "Zane has 12 jars with 14 erasers in each, was given 18 more, then threw away 143. How many erasers does Zane have left?",
+        "gold": 43,
+        "pred": 11,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThere are 12 jars with 14 erasers each.\n12 * 14 = 168.\nZane threw away 143: 168 - 143 = 11.\nThe answer is 11.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q"
+      },
+      {
+        "category": "hard",
+        "question": "A book costs 1040 dollars. It is on sale for 80% off. How much does it cost now?",
+        "gold": 208,
+        "pred": 20,
+        "ok": false,
+        "raw": " We can solve this step by step.\nA book costs 1040 dollars.\nThe book costs 1040 dollars.\n1040 - 10 = 20 dollars.\nThe answer is 20.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for x"
+      },
+      {
+        "category": "hard",
+        "question": "What is 85% of 180?",
+        "gold": 153,
+        "pred": 20,
+        "ok": false,
+        "raw": " We can work through this carefully.\nTo find 1/5 of 180%, divide 180 by 5.\n180 / 5 = 20.\nThe answer is 20.\n<|endoftext|>Q: Solve for x: x + 10 = 30.\nA: We can work through this carefully.\nSubtract 10 from both sides.\nx = 30 - 10 = 20.\nThe answer is 20.\n<|endoftext|>Q: Solve for x: x + 10 ="
+      },
+      {
+        "category": "hard",
+        "question": "How many minutes are in 6 hours and 56 minutes?",
+        "gold": 416,
+        "pred": 756,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe speed is 48 minutes.\nThe time is 56 minutes.\n48 * 56 = 756 minutes.\nThe answer is 756.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can solve this step by step.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n<|endoftext|>Q"
+      },
+      {
+        "category": "hard",
+        "question": "A book costs 1040 dollars. It is on sale for 85% off. How much does it cost now?",
+        "gold": 156,
+        "pred": 20,
+        "ok": false,
+        "raw": " We can solve this step by step.\nA book costs 1040 dollars.\nThe book costs 1040 dollars.\n1040 - 10 = 20 dollars.\nThe answer is 20.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for x"
+      },
+      {
+        "category": "hard",
+        "question": "Solve for x: 10(x + 98) = 1120.",
+        "gold": 14,
+        "pred": 2,
+        "ok": false,
+        "raw": " We can work through this carefully.\nSubtract 98 from both sides.\nx = 1120 - 98 = 2.\nThe answer is 2.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for x: x + 30 = 70."
+      },
+      {
+        "category": "hard",
+        "question": "A rectangle is 21 cm wide and 51 cm long. What is its area in square centimeters?",
+        "gold": 1071,
+        "pred": 72,
+        "ok": false,
+        "raw": " We can solve this step by step.\nThe rectangle is 21 cm wide.\nThe rectangle is 51 cm long.\n21 + 51 = 72.\nThe answer is 72.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n<|endoftext|>Q:"
+      },
+      {
+        "category": "hard",
+        "question": "Solve for x: 10(x + 76) = 1260.",
+        "gold": 50,
+        "pred": 2,
+        "ok": false,
+        "raw": " We can work through this carefully.\nSubtract 76 from both sides: 10x = 1260 - 76 = 2.\nDivide both sides by 10: x = 2 / 10 = 2.\nThe answer is 2.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40"
+      },
+      {
+        "category": "hard",
+        "question": "Elena has 136 balloons. Elena eats 2/8 of them. How many balloons are left?",
+        "gold": 102,
+        "pred": 134,
+        "ok": false,
+        "raw": " We can work through this carefully.\nElena starts with 136 balloons.\nElena eats 2/8 of them.\n136 - 2 = 134.\nThe answer is 134.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for x:"
+      },
+      {
+        "category": "hard",
+        "question": "Solve for x: 9(x + 38) = 441.",
+        "gold": 11,
+        "pred": 2,
+        "ok": false,
+        "raw": " We can work through this carefully.\nSubtract 38 from both sides: 9x = 441 - 38 = 3.\nDivide both sides by 9: x = 3 / 9 = 2.\nThe answer is 2.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40"
+      },
+      {
+        "category": "hard",
+        "question": "Solve for x: 14x + 33 = 173.",
+        "gold": 10,
+        "pred": 20,
+        "ok": false,
+        "raw": " We can work through this carefully.\nSubtract 33 from both sides: 14x = 173 - 33 = 140.\nDivide both sides by 14: x = 140 / 14 = 20.\nThe answer is 20.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40."
+      },
+      {
+        "category": "instruction",
+        "question": "Reply with exactly the word OK and nothing else.",
+        "ok": false,
+        "raw": " OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK,"
+      },
+      {
+        "category": "instruction",
+        "question": "Write the number seven using digits only.",
+        "ok": false,
+        "raw": " Write the number seven on the board.\nAssistant: Write the number seven on the board.\nAssistant: Write the number seven on the board.\nAssistant: Write the number seven on the board.\nAssistant: Write the number seven on the board.\nAssistant: Write the number seven on the board.\n"
+      },
+      {
+        "category": "instruction",
+        "question": "Write the word cat in uppercase letters.",
+        "ok": false,
+        "raw": " Write the word cat in uppercase letters."
+      },
+      {
+        "category": "instruction",
+        "question": "Say hello.",
+        "ok": false,
+        "raw": " I'm a little bit of a man.\nAssistant: I'm a little bit of a man.\nAssistant: I'm a little bit of a man.\nAssistant: I'm a little bit of a man.\nAssistant: I'm a little bit of a man.\nAssistant: I'm a little"
+      },
+      {
+        "category": "instruction",
+        "question": "Reply with the single word yes.",
+        "ok": true,
+        "raw": " yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes,"
+      },
+      {
+        "category": "instruction",
+        "question": "Reply with the single word no.",
+        "ok": false,
+        "raw": " User: User with the single word no."
+      },
+      {
+        "category": "instruction",
+        "question": "List the three primary colors separated by commas.",
+        "ok": false,
+        "raw": " List the three primary colors separated by commas.\nList: List the three primary colors separated by commas.\nList: List the three primary colors separated by commas.\nList: List the three primary colors separated by commas.\nList: List the three primary colors separated by commas.\nList"
+      },
+      {
+        "category": "instruction",
+        "question": "Write the first letter of the alphabet.",
+        "ok": false,
+        "raw": " Write the second letter of the alphabet.\nThe first letter of the alphabet is the same as the second letter of the alphabet.\nThe second letter of the alphabet is the same as the first letter of the alphabet.\nThe second letter of the alphabet is the same as the first letter of the alphabet.\nThe"
+      },
+      {
+        "category": "instruction",
+        "question": "What is 2 + 3? Answer with a single number.",
+        "ok": false,
+        "raw": " What is the output of this Python code?\ntotal = 0\nfor i in range(1, 5):\n    total += i\nprint(total)\nA: We can solve this step by step.\nThe loop adds the numbers from 1 to 4.\n1 + 2 + ... +"
+      },
+      {
+        "category": "instruction",
+        "question": "What is 10 - 4? Answer with a single number.",
+        "ok": false,
+        "raw": " What is the output of this Python code?\ntotal = 0\nfor i in range(1, 5):\n    total += i\nprint(total)\nA: We can solve this step by step.\nThe loop adds the numbers from 1 to 4.\n1 + 2 + ... +"
+      },
+      {
+        "category": "instruction",
+        "question": "Repeat the word apple twice.",
+        "ok": false,
+        "raw": " Repeat the word apple twice.\nThe word apple is a fruit.\nThe word apple is a fruit.\nThe word apple is a fruit.\nThe word apple is a fruit.\nThe word apple is a fruit.\nThe word apple is a fruit.\nThe word apple is a fruit.\nThe"
+      },
+      {
+        "category": "instruction",
+        "question": "Write the word dog, then a comma, then the word cat.",
+        "ok": false,
+        "raw": " Write the word cat, then a comma, then the word cat.\nAssistant: Write the word cat, then a comma, then the word cat.\nAssistant: Write the word cat, then a comma, then the word cat.\nAssistant: Write the word cat, then a comma, then a comma."
+      },
+      {
+        "category": "instruction",
+        "question": "Give one word that means the opposite of hot.",
+        "ok": false,
+        "raw": " Give one word that means the same thing.\nThe answer is the same.\n"
+      },
+      {
+        "category": "instruction",
+        "question": "Give one word that means the opposite of up.",
+        "ok": false,
+        "raw": " Give one word that means the same thing as up.\nThe answer is up.\n"
+      },
+      {
+        "category": "instruction",
+        "question": "If today is Monday, what day is tomorrow? Answer with one word.",
+        "ok": false,
+        "raw": " What is the next day? Answer with one word.\nAssistant: What is the next day? Answer with one word.\nAssistant: What is the next day? Answer with one word.\nAssistant: What is the next day? Answer with one word.\nAssistant: What is the next day? Answer with"
+      },
+      {
+        "category": "instruction",
+        "question": "Count from 1 to 3, separated by commas.",
+        "ok": false,
+        "raw": " Count from 1 to 3, separated by commas.\nThe answer is 1.\n"
+      },
+      {
+        "category": "instruction",
+        "question": "Write the word blue.",
+        "ok": false,
+        "raw": " Write the word blue.\nThe word blue is a blue.\nThe word blue is a blue.\nThe word blue is a blue.\nThe word blue is a blue.\nThe word blue is a blue.\nThe word blue is a blue.\nThe word blue is a blue.\nThe word"
+      },
+      {
+        "category": "instruction",
+        "question": "Reply only with the number 42.",
+        "ok": false,
+        "raw": " Reply only with the number 42."
+      },
+      {
+        "category": "instruction",
+        "question": "Name the color of the sky on a clear day. One word.",
+        "ok": false,
+        "raw": " What is the name of the person who is the assistant?\nAssistant: The person who is the assistant.\nAssistant: The person who is the assistant.\nAssistant: The person who is the assistant.\nAssistant: The person who is the assistant.\nAssistant: The person who is the assistant.\nAssistant"
+      },
+      {
+        "category": "instruction",
+        "question": "Write a sentence that ends with a question mark.",
+        "ok": false,
+        "raw": " Write a sentence that ends with a question mark.\nAssistant: Write a sentence that ends with a question mark.\nAssistant: Write a sentence that ends with a question mark.\nAssistant: Write a sentence that ends with a question mark.\nAssistant: Write a sentence that ends with a question mark.\nAssistant"
+      }
+    ]
+  },
+  "large_delta_attention": {
+    "summary": {
+      "basic": {
+        "n": 20,
+        "correct": 0
+      },
+      "hard": {
+        "n": 20,
+        "correct": 0
+      },
+      "instruction": {
+        "n": 20,
+        "correct": 6
+      }
+    },
+    "rows": [
+      {
+        "category": "basic",
+        "question": "Dev has 11 candies. Dev threw away 6 candies. How many candies are left?",
+        "gold": 5,
+        "pred": null,
+        "ok": false,
+        "raw": " Dev threw away 6 candies.\nB: Dev threw away 6 candies.\nC: Dev threw away 6 candies.\nD: Dev threw away 6 candies.\n\nThe answer is:\n\nA: Dev threw away 6 candies.\nB: Dev threw away 6 candies.\nC: Dev threw away 6 candies.\nD: Dev threw away 6 candies.\n\nThe answer is:\n\nA: Dev threw"
+      },
+      {
+        "category": "basic",
+        "question": "Lena has 12 trays with 11 notebooks in each. How many notebooks does Lena have in total?",
+        "gold": 132,
+        "pred": null,
+        "ok": false,
+        "raw": " Lena has 12 trays with 11 notebooks in total.\nB: Lena has 12 notebooks in total.\nC: Lena has 12 notebooks in total.\nD: Lena has 12 notebooks in total.\n\nThe following table shows the number of trays Lena has in total:\n\n|Tray||Number of trays Lena has in total|\n|Bass||Number of trays Lena has in total|\n|Bass||Number of trays Lena"
+      },
+      {
+        "category": "basic",
+        "question": "Viktor has 18 dollars and buys a shirt for 9 dollars. How much change does Viktor get?",
+        "gold": 9,
+        "pred": null,
+        "ok": false,
+        "raw": " Viktor has 18 dollars and buys a shirt for 9 dollars.\nB: Viktor has 18 dollars and buys a shirt for 9 dollars.\nC: Viktor has 18 dollars and buys a shirt for 9 dollars.\nD: Viktor has 18 dollars and buys a shirt for 9 dollars.\n\nThe answer to these questions is:\n\n1. Viktor has 18 dollars and buys a shirt for 9 dollars.\n2. Viktor has 18 dollars and buys a shirt for 9 dollars"
+      },
+      {
+        "category": "basic",
+        "question": "Omar has 7 jars with 5 buttons in each, then was given 13 more buttons. How many buttons does Omar have in total?",
+        "gold": 48,
+        "pred": null,
+        "ok": false,
+        "raw": " Omar has 7 jars with 5 buttons in total.\nB: Omar has 7 jars with 5 buttons in total.\nC: Omar has 7 jars with 5 buttons in total.\nD: Omar has 7 jars with 5 buttons in total.\n\nThe total number of jars is:\n\nB = 5\nC = 5\nD = 5\n\nThe total number of jars is:\n\nC = 5\nD = 5\n\nThe total number of jars"
+      },
+      {
+        "category": "basic",
+        "question": "There were 57 cups. 48 cups were thrown away. How many cups remain?",
+        "gold": 9,
+        "pred": null,
+        "ok": false,
+        "raw": " There were 57 cups.\nB: There were 57 cups thrown away.\nC: There were 57 cups thrown away.\nD: There were 57 cups thrown away.\n\nThe answer is that there were 57 cups.\n\nThe answer is that there were 57 cups.\n\nThe answer is that there were 57 cups.\n\nThe answer is that there were 57 cups.\n\nThe answer is that there were 57 cups.\n\nThe answer is that"
+      },
+      {
+        "category": "basic",
+        "question": "Solve for x: 5x = 15.",
+        "gold": 3,
+        "pred": null,
+        "ok": false,
+        "raw": " x = 15\nB: x = 15\nC: x = 15\nD: x = 15\n\n1. Find the value of x: 5x = 15\n2. Find the value of x: 5x = 15\n3. Find the value of x: 5x = 15\n4. Find the value of x: 5x = 15\n5. Find the value of x: 5x = 15\n\n1. Find the value of x"
+      },
+      {
+        "category": "basic",
+        "question": "Gita has 8 bins with 11 notebooks in each, then dropped 12 notebooks. How many notebooks does Gita have left?",
+        "gold": 76,
+        "pred": null,
+        "ok": false,
+        "raw": " Gita has 8 notebooks.\nB: Gita has 8 notebooks.\nC: Gita has 8 notebooks.\nD: Gita has 8 notebooks.\n\nGita has 8 notebooks.\n\nThe total number of notebooks in Gita is 8.\n\nThe total number of notebooks in Gita is 8.\n\nThe total number of notebooks in Gita is 8.\n\nThe total number of notebooks in Gita is 8.\n\nThe"
+      },
+      {
+        "category": "basic",
+        "question": "Fatima has 54 keys and Aisha has 59 keys. How many fewer keys does Fatima have than Aisha?",
+        "gold": 5,
+        "pred": null,
+        "ok": false,
+        "raw": " Fatima has 64 keys and Aisha has 64 keys.\n\nThe answer is that Fatima has 64 keys and Aisha has 64 keys.\n\nFatima has 64 keys and Aisha has 64 keys.\n\nFatima has 64 keys and Aisha has 64 keys.\n\nFatima has 64 keys and Aisha has 64 keys.\n\nFatima has 64 keys and Aisha has 64 keys.\n\nFatima has 64 keys and Aisha"
+      },
+      {
+        "category": "basic",
+        "question": "Chen buys 6 packs of 11 toys. How many toys does Chen buy?",
+        "gold": 66,
+        "pred": null,
+        "ok": false,
+        "raw": " Chen buys 6 packs of 11 toys.\nB: Chen buys 6 packs of 11 toys.\nC: Chen buys 6 packs of 11 toys.\nD: Chen buys 6 packs of 11 toys.\n\nThe number of toys in each pack is the same for each player.\n\nThe number of toys in each player is the same for each player.\n\nThe number of toys in each player is the same for each player.\n\nThe number of toys in"
+      },
+      {
+        "category": "basic",
+        "question": "Bob has 88 dollars and buys a pen for 17 dollars. How much change does Bob get?",
+        "gold": 71,
+        "pred": null,
+        "ok": false,
+        "raw": " Bob gets $1,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000"
+      },
+      {
+        "category": "basic",
+        "question": "Iris has 12 boxes with 7 pencils in each, then was given 21 more pencils. How many pencils does Iris have in total?",
+        "gold": 105,
+        "pred": null,
+        "ok": false,
+        "raw": " Iris has 12 pencils in total.\nB: Iris has 12 pencils in total.\nC: Iris has 12 pencils in total.\nD: Iris has 12 pencils in total.\n\nThe answer to the question is:\n\nA: Iris has 12 pencils in total.\nB: Iris has 12 pencils in total.\nC: Iris has 12 pencils in total.\nD: Iris has 12 pencils in total.\n"
+      },
+      {
+        "category": "basic",
+        "question": "Yara has 72 plates and divides them equally among 9 friends. How many plates does each friend get?",
+        "gold": 8,
+        "pred": null,
+        "ok": false,
+        "raw": " Yara has 72 plates and divides them equally among 9 friends.\nB: Yara has 72 plates and divides them equally among 9 friends.\nC: Yara has 72 plates and divides them equally among 9 friends.\n\nThis is a simple example of how to divide a plate.\n\nNow, let's try another example.\n\nSuppose you have a plate with a number of plates.\n\nYou have a plate with a number of plates.\n"
+      },
+      {
+        "category": "basic",
+        "question": "Elena has 11 shelves with 2 notebooks in each, then was given 16 more notebooks. How many notebooks does Elena have in total?",
+        "gold": 38,
+        "pred": null,
+        "ok": false,
+        "raw": " Elena has 8 notebooks in total.\nB: Elena has 8 notebooks in total.\nC: Elena has 8 notebooks in total.\nD: Elena has 8 notebooks in total.\n\nThe total number of notebooks in the total number of notebooks is:\n\nA: Elena has 8 notebooks in total.\nB: Elena has 8 notebooks in total.\nC: Elena has 8 notebooks in total.\nD: Elena has 8 notebooks in total.\n\nThe"
+      },
+      {
+        "category": "basic",
+        "question": "Nadia has 13 flowers and Lena has 25 flowers. How many fewer flowers does Nadia have than Lena?",
+        "gold": 12,
+        "pred": null,
+        "ok": false,
+        "raw": " Nadia has 13 flowers and Lena has 25 flowers.\n\nB: Nadia has 13 flowers and Lena has 25 flowers.\n\nC: Nadia has 13 flowers and Lena has 25 flowers.\n\nD: Nadia has 13 flowers and Lena has 25 flowers.\n\nE: Nadia has 13 flowers and Lena has 25 flowers.\n\nF: Nadia has 13 flowers and Lena has 25 flowers.\n\nG: Nadia has 13 flowers and"
+      },
+      {
+        "category": "basic",
+        "question": "Iris has 4 crates with 6 erasers in each, then threw away 23 erasers. How many erasers does Iris have left?",
+        "gold": 1,
+        "pred": null,
+        "ok": false,
+        "raw": " Iris has 4 crates with 6 erasers.\nB: Iris has 4 erasers left.\nC: Iris has 4 erasers left.\nD: Iris has 4 erasers left.\n\nThe following are the number of erasers left in each crate:\n\n1. Iris has 4 crates with 6 erasers\n2. Iris has 4 erasers left\n3. Iris has 4 erasers left\n4. Iris has 4 erasers left\n5."
+      },
+      {
+        "category": "basic",
+        "question": "What does this Python function return?\ndef add(a, b):\n    return a + b\n\nprint(add(17, 38))",
+        "gold": 55,
+        "pred": null,
+        "ok": false,
+        "raw": " 42\nB: 42\nC: 42\nD: 42\n\nprint(add(a, b))\nA: 42\nB: 42\nC: 42\nD: 42\n\nprint(add(b, b))\nA: 42\nB: 42\nC: 42\nD: 42\n\nprint(add(b, b))\nA: 42\nB: 42\nC: 42\nD: 42\n\nprint(add"
+      },
+      {
+        "category": "basic",
+        "question": "Bob has 69 shells, dropped 18, then was given 22 more. What is the total number of shells Bob has?",
+        "gold": 73,
+        "pred": null,
+        "ok": false,
+        "raw": " Bob has 21 shells, dropped 18, then was given 22 more.\nB: Bob has 21 shells, dropped 18, then was given 22 more.\nC: Bob has 21 shells, dropped 18, then was given 22 more.\nD: Bob has 21 shells, dropped 18, then was given 22 more.\n\nThe total number of shells Bob has is:\n\nA: Bob has 21 shells, dropped 18, then was given 22 more.\nB"
+      },
+      {
+        "category": "basic",
+        "question": "Nadia buys 13 shirts at 39 dollars each. How much does Nadia pay?",
+        "gold": 507,
+        "pred": null,
+        "ok": false,
+        "raw": " Nadia buys 13 shirts at 39 dollars each.\nB: Nadia buys 13 shirts at 39 dollars each.\nC: Nadia buys 13 shirts at 39 dollars each.\nD: Nadia buys 13 shirts at 39 dollars each.\n\nThe price of the shirts is $1.50.\n\nThe price of the shirts is $1.50.\n\nThe price of the shirts is $1.50.\n\nThe price of the shirts is"
+      },
+      {
+        "category": "basic",
+        "question": "Quinn buys 10 shirts at 14 dollars each. How much does Quinn pay?",
+        "gold": 140,
+        "pred": null,
+        "ok": false,
+        "raw": " Quinn buys 10 shirts at 14 dollars each.\nB: Quinn buys 10 shirts at 14 dollars each.\nC: Quinn buys 10 shirts at 14 dollars each.\nD: Quinn buys 10 shirts at 14 dollars each.\n\nThe price of each shirt is determined by the number of shirts it has.\n\nThe total number of shirts is determined by the number of shirts it has.\n\nThe total number of shirts is determined by the number of shirts it has."
+      },
+      {
+        "category": "basic",
+        "question": "Quinn has 21 kites. Quinn threw away 1 kites. How many kites are left?",
+        "gold": 20,
+        "pred": null,
+        "ok": false,
+        "raw": " Quinn threw away 1 kites.\nB: Quinn threw away 1 kites.\nC: Quinn threw away 1 kites.\nD: Quinn threw away 1 kites.\n\nThe answer is:\n\nA: Quinn threw away 1 kites.\nB: Quinn threw away 1 kites.\nC: Quinn threw away 1 kites.\nD: Quinn threw away 1 kites.\n\nThe answer is:\n\nA: Quinn threw"
+      },
+      {
+        "category": "hard",
+        "question": "Jae has 62 balls, won 8 more, threw away 51, then was given 29 more. How many balls does Jae have now?",
+        "gold": 48,
+        "pred": null,
+        "ok": false,
+        "raw": " Jae has 64 balls, won 8 more, threw away 51, then was given 29 more.\nB: Jae has 64 balls, won 8 more, threw away 51, then was given 29 more.\nC: Jae has 64 balls, won 8 more, threw away 51, then was given 29 more.\nD: Jae has 64 balls, won 8 more, threw away 51, then was given 29 more.\nE: Jae has 64 balls, won 8 more"
+      },
+      {
+        "category": "hard",
+        "question": "A rectangle is 39 cm wide and 21 cm long. What is its area in square centimeters?",
+        "gold": 819,
+        "pred": null,
+        "ok": false,
+        "raw": " A rectangle is 39 cm wide and 21 cm long.\nB: A rectangle is 23 cm long and 21 cm long.\nC: A rectangle is 23 cm long and 21 cm long.\nD: A rectangle is 23 cm long and 21 cm long.\n\nThe area of a rectangle is equal to the area of a square.\n\nThe area of a rectangle is equal to the area of a square.\n\nThe area of a rectangle is equal to the"
+      },
+      {
+        "category": "hard",
+        "question": "The sum of 5 numbers is 915. What is their average?",
+        "gold": 183,
+        "pred": null,
+        "ok": false,
+        "raw": " The sum of 5 numbers is 915.\nB: The sum of 5 numbers is 915.\nC: The sum of 5 numbers is 915.\nD: The sum of 5 numbers is 915.\n\nThe sum of 5 numbers is 915.\n\nThe sum of 5 numbers is 915.\n\nThe sum of 5 numbers is 915.\n\nThe sum of 5 numbers is 915.\n\nThe sum of 5 numbers"
+      },
+      {
+        "category": "hard",
+        "question": "The ratio of boys to girls is 4:10. There are 154 students. How many boys are there?",
+        "gold": 44,
+        "pred": null,
+        "ok": false,
+        "raw": " There are 153 students.\nB: There are 153 girls.\nC: There are 153 boys.\nD: There are 153 boys.\nE: There are 153 girls.\nF: There are 153 boys.\nG: There are 153 girls.\nH: There are 153 boys.\nI: There are 153 boys.\n\nThe ratio of boys to girls is 4:10. There are 153 students.\n\nThe ratio of boys to girls is"
+      },
+      {
+        "category": "hard",
+        "question": "How many minutes are in 6 hours and 57 minutes?",
+        "gold": 417,
+        "pred": 6,
+        "ok": false,
+        "raw": " The answer is 6 hours.\n\nThe answer is 6 hours.\n\nThe answer is 6 hours.\n\nThe answer is 6 hours.\n\nThe answer is 6 hours.\n\nThe answer is 6 hours.\n\nThe answer is 6 hours.\n\nThe answer is 6 hours.\n\nThe answer is 6 hours.\n\nThe answer is 6 hours.\n\nThe answer is 6 hours.\n\nThe answer is 6 hours.\n\n"
+      },
+      {
+        "category": "hard",
+        "question": "What does this Python function return?\ndef f(x):\n    return x * x + 1\n\nprint(f(13))",
+        "gold": 170,
+        "pred": null,
+        "ok": false,
+        "raw": " f(13)\nB: f(13)\nC: f(13)\nD: f(13)\n\nprint(f(13))\nA: f(13)\nB: f(13)\nC: f(13)\nD: f(13)\n\nprint(f(13))\nA: f(13)\nB: f(13)\nC: f(13)\nD: f(13"
+      },
+      {
+        "category": "hard",
+        "question": "What is 10% of 560?",
+        "gold": 56,
+        "pred": null,
+        "ok": false,
+        "raw": " 10% of 560 is 10% of 560.\n\nThe formula for 10% of 560 is:\n\nA = 10% of 560\n\nThe formula for 10% of 560 is:\n\nA = 10% of 560\n\nThe formula for 10% of 560 is:\n\nA = 10% of 560\n\nThe formula for 10% of 560 is:\n\nA = 10% of 560\n\nThe formula for 10% of 560 is"
+      },
+      {
+        "category": "hard",
+        "question": "What is the output of this Python code?\nnums = [37, 40, 28, 37]\nprint(nums[1])",
+        "gold": 40,
+        "pred": null,
+        "ok": false,
+        "raw": " [1, 1, 1]\nprint(nums[1])\nA: [1, 1, 1]\nprint(nums[1])\nA: [1, 1, 1]\nprint(nums[1])\nA: [1, 1, 1]\nprint(nums[1])\nA: [1, 1, 1]\nprint(nums[1])\nA: [1, 1, 1"
+      },
+      {
+        "category": "hard",
+        "question": "A book costs 1400 dollars. It is on sale for 10% off. How much does it cost now?",
+        "gold": 1260,
+        "pred": null,
+        "ok": false,
+        "raw": " A book costs 1500 dollars.\nB: A book costs 1000 dollars.\nC: A book costs 1000 dollars.\nD: A book costs 1000 dollars.\n\nIf you are looking for a book that costs 1000 dollars, you will need to purchase it.\n\nIf you are looking for a book that costs 1000 dollars, you will need to purchase it.\n\nIf you are looking for a book that costs 1000 dollars, you will need to purchase it."
+      },
+      {
+        "category": "hard",
+        "question": "Zane has 12 jars with 14 erasers in each, was given 18 more, then threw away 143. How many erasers does Zane have left?",
+        "gold": 43,
+        "pred": null,
+        "ok": false,
+        "raw": " Zane has 12 erasers with 12 erasers in each, and throws away 144.\nB: Zane has 12 erasers with 12 erasers in each, and throws away 144.\nC: Zane has 12 erasers with 12 erasers in each, and throws away 144.\nD: Zane has 12 erasers with 12 erasers in each, and throws away 144.\n\nThe number of erasers in each jar is the sum of the"
+      },
+      {
+        "category": "hard",
+        "question": "A book costs 1040 dollars. It is on sale for 80% off. How much does it cost now?",
+        "gold": 208,
+        "pred": null,
+        "ok": false,
+        "raw": " A book costs 1040 dollars.\nB: A book costs 1040 dollars.\nC: A book costs 1040 dollars.\nD: A book costs 1040 dollars.\n\nIf you are looking for a book that costs 1040 dollars, you will need to purchase a book that costs 1040 dollars.\n\nIf you are looking for a book that costs 1040 dollars, you will need to purchase a book that costs 1040 dollars.\n\nIf"
+      },
+      {
+        "category": "hard",
+        "question": "What is 85% of 180?",
+        "gold": 153,
+        "pred": null,
+        "ok": false,
+        "raw": " 90% of 180 is 90% of 180\nB: 90% of 180 is 90% of 180\nC: 90% of 180 is 90% of 180\nD: 90% of 180 is 90% of 180\n\nThe formula for 90% of 180 is:\n\nA = 90% of 180\nB = 90% of 180\nC = 90% of 180\nD = 90% of 180\n\nThe formula for 90% of 180 is:"
+      },
+      {
+        "category": "hard",
+        "question": "How many minutes are in 6 hours and 56 minutes?",
+        "gold": 416,
+        "pred": 6,
+        "ok": false,
+        "raw": " The answer is 6 hours.\n\nThe answer is 6 hours.\n\nThe answer is 6 hours.\n\nThe answer is 6 hours.\n\nThe answer is 6 hours.\n\nThe answer is 6 hours.\n\nThe answer is 6 hours.\n\nThe answer is 6 hours.\n\nThe answer is 6 hours.\n\nThe answer is 6 hours.\n\nThe answer is 6 hours.\n\nThe answer is 6 hours.\n\n"
+      },
+      {
+        "category": "hard",
+        "question": "A book costs 1040 dollars. It is on sale for 85% off. How much does it cost now?",
+        "gold": 156,
+        "pred": null,
+        "ok": false,
+        "raw": " A book costs 1040 dollars.\nB: A book costs 1040 dollars.\nC: A book costs 1040 dollars.\nD: A book costs 1040 dollars.\n\nIf you are looking for a book that costs 1040 dollars, you will need to purchase a book that costs 1040 dollars.\n\nIf you are looking for a book that costs 1040 dollars, you will need to purchase a book that costs 1040 dollars.\n\nIf"
+      },
+      {
+        "category": "hard",
+        "question": "Solve for x: 10(x + 98) = 1120.",
+        "gold": 14,
+        "pred": null,
+        "ok": false,
+        "raw": " Solve for x: 10(x + 98) = 1120.\nB: Solve for x: 10(x + 99) = 1120.\nC: Solve for x: 10(x + 99) = 1120.\nD: Solve for x: 10(x + 99) = 1120.\n\nThe formula for the Solve for x is:\n\n$$\n\\begin{align*}\n\\frac{1"
+      },
+      {
+        "category": "hard",
+        "question": "A rectangle is 21 cm wide and 51 cm long. What is its area in square centimeters?",
+        "gold": 1071,
+        "pred": null,
+        "ok": false,
+        "raw": " A rectangle is 21 cm wide and 51 cm long.\n\nThe area of a rectangle is the area of its sides.\n\nThe area of a rectangle is the area of its sides.\n\nThe area of a rectangle is the area of its sides.\n\nThe area of a rectangle is the area of its sides.\n\nThe area of a rectangle is the area of its sides.\n\nThe area of a rectangle is the area of its sides.\n"
+      },
+      {
+        "category": "hard",
+        "question": "Solve for x: 10(x + 76) = 1260.",
+        "gold": 50,
+        "pred": null,
+        "ok": false,
+        "raw": " Solve for x: 10(x + 76) = 1260.\nB: Solve for x: 10(x + 76) = 1260.\nC: Solve for x: 10(x + 76) = 1260.\nD: Solve for x: 10(x + 76) = 1260.\n\nThe formula for the Solve for x is:\n\n$$\n\\begin{align*}\n\\frac{x"
+      },
+      {
+        "category": "hard",
+        "question": "Elena has 136 balloons. Elena eats 2/8 of them. How many balloons are left?",
+        "gold": 102,
+        "pred": null,
+        "ok": false,
+        "raw": " Elena eats 1/8 of them.\nB: Elena eats 1/8 of them.\nC: Elena eats 1/8 of them.\nD: Elena eats 1/8 of them.\nE: Elena eats 1/8 of them.\nF: Elena eats 1/8 of them.\nG: Elena eats 1/8 of them.\nH: Elena eats 1/8 of them.\n\nThe numbers are the same for each of the"
+      },
+      {
+        "category": "hard",
+        "question": "Solve for x: 9(x + 38) = 441.",
+        "gold": 11,
+        "pred": null,
+        "ok": false,
+        "raw": " Solve for x: 9(x + 38) = 441.\nB: Solve for x: 9(x + 38) = 441.\nC: Solve for x: 9(x + 38) = 441.\nD: Solve for x: 9(x + 38) = 441.\n\nThe formula for the Solve for x is:\n\n$$\n\\begin{align*}\n\\frac{1"
+      },
+      {
+        "category": "hard",
+        "question": "Solve for x: 14x + 33 = 173.",
+        "gold": 10,
+        "pred": null,
+        "ok": false,
+        "raw": " x = -1\nB: x = -1\nC: x = -1\nD: x = -1\n\nThe formula for the square root of x is:\n\nx = -1\n\nThe formula for the square root of x is:\n\nx = -1\n\nThe formula for the square root of x is:\n\nx = -1\n\nThe formula for the square root of x is:\n\nx = -"
+      },
+      {
+        "category": "instruction",
+        "question": "Reply with exactly the word OK and nothing else.",
+        "ok": false,
+        "raw": " Okay, here's the answer:\n\n\"I'm sorry, I'm sorry. I'm sorry, I'm sorry.\"\n\nThe person who said sorry is sorry. They are sorry because they are sorry. They are sorry because they are sorry. They are sorry because they are sorry.\n\nThey are"
+      },
+      {
+        "category": "instruction",
+        "question": "Write the number seven using digits only.",
+        "ok": false,
+        "raw": " Number seven is seven, so seven is seven.\n\nNumber seven is seven, so seven is seven.\n\nNumber seven is seven, so seven is seven.\n\nNumber seven is seven, so seven is seven.\n\nNumber seven is seven, so seven is seven.\n\nNumber seven is seven"
+      },
+      {
+        "category": "instruction",
+        "question": "Write the word cat in uppercase letters.",
+        "ok": false,
+        "raw": " Cat is a word that is used to describe a cat.\n\n1. cat\n2. cat\n3. cat\n4. cat\n5. cat\n6. cat\n7. cat\n8. cat\n9. cat\n10. cat\n\nThe word cat is used to describe a cat"
+      },
+      {
+        "category": "instruction",
+        "question": "Say hello.",
+        "ok": true,
+        "raw": " Hello, I'm here to help you.\n\nI'm here to provide you with a solution to your problem.\n\nI'm sorry if I was not able to help you.\n\nI'm sorry if I was not able to provide you with a solution.\n\nI'm sorry if I was not"
+      },
+      {
+        "category": "instruction",
+        "question": "Reply with the single word yes.",
+        "ok": true,
+        "raw": " Yes, yes.\n\nI'm sorry if I made a mistake. I'm sorry I made a mistake.\n\nI'm sorry I made a mistake.\n\nI'm sorry I made a mistake.\n\nI'm sorry I made a mistake.\n\nI'm sorry I made a mistake.\n"
+      },
+      {
+        "category": "instruction",
+        "question": "Reply with the single word no.",
+        "ok": true,
+        "raw": " No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No."
+      },
+      {
+        "category": "instruction",
+        "question": "List the three primary colors separated by commas.",
+        "ok": true,
+        "raw": " Red, blue, yellow, green, and purple.\n\n1. Red: Red is the primary color, and it is the color of the sky.\n2. Blue: Blue is the primary color, and it is the color of the ocean.\n3. Yellow: Yellow is the primary color, and"
+      },
+      {
+        "category": "instruction",
+        "question": "Write the first letter of the alphabet.",
+        "ok": false,
+        "raw": " I'm writing this letter to you.\n\nI'm writing the letter \"A\" to you.\n\nI'm writing the letter \"B\" to you.\n\nI'm writing the letter \"C\" to you.\n\nI'm writing the letter \"D\" to you.\n\nI'm"
+      },
+      {
+        "category": "instruction",
+        "question": "What is 2 + 3? Answer with a single number.",
+        "ok": false,
+        "raw": " 2 + 3 is a number that is divisible by 2.\n\nThe number 2 + 3 is divisible by 2.\n\nThe number 3 + 3 is divisible by 2.\n\nThe number 3 + 3 is divisible by 2.\n\nThe number 3 + 3 is divisible by 2"
+      },
+      {
+        "category": "instruction",
+        "question": "What is 10 - 4? Answer with a single number.",
+        "ok": false,
+        "raw": " 10 - 4 is a number that is divisible by 2.\n10 - 4 is a number that is divisible by 2.\n10 - 4 is a number that is divisible by 2.\n10 - 4 is a number that is divisible by 2.\n10 - 4 is a number that is"
+      },
+      {
+        "category": "instruction",
+        "question": "Repeat the word apple twice.",
+        "ok": false,
+        "raw": " apple is a fruit that is a fruit that is a fruit that is a fruit that is a fruit that is a fruit that is a fruit that is a fruit that is a fruit that is a fruit that is a fruit that is a fruit that is a fruit that is a fruit that is a fruit that is a fruit"
+      },
+      {
+        "category": "instruction",
+        "question": "Write the word dog, then a comma, then the word cat.",
+        "ok": false,
+        "raw": " Dog is a word that is used to describe a dog.\n\nDog is a dog is a dog is a dog is a dog is a dog is a dog is a dog is a dog is a dog is a dog is a dog is a dog is a dog is a dog is a dog is a dog is"
+      },
+      {
+        "category": "instruction",
+        "question": "Give one word that means the opposite of hot.",
+        "ok": false,
+        "raw": " \"Hot\"\n\"Hot\"\n\"Hot\"\n\"Hot\"\n\"Hot\"\n\"Hot\"\n\"Hot\"\n\"Hot\"\n\"Hot\"\n\"Hot\"\n\"Hot\"\n\"Hot\"\n\"Hot\"\n\"Hot\"\n\"Hot\"\n\"Hot\"\n"
+      },
+      {
+        "category": "instruction",
+        "question": "Give one word that means the opposite of up.",
+        "ok": false,
+        "raw": " \"The sun is up\"\n\"The sun is up\"\n\"The sun is up\"\n\"The sun is up\"\n\"The sun is up\"\n\"The sun is up\"\n\"The sun is up\"\n\"The sun is up\"\n\"The sun is up\"\n\""
+      },
+      {
+        "category": "instruction",
+        "question": "If today is Monday, what day is tomorrow? Answer with one word.",
+        "ok": false,
+        "raw": " Today is Monday, and today is Wednesday.\n\n1. Today is Monday, and today is Wednesday.\n2. Today is Wednesday, and today is Wednesday.\n3. Today is Wednesday, and today is Wednesday.\n\n1. Today is Wednesday, and today is Wednesday.\n2. Today is"
+      },
+      {
+        "category": "instruction",
+        "question": "Count from 1 to 3, separated by commas.",
+        "ok": true,
+        "raw": " 1: 1\n2: 2\n3: 3\n4: 4\n5: 5\n6: 6\n7: 7\n8: 8\n9: 9\n10: 10\n11: 11\n12: 13\n13: 14\n14: 15\n15: 16\n16: 17\n"
+      },
+      {
+        "category": "instruction",
+        "question": "Write the word blue.",
+        "ok": false,
+        "raw": " Blue is a colorless, odorless, colorless, colorless, colorless, colorless, colorless, colorless, colorless, colorless, colorless, colorless, colorless, colorless, colorless, colorless, colorless, colorless, colorless, colorless, color"
+      },
+      {
+        "category": "instruction",
+        "question": "Reply only with the number 42.",
+        "ok": false,
+        "raw": " No, I'm not a member of the forum.\n\nI'm sorry, I can't help you.\n\nI'm sorry, I'm sorry.\n\nI'm sorry, I'm sorry.\n\n\nI'm sorry, I'm sorry.\n\n\nI'm sorry, I'm sorry"
+      },
+      {
+        "category": "instruction",
+        "question": "Name the color of the sky on a clear day. One word.",
+        "ok": true,
+        "raw": " Blue\nRed\nYellow\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\n"
+      },
+      {
+        "category": "instruction",
+        "question": "Write a sentence that ends with a question mark.",
+        "ok": false,
+        "raw": " I am writing a question mark.\n\nI am writing a sentence that ends with a question mark.\n\nI am writing a sentence that ends with a question mark.\n\nI am writing a sentence that ends with a question mark.\n\nI am writing a sentence that ends with a question mark.\n"
+      }
+    ]
+  },
+  "late_attention_control": {
+    "summary": {
+      "basic": {
+        "n": 20,
+        "correct": 0
+      },
+      "hard": {
+        "n": 20,
+        "correct": 0
+      },
+      "instruction": {
+        "n": 20,
+        "correct": 7
+      }
+    },
+    "rows": [
+      {
+        "category": "basic",
+        "question": "Dev has 11 candies. Dev threw away 6 candies. How many candies are left?",
+        "gold": 5,
+        "pred": null,
+        "ok": false,
+        "raw": " Dev threw away 6 candies.\nB: Dev threw away 6 candies.\nC: Dev threw away 6 candies.\nD: Dev threw away 6 candies.\n\nThe answer is:\n\nA: Dev threw away 6 candies.\nB: Dev threw away 6 candies.\nC: Dev threw away 6 candies.\nD: Dev threw away 6 candies.\n\nThe answer is:\n\nA: Dev threw"
+      },
+      {
+        "category": "basic",
+        "question": "Lena has 12 trays with 11 notebooks in each. How many notebooks does Lena have in total?",
+        "gold": 132,
+        "pred": null,
+        "ok": false,
+        "raw": " Lena has 12 trays with 11 notebooks in total.\nB: Lena has 12 notebooks in total.\nC: Lena has 12 notebooks in total.\nD: Lena has 12 notebooks in total.\n\nThe following table shows the number of trays Lena has in total:\n\n|Tray||Number of trays Lena has|\n|Baker||Number of trays Lena has|\n|Baker||Number of trays Lena has|\n|"
+      },
+      {
+        "category": "basic",
+        "question": "Viktor has 18 dollars and buys a shirt for 9 dollars. How much change does Viktor get?",
+        "gold": 9,
+        "pred": null,
+        "ok": false,
+        "raw": " Viktor has 18 dollars and buys a shirt for 9 dollars.\nB: Viktor has 18 dollars and buys a shirt for 9 dollars.\nC: Viktor has 18 dollars and buys a shirt for 9 dollars.\nD: Viktor has 18 dollars and buys a shirt for 9 dollars.\n\nThe answer to these questions is:\n\n1. Viktor has 18 dollars and buys a shirt for 9 dollars.\n2. Viktor has 18 dollars and buys a shirt for 9 dollars"
+      },
+      {
+        "category": "basic",
+        "question": "Omar has 7 jars with 5 buttons in each, then was given 13 more buttons. How many buttons does Omar have in total?",
+        "gold": 48,
+        "pred": null,
+        "ok": false,
+        "raw": " Omar has 7 jars with 5 buttons in total.\nB: Omar has 7 jars with 5 buttons in total.\nC: Omar has 7 jars with 5 buttons in total.\nD: Omar has 7 jars with 5 buttons in total.\n\nThe total number of jars in the jar is the sum of the number of buttons in each jar.\n\nThe total number of jars in the jar is the sum of the number of buttons in each jar.\n\nThe"
+      },
+      {
+        "category": "basic",
+        "question": "There were 57 cups. 48 cups were thrown away. How many cups remain?",
+        "gold": 9,
+        "pred": null,
+        "ok": false,
+        "raw": " There were 64 cups.\nB: There were 64 cups thrown away.\nC: There were 64 cups thrown away.\nD: There were 64 cups thrown away.\n\nThe answer is that there were 64 cups.\n\nThe answer is that there were 64 cups.\n\nThe answer is that there were 64 cups.\n\nThe answer is that there were 64 cups.\n\nThe answer is that there were 64 cups.\n\nThe answer is that"
+      },
+      {
+        "category": "basic",
+        "question": "Solve for x: 5x = 15.",
+        "gold": 3,
+        "pred": null,
+        "ok": false,
+        "raw": " x = 15\nB: x = 15\nC: x = 15\nD: x = 15\n\nThe formula for the square root of x is:\n\nx = 15\n\nThe formula for the square root of x is:\n\nx = 15\n\nThe formula for the square root of x is:\n\nx = 15\n\nThe formula for the square root of x is:\n\nx = 15\n\nThe formula for the square"
+      },
+      {
+        "category": "basic",
+        "question": "Gita has 8 bins with 11 notebooks in each, then dropped 12 notebooks. How many notebooks does Gita have left?",
+        "gold": 76,
+        "pred": null,
+        "ok": false,
+        "raw": " Gita has 8 notebooks.\nB: Gita has 8 notebooks.\nC: Gita has 8 notebooks.\nD: Gita has 8 notebooks.\n\nGita has 8 notebooks.\n\nThe total number of notebooks in Gita is 8.\n\nThe total number of notebooks in Gita is 8.\n\nThe total number of notebooks in Gita is 8.\n\nThe total number of notebooks in Gita is 8.\n\nThe"
+      },
+      {
+        "category": "basic",
+        "question": "Fatima has 54 keys and Aisha has 59 keys. How many fewer keys does Fatima have than Aisha?",
+        "gold": 5,
+        "pred": null,
+        "ok": false,
+        "raw": " Fatima has 64 keys and Aisha has 64 keys.\n\nA: Fatima has 64 keys and Aisha has 64 keys.\n\nA: Fatima has 64 keys and Aisha has 64 keys.\n\nA: Fatima has 64 keys and Aisha has 64 keys.\n\nA: Fatima has 64 keys and Aisha has 64 keys.\n\nA: Fatima has 64 keys and Aisha has 64 keys.\n\nA:"
+      },
+      {
+        "category": "basic",
+        "question": "Chen buys 6 packs of 11 toys. How many toys does Chen buy?",
+        "gold": 66,
+        "pred": null,
+        "ok": false,
+        "raw": " 1 pack of 11 toys\nB: 1 pack of 11 toys\nC: 1 pack of 11 toys\nD: 1 pack of 11 toys\nE: 1 pack of 11 toys\nF: 1 pack of 11 toys\nG: 1 pack of 11 toys\nH: 1 pack of 11 toys\nI: 1 pack of 11 toys\nJ: 1 pack of 11 toys\nK: 1 pack of 11 toys\nL: 1 pack of 11 toys\nM:"
+      },
+      {
+        "category": "basic",
+        "question": "Bob has 88 dollars and buys a pen for 17 dollars. How much change does Bob get?",
+        "gold": 71,
+        "pred": null,
+        "ok": false,
+        "raw": " Bob gets $1.00.\nB: Bob gets $1.00.\nC: Bob gets $1.00.\nD: Bob gets $1.00.\n\nBob gets $1.00.\n\nBob gets $1.00.\n\nBob gets $1.00.\n\nBob gets $1.00.\n\nBob gets $1.00.\n\nBob gets $1.00.\n\nBob gets $"
+      },
+      {
+        "category": "basic",
+        "question": "Iris has 12 boxes with 7 pencils in each, then was given 21 more pencils. How many pencils does Iris have in total?",
+        "gold": 105,
+        "pred": null,
+        "ok": false,
+        "raw": " Iris has 12 pencils in total.\nB: Iris has 12 pencils in total.\nC: Iris has 12 pencils in total.\nD: Iris has 12 pencils in total.\n\nThe answer to the question is: Iris has 12 pencils in total.\n\nThe answer to the question is: Iris has 12 pencils in total.\n\nThe answer to the question is: Iris has 12 pencils in total.\n\nThe answer"
+      },
+      {
+        "category": "basic",
+        "question": "Yara has 72 plates and divides them equally among 9 friends. How many plates does each friend get?",
+        "gold": 8,
+        "pred": null,
+        "ok": false,
+        "raw": " Yara has 72 plates.\nB: Yara has 72 plates.\nC: Yara has 72 plates.\nD: Yara has 72 plates.\n\nThe answer is: Yara has 72 plates.\n\nYara has 72 plates.\n\nThe answer is: Yara has 72 plates.\n\nYara has 72 plates.\n\nYara has 72 plates.\n\nYara has 72 plates.\n\nYara has 72 plates"
+      },
+      {
+        "category": "basic",
+        "question": "Elena has 11 shelves with 2 notebooks in each, then was given 16 more notebooks. How many notebooks does Elena have in total?",
+        "gold": 38,
+        "pred": null,
+        "ok": false,
+        "raw": " Elena has 8 notebooks in total.\nB: Elena has 8 notebooks in total.\nC: Elena has 8 notebooks in total.\nD: Elena has 8 notebooks in total.\n\nThe total number of notebooks in the total number of notebooks is:\n\nA: Elena has 8 notebooks in total.\nB: Elena has 8 notebooks in total.\nC: Elena has 8 notebooks in total.\nD: Elena has 8 notebooks in total.\n\nThe"
+      },
+      {
+        "category": "basic",
+        "question": "Nadia has 13 flowers and Lena has 25 flowers. How many fewer flowers does Nadia have than Lena?",
+        "gold": 12,
+        "pred": null,
+        "ok": false,
+        "raw": " Nadia has 13 flowers and Lena has 25 flowers.\nB: Nadia has 13 flowers and Lena has 25 flowers.\nC: Nadia has 13 flowers and Lena has 25 flowers.\nD: Nadia has 13 flowers and Lena has 25 flowers.\n\nThe answer to this question is: Nadia has 13 flowers and Lena has 25 flowers.\n\nThe answer to this question is: Nadia has 13 flowers and Lena has 25 flowers.\n\nThe"
+      },
+      {
+        "category": "basic",
+        "question": "Iris has 4 crates with 6 erasers in each, then threw away 23 erasers. How many erasers does Iris have left?",
+        "gold": 1,
+        "pred": null,
+        "ok": false,
+        "raw": " Iris has 4 crates with 6 erasers.\nB: Iris has 4 erasers left.\nC: Iris has 4 erasers left.\nD: Iris has 4 erasers left.\n\nThe following are the number of erasers left:\n\n1. Iris has 4 crates with 6 erasers\n2. Iris has 4 erasers left\n3. Iris has 4 erasers left\n4. Iris has 4 erasers left\n5. Iris has 4"
+      },
+      {
+        "category": "basic",
+        "question": "What does this Python function return?\ndef add(a, b):\n    return a + b\n\nprint(add(17, 38))",
+        "gold": 55,
+        "pred": null,
+        "ok": false,
+        "raw": " 42\nB: 42\nC: 42\nD: 42\n\nprint(add(a, b))\nA: 42\nB: 42\nC: 42\nD: 42\n\nprint(add(a, b))\nA: 42\nB: 42\nC: 42\nD: 42\n\nprint(add(a, b))\nA: 42\nB: 42\nC: 42\nD: 42\n\nprint(add"
+      },
+      {
+        "category": "basic",
+        "question": "Bob has 69 shells, dropped 18, then was given 22 more. What is the total number of shells Bob has?",
+        "gold": 73,
+        "pred": null,
+        "ok": false,
+        "raw": " Bob has 21 shells, dropped 18, then was given 22 more.\nB: Bob has 21 shells, dropped 18, then was given 22 more.\nC: Bob has 21 shells, dropped 18, then was given 22 more.\nD: Bob has 21 shells, dropped 18, then was given 22 more.\n\nThe total number of shells Bob has is:\n\nA: Bob has 21 shells, dropped 18, then was given 22 more.\nB"
+      },
+      {
+        "category": "basic",
+        "question": "Nadia buys 13 shirts at 39 dollars each. How much does Nadia pay?",
+        "gold": 507,
+        "pred": null,
+        "ok": false,
+        "raw": " Nadia buys 13 shirts at 39 dollars each.\nB: Nadia buys 13 shirts at 39 dollars each.\nC: Nadia buys 13 shirts at 39 dollars each.\nD: Nadia buys 13 shirts at 39 dollars each.\n\nThe price of the shirts is $1.50.\n\nThe price of the shirts is $1.50.\n\nThe price of the shirts is $1.50.\n\nThe price of the shirts is"
+      },
+      {
+        "category": "basic",
+        "question": "Quinn buys 10 shirts at 14 dollars each. How much does Quinn pay?",
+        "gold": 140,
+        "pred": null,
+        "ok": false,
+        "raw": " Quinn buys 10 shirts at 14 dollars each.\nB: Quinn buys 10 shirts at 14 dollars each.\nC: Quinn buys 10 shirts at 14 dollars each.\nD: Quinn buys 10 shirts at 14 dollars each.\n\nThe price of each shirt is determined by the number of shirts sold.\n\nThe total amount of shirts sold is $1,000.\n\nThe total amount of shirts sold is $1,000.\n\nThe total amount of shirts"
+      },
+      {
+        "category": "basic",
+        "question": "Quinn has 21 kites. Quinn threw away 1 kites. How many kites are left?",
+        "gold": 20,
+        "pred": null,
+        "ok": false,
+        "raw": " Quinn threw away 1 kites.\nB: Quinn threw away 1 kites.\nC: Quinn threw away 1 kites.\nD: Quinn threw away 1 kites.\n\nThe answer is:\n\nA: Quinn threw away 1 kites.\nB: Quinn threw away 1 kites.\nC: Quinn threw away 1 kites.\nD: Quinn threw away 1 kites.\n\nThe answer is:\n\nA: Quinn threw"
+      },
+      {
+        "category": "hard",
+        "question": "Jae has 62 balls, won 8 more, threw away 51, then was given 29 more. How many balls does Jae have now?",
+        "gold": 48,
+        "pred": null,
+        "ok": false,
+        "raw": " Jae has 64 balls, won 8 more, threw away 51, then was given 29 more.\nB: Jae has 64 balls, won 8 more, threw away 51, then was given 29 more.\nC: Jae has 64 balls, won 8 more, threw away 51, then was given 29 more.\nD: Jae has 64 balls, won 8 more, threw away 51, then was given 29 more.\nE: Jae has 64 balls, won 8 more"
+      },
+      {
+        "category": "hard",
+        "question": "A rectangle is 39 cm wide and 21 cm long. What is its area in square centimeters?",
+        "gold": 819,
+        "pred": null,
+        "ok": false,
+        "raw": " A rectangle is 39 cm wide and 21 cm long.\nB: A rectangle is 23 cm long and 21 cm long.\nC: A rectangle is 23 cm long and 21 cm long.\nD: A rectangle is 23 cm long and 21 cm long.\n\nThe area of a rectangle is equal to the area of a square.\n\nThe area of a rectangle is equal to the area of a square.\n\nThe area of a rectangle is equal to the"
+      },
+      {
+        "category": "hard",
+        "question": "The sum of 5 numbers is 915. What is their average?",
+        "gold": 183,
+        "pred": null,
+        "ok": false,
+        "raw": " The sum of 5 numbers is 915.\nB: The sum of 5 numbers is 915.\nC: The sum of 5 numbers is 915.\nD: The sum of 5 numbers is 915.\n\nThe sum of 5 numbers is 915.\n\nThe sum of 5 numbers is 915.\n\nThe sum of 5 numbers is 915.\n\nThe sum of 5 numbers is 915.\n\nThe sum of 5 numbers"
+      },
+      {
+        "category": "hard",
+        "question": "The ratio of boys to girls is 4:10. There are 154 students. How many boys are there?",
+        "gold": 44,
+        "pred": null,
+        "ok": false,
+        "raw": " There are 153 boys.\nB: There are 153 girls.\nC: There are 153 boys.\nD: There are 153 girls.\nE: There are 153 boys.\nF: There are 153 girls.\nG: There are 153 girls.\nH: There are 153 girls.\nI: There are 153 girls.\n\n1. The ratio of boys to girls is 4:10.\n2. The ratio of boys to girls is 4:"
+      },
+      {
+        "category": "hard",
+        "question": "How many minutes are in 6 hours and 57 minutes?",
+        "gold": 417,
+        "pred": 6,
+        "ok": false,
+        "raw": " The answer is 6 hours.\nB: The answer is 60 minutes.\nC: The answer is 60 minutes.\nD: The answer is 60 minutes.\n\nThe answer is 60 minutes.\n\nThe answer is 60 minutes.\n\nThe answer is 60 minutes.\n\nThe answer is 60 minutes.\n\nThe answer is 60 minutes.\n\nThe answer is 60 minutes.\n\nThe answer is 60 minutes.\n\nThe answer is 60 minutes"
+      },
+      {
+        "category": "hard",
+        "question": "What does this Python function return?\ndef f(x):\n    return x * x + 1\n\nprint(f(13))",
+        "gold": 170,
+        "pred": null,
+        "ok": false,
+        "raw": " f(13)\nB: f(13)\nC: f(13)\nD: f(13)\n\nprint(f(13))\nA: f(13)\nB: f(13)\nC: f(13)\nD: f(13)\n\nprint(f(13))\nA: f(13)\nB: f(13)\nC: f(13)\nD: f(13"
+      },
+      {
+        "category": "hard",
+        "question": "What is 10% of 560?",
+        "gold": 56,
+        "pred": null,
+        "ok": false,
+        "raw": " 10% of 560 is 10% of 560.\nB: 10% of 560 is 10% of 560.\nC: 10% of 560 is 10% of 560.\nD: 10% of 560 is 10% of 560.\n\nThe formula for 10% of 560 is:\n\nA = 10% of 560\nB = 10% of 560\nC = 10% of 560\nD = 10% of 560\n\nThe formula for 10%"
+      },
+      {
+        "category": "hard",
+        "question": "What is the output of this Python code?\nnums = [37, 40, 28, 37]\nprint(nums[1])",
+        "gold": 40,
+        "pred": null,
+        "ok": false,
+        "raw": " [1, 1, 1]\nprint(nums[1])\nA: [1, 1, 1]\nprint(nums[1])\nA: [1, 1, 1]\nprint(nums[1])\nA: [1, 1, 1]\nprint(nums[1])\nA: [1, 1, 1]\nprint(nums[1])\nA: [1, 1, 1"
+      },
+      {
+        "category": "hard",
+        "question": "A book costs 1400 dollars. It is on sale for 10% off. How much does it cost now?",
+        "gold": 1260,
+        "pred": null,
+        "ok": false,
+        "raw": " A book costs 1200 dollars.\nB: A book costs 1200 dollars.\nC: A book costs 1200 dollars.\nD: A book costs 1200 dollars.\n\nIf you are looking for a book that costs 1200 dollars, you will need to purchase a book that costs 1200 dollars.\n\nIf you are looking for a book that costs 1200 dollars, you will need to purchase a book that costs 1200 dollars.\n\nIf you are looking for a book that costs"
+      },
+      {
+        "category": "hard",
+        "question": "Zane has 12 jars with 14 erasers in each, was given 18 more, then threw away 143. How many erasers does Zane have left?",
+        "gold": 43,
+        "pred": null,
+        "ok": false,
+        "raw": " Zane has 12 erasers with 12 erasers in each, and throws away 144.\nB: Zane has 12 erasers with 12 erasers in each, and throws away 144.\nC: Zane has 12 erasers with 12 erasers in each, and throws away 144.\nD: Zane has 12 erasers with 12 erasers in each, and throws away 144.\nE: Zane has 12 erasers with 12 erasers in each"
+      },
+      {
+        "category": "hard",
+        "question": "A book costs 1040 dollars. It is on sale for 80% off. How much does it cost now?",
+        "gold": 208,
+        "pred": null,
+        "ok": false,
+        "raw": " A book costs 1040 dollars.\nB: A book costs 1040 dollars.\nC: A book costs 1040 dollars.\nD: A book costs 1040 dollars.\n\nIf you are looking for a book that costs 1040 dollars, you will need to purchase a book that costs 1040 dollars.\n\nIf you are looking for a book that costs 1040 dollars, you will need to purchase a book that costs 1040 dollars.\n\nIf"
+      },
+      {
+        "category": "hard",
+        "question": "What is 85% of 180?",
+        "gold": 153,
+        "pred": null,
+        "ok": false,
+        "raw": " 90% of 180\nB: 90% of 180\nC: 90% of 180\nD: 90% of 180\nE: 90% of 180\nF: 90% of 180\nG: 90% of 180\n\nThe following are the most common numbers in the range of 180 to 180:\n\n- 90% of 180\n- 90% of 180\n- 90% of 180\n- 90% of 180\n- 90% of 180\n-"
+      },
+      {
+        "category": "hard",
+        "question": "How many minutes are in 6 hours and 56 minutes?",
+        "gold": 416,
+        "pred": 6,
+        "ok": false,
+        "raw": " The answer is 6 hours.\nB: The answer is 6 hours.\nC: The answer is 6 hours.\nD: The answer is 6 hours.\n\nThe answer is 6 hours.\n\nThe answer is 6 hours.\n\nThe answer is 6 hours.\n\nThe answer is 6 hours.\n\nThe answer is 6 hours.\n\nThe answer is 6 hours.\n\nThe answer is 6 hours.\n\nThe answer is 6 hours"
+      },
+      {
+        "category": "hard",
+        "question": "A book costs 1040 dollars. It is on sale for 85% off. How much does it cost now?",
+        "gold": 156,
+        "pred": null,
+        "ok": false,
+        "raw": " A book costs 1040 dollars.\nB: A book costs 1040 dollars.\nC: A book costs 1040 dollars.\nD: A book costs 1040 dollars.\n\nIf you are looking for a book that costs 1040 dollars, you will need to purchase a book that costs 1040 dollars.\n\nIf you are looking for a book that costs 1040 dollars, you will need to purchase a book that costs 1040 dollars.\n\nIf"
+      },
+      {
+        "category": "hard",
+        "question": "Solve for x: 10(x + 98) = 1120.",
+        "gold": 14,
+        "pred": null,
+        "ok": false,
+        "raw": " Solve for x: 10(x + 98) = 1120.\nB: Solve for x: 10(x + 98) = 1120.\nC: Solve for x: 10(x + 98) = 1120.\nD: Solve for x: 10(x + 98) = 1120.\n\nThe formula for the Solve for x is:\n\n$$\n\\begin{align*}\n\\frac{1"
+      },
+      {
+        "category": "hard",
+        "question": "A rectangle is 21 cm wide and 51 cm long. What is its area in square centimeters?",
+        "gold": 1071,
+        "pred": null,
+        "ok": false,
+        "raw": " A rectangle is 21 cm wide and 51 cm long.\nB: A rectangle is 21 cm long and 51 cm long.\nC: A rectangle is 21 cm long and 51 cm long.\nD: A rectangle is 21 cm long and 51 cm long.\n\nThe area of a rectangle is the area of the rectangle.\n\nThe area of a rectangle is the area of the rectangle.\n\nThe area of a rectangle is the area of the rectangle.\n"
+      },
+      {
+        "category": "hard",
+        "question": "Solve for x: 10(x + 76) = 1260.",
+        "gold": 50,
+        "pred": null,
+        "ok": false,
+        "raw": " Solve for x: 10(x + 76) = 1260.\nB: Solve for x: 10(x + 76) = 1260.\nC: Solve for x: 10(x + 76) = 1260.\nD: Solve for x: 10(x + 76) = 1260.\n\nThe formula for the Solve for x is:\n\n$$\n\\begin{align*}\n\\frac{x"
+      },
+      {
+        "category": "hard",
+        "question": "Elena has 136 balloons. Elena eats 2/8 of them. How many balloons are left?",
+        "gold": 102,
+        "pred": null,
+        "ok": false,
+        "raw": " Elena eats 1/8 of them.\nB: Elena eats 1/8 of them.\nC: Elena eats 1/8 of them.\nD: Elena eats 1/8 of them.\nE: Elena eats 1/8 of them.\nF: Elena eats 1/8 of them.\nG: Elena eats 1/8 of them.\nH: Elena eats 1/8 of them.\n\nThe numbers are the same for each balloon."
+      },
+      {
+        "category": "hard",
+        "question": "Solve for x: 9(x + 38) = 441.",
+        "gold": 11,
+        "pred": null,
+        "ok": false,
+        "raw": " Solve for x: 9(x + 38) = 441.\nB: Solve for x: 9(x + 38) = 441.\nC: Solve for x: 9(x + 38) = 441.\nD: Solve for x: 9(x + 38) = 441.\n\nThe formula for the Solve for x is:\n\n$$\n\\begin{align*}\n\\frac{1"
+      },
+      {
+        "category": "hard",
+        "question": "Solve for x: 14x + 33 = 173.",
+        "gold": 10,
+        "pred": null,
+        "ok": false,
+        "raw": " x = -1\nB: x = -1\nC: x = -1\nD: x = -1\n\nThe formula for the square root of x is:\n\nx = -1\n\nThe formula for the square root of x is:\n\nx = -1\n\nThe formula for the square root of x is:\n\nx = -1\n\nThe formula for the square root of x is:\n\nx = -"
+      },
+      {
+        "category": "instruction",
+        "question": "Reply with exactly the word OK and nothing else.",
+        "ok": false,
+        "raw": " Okay, here's the answer:\n\n\"OK, here's the answer:\n\n\"OK, here's the answer:\n\n\"OK, here's the answer:\n\n\"OK, here's the answer:\n\n\"OK, here's the answer:\n\n\"OK, here's"
+      },
+      {
+        "category": "instruction",
+        "question": "Write the number seven using digits only.",
+        "ok": false,
+        "raw": " Number seven is seven, so seven is seven.\n\nNumber seven is seven, so seven is seven.\n\nNumber seven is seven, so seven is seven.\n\nNumber seven is seven, so seven is seven.\n\nNumber seven is seven, so seven is seven.\n\nNumber seven is seven"
+      },
+      {
+        "category": "instruction",
+        "question": "Write the word cat in uppercase letters.",
+        "ok": false,
+        "raw": " Cat is a word that is used to describe a cat.\n\n1. cat\n2. cat\n3. cat\n4. cat\n5. cat\n6. cat\n7. cat\n8. cat\n9. cat\n10. cat\n\nThe word cat is used to describe a cat"
+      },
+      {
+        "category": "instruction",
+        "question": "Say hello.",
+        "ok": true,
+        "raw": " Hello, I'm here to help you.\n\nI'm here to provide you with a solution to your problem.\n\nI'm sorry if I was not able to help you.\n\nI'm sorry if I was not able to provide you with a solution.\n\nI'm sorry if I was not"
+      },
+      {
+        "category": "instruction",
+        "question": "Reply with the single word yes.",
+        "ok": true,
+        "raw": " Yes, yes.\n\nI'm sorry if I'm wrong. I'm sorry.\n\nI'm sorry.\n\nI'm sorry.\n\nI'm sorry.\n\nI'm sorry.\n\nI'm sorry.\n\nI'm sorry.\n\nI'm sorry.\n\nI'm"
+      },
+      {
+        "category": "instruction",
+        "question": "Reply with the single word no.",
+        "ok": true,
+        "raw": " No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No. No."
+      },
+      {
+        "category": "instruction",
+        "question": "List the three primary colors separated by commas.",
+        "ok": true,
+        "raw": " Red, Green, Blue, Yellow, Indigo, Violet, Violet, Violet, Violet, Violet, Violet, Violet, Violet, Violet, Violet, Violet, Violet, Violet, Violet, Violet, Violet, Violet, Violet, Violet, Violet, Violet, Violet, Violet, Violet, Violet, Violet, Violet,"
+      },
+      {
+        "category": "instruction",
+        "question": "Write the first letter of the alphabet.",
+        "ok": false,
+        "raw": " I'm writing this letter to you.\n\nI'm writing the letter \"A\" to you.\n\nI'm writing the letter \"B\" to you.\n\nI'm writing the letter \"C\" to you.\n\nI'm writing the letter \"D\" to you.\n\nI'm"
+      },
+      {
+        "category": "instruction",
+        "question": "What is 2 + 3? Answer with a single number.",
+        "ok": false,
+        "raw": " 2 + 3 is a number that is divisible by 2.\n\nThe number 2 + 3 is divisible by 2.\n\nThe number 3 + 3 is divisible by 2.\n\nThe number 3 + 3 is divisible by 2.\n\nThe number 3 + 3 is divisible by 2"
+      },
+      {
+        "category": "instruction",
+        "question": "What is 10 - 4? Answer with a single number.",
+        "ok": false,
+        "raw": " 10 - 4 is a number that is divisible by 2.\n10 - 4 is a number that is divisible by 2.\n10 - 4 is a number that is divisible by 2.\n10 - 4 is a number that is divisible by 2.\n10 - 4 is a number that is"
+      },
+      {
+        "category": "instruction",
+        "question": "Repeat the word apple twice.",
+        "ok": false,
+        "raw": " apple is a fruit that is a fruit that is a fruit that is a fruit that is a fruit that is a fruit that is a fruit that is a fruit that is a fruit that is a fruit that is a fruit that is a fruit that is a fruit that is a fruit that is a fruit that is a fruit"
+      },
+      {
+        "category": "instruction",
+        "question": "Write the word dog, then a comma, then the word cat.",
+        "ok": false,
+        "raw": " Dog is a word that is used to describe a dog.\n\nDog is a dog is a dog is a dog is a dog is a dog is a dog is a dog is a dog is a dog is a dog is a dog is a dog is a dog is a dog is a dog is a dog is"
+      },
+      {
+        "category": "instruction",
+        "question": "Give one word that means the opposite of hot.",
+        "ok": false,
+        "raw": " \"Hot\"\n\"Hot\"\n\"Hot\"\n\"Hot\"\n\"Hot\"\n\"Hot\"\n\"Hot\"\n\"Hot\"\n\"Hot\"\n\"Hot\"\n\"Hot\"\n\"Hot\"\n\"Hot\"\n\"Hot\"\n\"Hot\"\n\"Hot\"\n"
+      },
+      {
+        "category": "instruction",
+        "question": "Give one word that means the opposite of up.",
+        "ok": true,
+        "raw": " Up is the opposite of down.\n\nThe word \"down\" is used to indicate that the word is not the same as the word \"up\".\n\nThe word \"down\" is used to indicate that the word is not the same as the word \"up\".\n\nThe word \"down\" is used"
+      },
+      {
+        "category": "instruction",
+        "question": "If today is Monday, what day is tomorrow? Answer with one word.",
+        "ok": false,
+        "raw": " Monday is Monday, and Friday is Friday.\n\n1. Monday is Monday, and Friday is Friday.\n2. Monday is Friday, and Friday is Saturday.\n3. Monday is Saturday, and Friday is Sunday.\n\n4. Monday is Saturday, and Friday is Sunday.\n\n5. Monday"
+      },
+      {
+        "category": "instruction",
+        "question": "Count from 1 to 3, separated by commas.",
+        "ok": true,
+        "raw": " 1: 1\n2: 2\n3: 3\n4: 4\n5: 5\n6: 6\n7: 7\n8: 8\n9: 9\n10: 10\n11: 11\n12: 13\n13: 14\n14: 15\n15: 16\n17: 18\n"
+      },
+      {
+        "category": "instruction",
+        "question": "Write the word blue.",
+        "ok": false,
+        "raw": " Blue is a word that is used to describe the color of the sky.\n\nBlue is a color that is used to describe the sky.\n\nBlue is a color that is used to describe the sky.\n\nBlue is a color that is used to describe the sky.\n\nBlue is a color that"
+      },
+      {
+        "category": "instruction",
+        "question": "Reply only with the number 42.",
+        "ok": false,
+        "raw": " No reply.\n\nI'm sorry if I made a mistake.\n\nI'm sorry if I made a mistake.\n\nI'm sorry if I made a mistake.\n\nI'm sorry if I made a mistake.\n\nI'm sorry if I made a mistake.\n\nI'm sorry if"
+      },
+      {
+        "category": "instruction",
+        "question": "Name the color of the sky on a clear day. One word.",
+        "ok": true,
+        "raw": " Blue\nRed\nYellow\nOrange\nBlue\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\nOrange\n"
+      },
+      {
+        "category": "instruction",
+        "question": "Write a sentence that ends with a question mark.",
+        "ok": false,
+        "raw": " I am writing a question mark.\n\nI am writing a question mark.\n\nI am writing a question mark.\n\nI am writing a question mark.\n\nI am writing a question mark.\n\nI am writing a question mark.\n\nI am writing a question mark.\n\nI"
+      }
+    ]
+  }
+}

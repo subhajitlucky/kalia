@@ -384,9 +384,13 @@ def main() -> None:
     eval_rows = [json.loads(x) for x in
                  (data_dir / "eval_prompts.jsonl").open()]
     val_rows = [json.loads(x) for x in (data_dir / "val.jsonl").open()]
-    context_rows = [r for r in val_rows
-                    if r["category"] == "closed_qa"
-                    and len(r["reference"].split()) <= 12][:40]
+    context_rows = [
+        {"id": row["key"][:16], "user": row["user"], "reference": row["assistant"]}
+        for row in val_rows
+        if row["category"] == "closed_qa" and 0 < len(row["assistant"].split()) <= 12
+    ][:40]
+    if not context_rows:
+        raise SystemExit("No short-reference closed QA rows in X65 validation data")
     print("eval", len(eval_rows), "context", len(context_rows), flush=True)
 
     device = torch.device("cuda")
@@ -423,9 +427,9 @@ def main() -> None:
         "C-7": chat["C-7_memory"] >= 0.50,
     }
     paired = {}
-    for key, detail in (("C-1", "eval"), ("C-4", "context")):
-        a = [int(r["format"]) for r in base["details"][detail]]
-        b = [int(r["ok"]) for r in chat["details"][detail]]
+    for key, detail, outcome in (("C-1", "eval", "format"), ("C-4", "context", "ok")):
+        a = [int(r[outcome]) for r in base["details"][detail]]
+        b = [int(r[outcome]) for r in chat["details"][detail]]
         diffs = [y - x for x, y in zip(a, b)]
         paired[key] = {
             "base": round(sum(a) / len(a), 4),

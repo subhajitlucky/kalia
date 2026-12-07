@@ -1,0 +1,74 @@
+[
+  {
+    "model": "base",
+    "prompt": "Q: Dev has 11 candies and gives away 6. How many remain?\nA:",
+    "steps": 32,
+    "argmax_matches": 32,
+    "max_logit_diff": 2.002716064453125e-05,
+    "checkpoint_sha256": "29f67da88e66157c1d6910741876e82a071391e22ec3f123d4a6a39b7091e6d3"
+  },
+  {
+    "model": "base",
+    "prompt": "User: Explain photosynthesis simply.\nAssistant:",
+    "steps": 32,
+    "argmax_matches": 32,
+    "max_logit_diff": 2.09808349609375e-05,
+    "checkpoint_sha256": "29f67da88e66157c1d6910741876e82a071391e22ec3f123d4a6a39b7091e6d3"
+  },
+  {
+    "model": "base",
+    "prompt": "User: My name is Alice.\nAssistant: Noted.\nUser: What is my name?\nAssistant:",
+    "steps": 32,
+    "argmax_matches": 32,
+    "max_logit_diff": 2.288818359375e-05,
+    "checkpoint_sha256": "29f67da88e66157c1d6910741876e82a071391e22ec3f123d4a6a39b7091e6d3"
+  },
+  {
+    "model": "n4",
+    "prompt": "Q: Dev has 11 candies and gives away 6. How many remain?\nA:",
+    "steps": 32,
+    "argmax_matches": 32,
+    "max_logit_diff": 3.528594970703125e-05,
+    "checkpoint_sha256": "b9f6dff3c3cbce534cfb54f8c3fc04b41aadd08914471d1841934f681a03ecf5"
+  },
+  {
+    "model": "n4",
+    "prompt": "User: Explain photosynthesis simply.\nAssistant:",
+    "steps": 32,
+    "argmax_matches": 32,
+    "max_logit_diff": 1.9073486328125e-05,
+    "checkpoint_sha256": "b9f6dff3c3cbce534cfb54f8c3fc04b41aadd08914471d1841934f681a03ecf5"
+  },
+  {
+    "model": "n4",
+    "prompt": "User: My name is Alice.\nAssistant: Noted.\nUser: What is my name?\nAssistant:",
+    "steps": 32,
+    "argmax_matches": 32,
+    "max_logit_diff": 2.384185791015625e-05,
+    "checkpoint_sha256": "b9f6dff3c3cbce534cfb54f8c3fc04b41aadd08914471d1841934f681a03ecf5"
+  },
+  {
+    "model": "chat",
+    "prompt": "Q: Dev has 11 candies and gives away 6. How many remain?\nA:",
+    "steps": 32,
+    "argmax_matches": 32,
+    "max_logit_diff": 3.0040740966796875e-05,
+    "checkpoint_sha256": "8fed0e66fbe2cf9fae57c8a31dffbbf65fdee498efcb44edea6b475b95c32f4c"
+  },
+  {
+    "model": "chat",
+    "prompt": "User: Explain photosynthesis simply.\nAssistant:",
+    "steps": 32,
+    "argmax_matches": 32,
+    "max_logit_diff": 2.193450927734375e-05,
+    "checkpoint_sha256": "8fed0e66fbe2cf9fae57c8a31dffbbf65fdee498efcb44edea6b475b95c32f4c"
+  },
+  {
+    "model": "chat",
+    "prompt": "User: My name is Alice.\nAssistant: Noted.\nUser: What is my name?\nAssistant:",
+    "steps": 32,
+    "argmax_matches": 32,
+    "max_logit_diff": 2.0742416381835938e-05,
+    "checkpoint_sha256": "8fed0e66fbe2cf9fae57c8a31dffbbf65fdee498efcb44edea6b475b95c32f4c"
+  }
+]

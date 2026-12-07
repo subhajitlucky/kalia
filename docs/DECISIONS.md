@@ -2043,3 +2043,22 @@ full run if the probe fails. v1 artifacts are archived under
 `kalia-n4-run/evals/invalid_v1_fp16/` and are not used in any gate. This is an
 inference-numerics change only; problems, prompts, parser, and gate bars are
 unchanged.
+
+## D121 — December 7 checkpoint evaluations and direct-edit screen
+
+N4's pinned checkpoint scored 597/600 basic and 8/400 hard versus 0/600 and
+0/400 for X64 in an FP32 T4 run. Basic formatting was 600/600. The registered
+numerics specify BF16 autocast, so this is a diagnostic result, not a frozen
+gate verdict. The general nine-task regression remains pending.
+
+The X65 chat eval improved instruction and QA point estimates over X64, but
+missed instruction, context and refusal bars. The run used FP32 rather than
+registered BF16 and the context cohort contained 29 rows. The paired C-4
+interval includes zero. Do not promote from this screen.
+
+A three-checkpoint, three-prompt, 32-step-per-prompt cache comparison on T4
+FP32 matched 288/288 next-token decisions; it does not establish all-prompt or
+BF16 equivalence. A small direct attention-weight edit screen failed to
+transfer N4's math accuracy to chat. It is exploratory and lacks fresh
+confirmation data. Raw reports, input hashes, scripts, and limitations are in
+`docs/results/2026-12-07-evaluations/`.

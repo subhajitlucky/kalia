@@ -1,0 +1,55 @@
+# N4, X65 and weight-edit evaluations, 2026-12-07
+
+The JSON files are unmodified Kaggle output, preserved here with the evaluation
+scripts used. The N4 manifest pins both checkpoints and input sets. The X65
+report records checkpoint hashes and the prompts and outputs. Kaggle runs:
+`subhajitlucky/kalia-n4-eval`, `kalia-chat-eval`,
+`kalia-kv-exact-checkpoint-check`, `kalia-direct-weight-edit`, and
+`kalia-parameter-audit`.
+
+## N4 direct evaluation
+
+The pinned N4 checkpoint scored 597/600 basic, 8/400 hard, and 600/600 and
+400/400 format checks. The pinned X64 base scored 0/600 and 0/400. Pairing by
+question, gold, and set was verified on all 1,000 records. The numerics probe
+passed 25/25. The run used Tesla T4 FP32, while the frozen amendment specifies
+FP32 weights with BF16 autocast. These are diagnostic results, not a registered
+BF16 gate verdict. The hard set is exploratory and 18 gold solutions exceed
+the 96-token generation limit. The nine-task N4 regression is pending.
+
+## X65 chat
+
+The chat arm scored C-1 1.00, C-2 0.30, C-3 0.40, C-4 7/29, C-5 0.05,
+C-6 1.00, C-7 0.90. C-2, C-4 and C-5 miss their frozen bars. Base and chat
+were evaluated with FP32 T4 rather than registered BF16. Context rows use
+validation `assistant` as the reference and `key[:16]` as id; 29 eligible
+rows were available. C-4 paired delta 0.1034 has bootstrap interval
+[-0.0690, 0.2759]. These are small, partly heuristic screens; the general
+regression and human review remain pending.
+
+## Cache and direct edit
+
+Across base, N4, and chat, three prompts per checkpoint and 32 teacher-forced
+greedy-prefix steps per prompt gave 288/288 next-token matches on T4 FP32.
+The maximum observed logit difference was 0.0000353. This does not establish
+agreement for all evaluation prompts, contexts, stop rules or BF16.
+
+The CPU FP32 direct-edit screen tested 20 basic, 20 hard and 20 instruction
+questions per arm. The unedited chat arm scored 0/20, 0/20, 6/20; the N4 arm
+20/20, 0/20, 1/20; the audit-guided attention edit 0/20, 0/20, 6/20; and the
+late-layer control 0/20, 0/20, 7/20. The small screen did not establish a
+transfer of math ability or a general improvement. These questions were already
+used in previous evaluations and are unsuitable as fresh confirmation data.
+
+The parameter scan counted 147,803,904 unique parameters and found zero
+nonfinite values across each of the three checkpoints. Statistics by tensor
+are in `parameter_audit.json`. Magnitude changes do not establish causality.
+
+## Hard-problem qualitative inspection
+
+Manual inspection of the first six hard failures found a skipped subtraction,
+addition used for rectangle area, an invented repeated-number calculation for
+an average, incorrect ratio division, a hallucinated speed for a time
+conversion, and a fabricated function behavior for a code problem. These are
+examples, not population-level estimates. Many outputs continue into new
+questions after the first answer; the recorded parser scores the first answer.

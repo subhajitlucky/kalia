@@ -1,0 +1,27 @@
+{
+  "accelerator": "Tesla T4",
+  "checkpoint_revisions": {
+    "base": "1248370c1c42fed1d62c676123cc81ac6ba1b114",
+    "n4": "8cb32b475159660e2cf317c1c9ea5965b66a0e71"
+  },
+  "checkpoints": {
+    "base": "29f67da88e66157c1d6910741876e82a071391e22ec3f123d4a6a39b7091e6d3",
+    "n4": "b9f6dff3c3cbce534cfb54f8c3fc04b41aadd08914471d1841934f681a03ecf5"
+  },
+  "eval_data": {
+    "v2/eval_problems.json": "768030bf2cde1f29242a1f531981c0661d4da143d64e4693372fec63c56adb6c",
+    "v4/hard_eval.json": "1e9a515617acbe62ef2ebf0a2765dd88e0719f6173c6f7fcc36e1e7b75fb056e"
+  },
+  "eval_data_revision": "cb1cc5fe25c2b1ce97f1cf683c7a9aae01ed1217",
+  "files": {
+    "N4_direct_base_results.json": "a55a3339dc66d18f0ed83fc5925338191b5f397e82bbe2114388fa1d7c894f99",
+    "N4_direct_n4_results.json": "eaf11f8837d283e98cbcf288ecad1204aa38678eec1a842ab8a576664e3d4642"
+  },
+  "inference": "fp32_weights+fp32_cuda",
+  "numerics_probe": {
+    "hits": 25,
+    "n": 25
+  },
+  "schema": 2,
+  "torch_version": "2.11.0+cu130"
+}
