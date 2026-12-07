@@ -2062,3 +2062,14 @@ BF16 equivalence. A small direct attention-weight edit screen failed to
 transfer N4's math accuracy to chat. It is exploratory and lacks fresh
 confirmation data. Raw reports, input hashes, scripts, and limitations are in
 `docs/results/2026-12-07-evaluations/`.
+
+## D122 — N4 attention-weight development screen is a null
+
+On 60 newly generated math development questions, unedited N4 and the two
+attention-weight edits each scored 0/60; each scored 1/20 instruction checks.
+The edit misses the pre-set +6/60 development screen. No confirmation run and
+no promotion. The 40 separate confirmation questions have different wording
+within the same four problem families. Exact overlap with previous direct eval
+questions was checked; training-corpus overlap was not. CPU FP32 raw outputs,
+script, data and limitations are in `docs/results/2026-12-07-evaluations/`.
+The nine-task general regression remains pending.

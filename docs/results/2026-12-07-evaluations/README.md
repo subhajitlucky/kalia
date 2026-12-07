@@ -69,3 +69,9 @@ at least 6 more correct of 60 than N4, no family losing more than 2/15, and no
 more than 2/20 loss on instruction checks. A passing edit remains a candidate
 requiring separate confirmation and general-capability regression. These small
 thresholds are exploratory and cannot establish statistical reliability.
+
+Result: the development screen completed on Kaggle CPU FP32. Unedited N4,
+the early-layer edit and late-layer control each scored 0/60 on the development
+math examples and 1/20 on instruction checks. The edit missed the pre-set
++6/60 screening bar. No confirmation run or promotion follows. The raw
+predictions are preserved in `n4_edit_development.json`.

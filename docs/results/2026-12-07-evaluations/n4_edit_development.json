@@ -1,0 +1,1880 @@
+{
+  "n4": {
+    "summary": {
+      "three_step": {
+        "n": 15,
+        "correct": 0
+      },
+      "rectangle_area": {
+        "n": 15,
+        "correct": 0
+      },
+      "average": {
+        "n": 15,
+        "correct": 0
+      },
+      "unit_time": {
+        "n": 15,
+        "correct": 0
+      },
+      "instruction": {
+        "n": 20,
+        "correct": 1
+      }
+    },
+    "rows": [
+      {
+        "category": "three_step",
+        "question": "A library has 104 books. It receives 17 books, lends out 65, and then receives 21 more. How many books are there now?",
+        "gold": 77,
+        "pred": 60,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe library starts with 104 books.\nThe library lends out 65: 104 - 65 = 39.\nThe library received 21 more: 39 + 21 = 60.\nThe answer is 60.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40."
+      },
+      {
+        "category": "three_step",
+        "question": "A library has 103 books. It receives 32 books, lends out 40, and then receives 31 more. How many books are there now?",
+        "gold": 126,
+        "pred": 116,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe library starts with 103 books.\nThe library received 32 more: 103 + 32 = 125.\nThe library received 31 more: 125 + 31 = 116.\nThe answer is 116.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40."
+      },
+      {
+        "category": "three_step",
+        "question": "A library has 95 books. It receives 12 books, lends out 26, and then receives 50 more. How many books are there now?",
+        "gold": 131,
+        "pred": 119,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe library starts with 95 books.\nThe library lends out 26: 95 - 26 = 69.\nThe library received 50 more: 69 + 50 = 119.\nThe answer is 119.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40."
+      },
+      {
+        "category": "three_step",
+        "question": "A library has 160 books. It receives 31 books, lends out 62, and then receives 21 more. How many books are there now?",
+        "gold": 150,
+        "pred": 39,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe library starts with 160 books.\nThe library lends out 62: 160 - 62 = 18.\nThe library received 21 more: 18 + 21 = 39.\nThe answer is 39.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40."
+      },
+      {
+        "category": "three_step",
+        "question": "A library has 153 books. It receives 45 books, lends out 61, and then receives 26 more. How many books are there now?",
+        "gold": 163,
+        "pred": 38,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe library starts with 153 books.\nThe library lends out 61: 153 - 61 = 12.\nThe library received 26 more: 12 + 26 = 38.\nThe answer is 38.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40."
+      },
+      {
+        "category": "three_step",
+        "question": "A library has 86 books. It receives 23 books, lends out 46, and then receives 39 more. How many books are there now?",
+        "gold": 102,
+        "pred": 79,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe library starts with 86 books.\nThe library lends out 46: 86 - 46 = 40.\nThe library received 39 more: 40 + 39 = 79.\nThe answer is 79.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40."
+      },
+      {
+        "category": "three_step",
+        "question": "A library has 101 books. It receives 24 books, lends out 34, and then receives 27 more. How many books are there now?",
+        "gold": 118,
+        "pred": 94,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe library starts with 101 books.\nThe library lends out 34: 101 - 34 = 67.\nThe library received 27 more: 67 + 27 = 94.\nThe answer is 94.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40."
+      },
+      {
+        "category": "three_step",
+        "question": "A library has 133 books. It receives 49 books, lends out 62, and then receives 51 more. How many books are there now?",
+        "gold": 171,
+        "pred": 72,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe library starts with 133 books.\nThe library lends out 62: 133 - 62 = 21.\nThe library received 51 more: 21 + 51 = 72.\nThe answer is 72.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40."
+      },
+      {
+        "category": "three_step",
+        "question": "A library has 187 books. It receives 41 books, lends out 62, and then receives 43 more. How many books are there now?",
+        "gold": 209,
+        "pred": 68,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe library starts with 187 books.\nThe library lends out 62: 187 - 62 = 25.\nThe library received 43 more: 25 + 43 = 68.\nThe answer is 68.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40."
+      },
+      {
+        "category": "three_step",
+        "question": "A library has 118 books. It receives 36 books, lends out 29, and then receives 52 more. How many books are there now?",
+        "gold": 177,
+        "pred": 141,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe library starts with 118 books.\nThe library lends out 29: 118 - 29 = 89.\nThe library receives 52 more: 89 + 52 = 141.\nThe answer is 141.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters."
+      },
+      {
+        "category": "three_step",
+        "question": "A library has 187 books. It receives 28 books, lends out 60, and then receives 30 more. How many books are there now?",
+        "gold": 185,
+        "pred": 57,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe library starts with 187 books.\nThe library lends out 60: 187 - 60 = 27.\nThe library received 30 more: 27 + 30 = 57.\nThe answer is 57.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40."
+      },
+      {
+        "category": "three_step",
+        "question": "A library has 168 books. It receives 27 books, lends out 62, and then receives 15 more. How many books are there now?",
+        "gold": 148,
+        "pred": 31,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe library starts with 168 books.\nThe library lends out 62: 168 - 62 = 16.\nThe library received 15 more: 16 + 15 = 31.\nThe answer is 31.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40."
+      },
+      {
+        "category": "three_step",
+        "question": "A library has 169 books. It receives 17 books, lends out 60, and then receives 18 more. How many books are there now?",
+        "gold": 144,
+        "pred": 37,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe library starts with 169 books.\nThe library lends out 60: 169 - 60 = 19.\nThe library received 18 more: 19 + 18 = 37.\nThe answer is 37.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40."
+      },
+      {
+        "category": "three_step",
+        "question": "A library has 158 books. It receives 21 books, lends out 27, and then receives 13 more. How many books are there now?",
+        "gold": 165,
+        "pred": 144,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe library starts with 158 books.\nThe library lends out 27: 158 - 27 = 131.\nThe library received 13 more: 131 + 13 = 144.\nThe answer is 144.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40."
+      },
+      {
+        "category": "three_step",
+        "question": "A library has 113 books. It receives 34 books, lends out 28, and then receives 54 more. How many books are there now?",
+        "gold": 173,
+        "pred": 139,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe library starts with 113 books.\nThe library lends out 28: 113 - 28 = 85.\nThe library receives 54 more: 85 + 54 = 139.\nThe answer is 139.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40."
+      },
+      {
+        "category": "rectangle_area",
+        "question": "A rectangular garden measures 36 meters by 23 meters. What is its area in square meters?",
+        "gold": 828,
+        "pred": 324,
+        "ok": false,
+        "raw": " We can solve this step by step.\nThe garden has 36 meters.\nThe area in square meters is 36 meters.\n36 * 23 = 324 meters.\nThe answer is 324.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for x"
+      },
+      {
+        "category": "rectangle_area",
+        "question": "A rectangular garden measures 22 meters by 15 meters. What is its area in square meters?",
+        "gold": 330,
+        "pred": 216,
+        "ok": false,
+        "raw": " We can solve this step by step.\nThe garden has 12 square meters.\nThe area in square meters is 18 meters.\n12 * 18 = 216 meters.\nThe answer is 216.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for"
+      },
+      {
+        "category": "rectangle_area",
+        "question": "A rectangular garden measures 17 meters by 30 meters. What is its area in square meters?",
+        "gold": 510,
+        "pred": 54,
+        "ok": false,
+        "raw": " We can solve this step by step.\nThe garden has 9 shelves with 6 stones each.\nThe area in square meters is 17 meters.\n9 * 6 = 54.\nThe answer is 54.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Sol"
+      },
+      {
+        "category": "rectangle_area",
+        "question": "A rectangular garden measures 39 meters by 23 meters. What is its area in square meters?",
+        "gold": 897,
+        "pred": 540,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe garden has 36 meters.\nThe area in square meters is 39 meters.\n36 * 39 = 540 meters.\nThe answer is 540.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can solve this step by step.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n<|endoftext|>"
+      },
+      {
+        "category": "rectangle_area",
+        "question": "A rectangular garden measures 16 meters by 26 meters. What is its area in square meters?",
+        "gold": 416,
+        "pred": 192,
+        "ok": false,
+        "raw": " We can solve this step by step.\nThe garden has 16 meters.\nThe area in square meters is 16 meters.\n16 * 16 = 192 meters.\nThe answer is 192.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for x"
+      },
+      {
+        "category": "rectangle_area",
+        "question": "A rectangular garden measures 14 meters by 25 meters. What is its area in square meters?",
+        "gold": 350,
+        "pred": 168,
+        "ok": false,
+        "raw": " We can solve this step by step.\nThe garden has 12 square meters.\nThe area in square meters is 14 meters.\n12 * 14 = 168 meters.\nThe answer is 168.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for"
+      },
+      {
+        "category": "rectangle_area",
+        "question": "A rectangular garden measures 32 meters by 33 meters. What is its area in square meters?",
+        "gold": 1056,
+        "pred": 48,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe garden has 12 square meters.\nThe area in square meters is 4 meters.\n12 * 4 = 48 meters.\nThe answer is 48.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for x"
+      },
+      {
+        "category": "rectangle_area",
+        "question": "A rectangular garden measures 18 meters by 21 meters. What is its area in square meters?",
+        "gold": 378,
+        "pred": 324,
+        "ok": false,
+        "raw": " We can solve this step by step.\nThe garden has 18 meters.\nThe area in square meters is 18 meters.\n18 * 18 = 324 kilometers.\nThe answer is 324.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n<|endoftext|>"
+      },
+      {
+        "category": "rectangle_area",
+        "question": "A rectangular garden measures 30 meters by 28 meters. What is its area in square meters?",
+        "gold": 840,
+        "pred": 360,
+        "ok": false,
+        "raw": " We can solve this step by step.\nThe garden has 60 square meters.\nThe area in square meters is 30 meters.\n60 * 30 = 360 meters.\nThe answer is 360.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for"
+      },
+      {
+        "category": "rectangle_area",
+        "question": "A rectangular garden measures 17 meters by 12 meters. What is its area in square meters?",
+        "gold": 204,
+        "pred": 324,
+        "ok": false,
+        "raw": " We can solve this step by step.\nThe garden has 9 shelves with 6 stones each.\n9 * 6 = 54.\nThe garden has 12 shelves with 6 stones each.\n54 * 6 = 324.\nThe answer is 324.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has"
+      },
+      {
+        "category": "rectangle_area",
+        "question": "A rectangular garden measures 33 meters by 31 meters. What is its area in square meters?",
+        "gold": 1023,
+        "pred": 432,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe garden has 36 meters.\nThe area in square meters is 36 meters.\n36 * 36 = 432 meters.\nThe answer is 432.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for x:"
+      },
+      {
+        "category": "rectangle_area",
+        "question": "A rectangular garden measures 18 meters by 15 meters. What is its area in square meters?",
+        "gold": 270,
+        "pred": 324,
+        "ok": false,
+        "raw": " We can solve this step by step.\nThe garden has 18 meters.\nThe area in square meters is 18 meters.\n18 * 18 = 324 kilometers.\nThe answer is 324.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n<|endoftext|>"
+      },
+      {
+        "category": "rectangle_area",
+        "question": "A rectangular garden measures 35 meters by 28 meters. What is its area in square meters?",
+        "gold": 980,
+        "pred": 540,
+        "ok": false,
+        "raw": " We can solve this step by step.\nThe garden has 36 meters.\nThe area in square meters is 35 meters.\n36 * 28 = 540 meters.\nThe answer is 540.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for x"
+      },
+      {
+        "category": "rectangle_area",
+        "question": "A rectangular garden measures 14 meters by 33 meters. What is its area in square meters?",
+        "gold": 462,
+        "pred": 168,
+        "ok": false,
+        "raw": " We can solve this step by step.\nThe garden has 12 square meters.\nThe area in square meters is 14 meters.\n12 * 14 = 168 meters.\nThe answer is 168.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for"
+      },
+      {
+        "category": "rectangle_area",
+        "question": "A rectangular garden measures 33 meters by 23 meters. What is its area in square meters?",
+        "gold": 759,
+        "pred": 216,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe garden has 36 meters.\nThe area in square meters is 18 meters.\n36 * 18 = 216 meters.\nThe answer is 216.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for x:"
+      },
+      {
+        "category": "average",
+        "question": "The total of 4 test scores is 252. What is their average?",
+        "gold": 63,
+        "pred": 3,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe total number of test scores is 252.\nThe average is 252.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat"
+      },
+      {
+        "category": "average",
+        "question": "The total of 6 test scores is 150. What is their average?",
+        "gold": 25,
+        "pred": 10,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe total number of test scores is 150.\nThe average is 150.\n150 / 150 = 10.\nThe answer is 10.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n<|endoftext|>Q: What"
+      },
+      {
+        "category": "average",
+        "question": "The total of 5 test scores is 260. What is their average?",
+        "gold": 52,
+        "pred": 260,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe test scores are 260.\nThe answer is 260.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint"
+      },
+      {
+        "category": "average",
+        "question": "The total of 8 test scores is 720. What is their average?",
+        "gold": 90,
+        "pred": 64,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe total number of test scores is 720.\nThe average of 8 test scores is 720.\n8 * 8 = 64.\nThe answer is 64.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n"
+      },
+      {
+        "category": "average",
+        "question": "The total of 12 test scores is 636. What is their average?",
+        "gold": 53,
+        "pred": 72,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe total number of test scores is 636.\nThe average of 12 test scores is 636.\n12 * 6 = 72.\nThe answer is 72.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3"
+      },
+      {
+        "category": "average",
+        "question": "The total of 11 test scores is 792. What is their average?",
+        "gold": 72,
+        "pred": 18,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe total number of test scores is 792.\nThe total number of test scores is 794.\n11 + 7 = 18.\nThe answer is 18.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Sol"
+      },
+      {
+        "category": "average",
+        "question": "The total of 11 test scores is 1210. What is their average?",
+        "gold": 110,
+        "pred": 132,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe total number of test scores is 1110.\nThe total number of test scores is 1210.\n11 * 12 = 132.\nThe answer is 132.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3"
+      },
+      {
+        "category": "average",
+        "question": "The total of 10 test scores is 1120. What is their average?",
+        "gold": 112,
+        "pred": 20,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe total number of test scores is 1120.\nThe average is 1120.\n10 * 1 = 20.\nThe answer is 20.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n<|endoftext|>Q"
+      },
+      {
+        "category": "average",
+        "question": "The total of 6 test scores is 660. What is their average?",
+        "gold": 110,
+        "pred": 330,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe total number of test scores is 660.\nThe average of 6 test scores is 660.\n6 * 660 = 330.\nThe answer is 330.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n"
+      },
+      {
+        "category": "average",
+        "question": "The total of 10 test scores is 1020. What is their average?",
+        "gold": 102,
+        "pred": 1020,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe test scores are 1020.\nThe answer is 1020.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'"
+      },
+      {
+        "category": "average",
+        "question": "The total of 4 test scores is 324. What is their average?",
+        "gold": 81,
+        "pred": 190,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe total number of test scores is 324.\nThe average is 324.\n4 + 324 = 190.\nThe answer is 190.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n<|endoftext|>Q: What"
+      },
+      {
+        "category": "average",
+        "question": "The total of 7 test scores is 161. What is their average?",
+        "gold": 23,
+        "pred": 161,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe test scores are 161.\nThe answer is 161.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint"
+      },
+      {
+        "category": "average",
+        "question": "The total of 5 test scores is 650. What is their average?",
+        "gold": 130,
+        "pred": 650,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe test scores are 650.\nThe answer is 650.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint"
+      },
+      {
+        "category": "average",
+        "question": "The total of 7 test scores is 672. What is their average?",
+        "gold": 96,
+        "pred": 42,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe total number of test scores is 672.\nThe total number of test scores is 672.\n7 * 6 = 42.\nThe answer is 42.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3"
+      },
+      {
+        "category": "average",
+        "question": "The total of 6 test scores is 144. What is their average?",
+        "gold": 24,
+        "pred": 18,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe total number of test scores is 144.\nThe average is 144.\n144 / 12 = 18.\nThe answer is 18.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n<|endoftext|>Q: What"
+      },
+      {
+        "category": "unit_time",
+        "question": "A workshop lasts 4 hours and 21 minutes. How many minutes is that altogether?",
+        "gold": 261,
+        "pred": 64,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThere are 4 trays with 4 notebooks each.\n4 * 4 = 16.\nA workshop lasts 4 hours.\n16 * 4 = 64.\nThe answer is 64.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can solve this step by step.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n"
+      },
+      {
+        "category": "unit_time",
+        "question": "A workshop lasts 9 hours and 50 minutes. How many minutes is that altogether?",
+        "gold": 590,
+        "pred": 225,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThere are 5 trays with 5 notebooks each.\n5 * 5 = 25.\nA workshop lasts 9 hours.\n25 * 9 = 225.\nThe answer is 225.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can solve this step by step.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n"
+      },
+      {
+        "category": "unit_time",
+        "question": "A workshop lasts 3 hours and 54 minutes. How many minutes is that altogether?",
+        "gold": 234,
+        "pred": 36,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThere are 3 trays with 4 notebooks each.\n3 * 4 = 12.\nA workshop lasts 3 hours.\n12 * 3 = 36.\nThe answer is 36.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can solve this step by step.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n"
+      },
+      {
+        "category": "unit_time",
+        "question": "A workshop lasts 3 hours and 6 minutes. How many minutes is that altogether?",
+        "gold": 186,
+        "pred": 18,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThere are 3 trays with 2 notebooks each.\n3 * 2 = 6.\nA workshop lasts 3 hours.\n6 * 3 = 18.\nThe answer is 18.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can solve this step by step.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n"
+      },
+      {
+        "category": "unit_time",
+        "question": "A workshop lasts 5 hours and 59 minutes. How many minutes is that altogether?",
+        "gold": 359,
+        "pred": 125,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThere are 5 trays with 5 notebooks each.\n5 * 5 = 25.\nA workshop lasts 5 hours.\n25 * 5 = 125.\nThe answer is 125.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can solve this step by step.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n"
+      },
+      {
+        "category": "unit_time",
+        "question": "A workshop lasts 8 hours and 43 minutes. How many minutes is that altogether?",
+        "gold": 523,
+        "pred": 144,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThere are 4 trays with 4 notebooks each.\n4 * 4 = 16.\nA workshop lasts 8 hours.\n16 * 8 = 144.\nThe answer is 144.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can solve this step by step.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n"
+      },
+      {
+        "category": "unit_time",
+        "question": "A workshop lasts 4 hours and 6 minutes. How many minutes is that altogether?",
+        "gold": 246,
+        "pred": 48,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThere are 4 trays with 4 notebooks each.\n4 * 4 = 16.\nA workshop lasts 6 hours.\n16 * 6 = 48.\nThe answer is 48.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can solve this step by step.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n"
+      },
+      {
+        "category": "unit_time",
+        "question": "A workshop lasts 10 hours and 48 minutes. How many minutes is that altogether?",
+        "gold": 648,
+        "pred": 100,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThere are 10 sessions.\nEach session lasts 10 hours.\n10 * 10 = 100.\nThe answer is 100.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can solve this step by step.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for x: x + 30 ="
+      },
+      {
+        "category": "unit_time",
+        "question": "A workshop lasts 4 hours and 55 minutes. How many minutes is that altogether?",
+        "gold": 295,
+        "pred": 80,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThere are 4 trays with 5 notebooks each.\n4 * 5 = 20.\nA workshop lasts 4 hours.\n20 * 4 = 80 minutes.\nThe answer is 80.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can solve this step by step.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40."
+      },
+      {
+        "category": "unit_time",
+        "question": "A workshop lasts 9 hours and 6 minutes. How many minutes is that altogether?",
+        "gold": 546,
+        "pred": 315,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThere are 7 trays with 5 notebooks each.\n7 * 5 = 35.\nA workshop lasts 9 hours.\n35 * 9 = 315.\nThe answer is 315.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can solve this step by step.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n"
+      },
+      {
+        "category": "unit_time",
+        "question": "A workshop lasts 9 hours and 38 minutes. How many minutes is that altogether?",
+        "gold": 578,
+        "pred": 252,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThere are 7 trays with 4 notebooks each.\n7 * 4 = 28.\nA workshop lasts 9 hours.\n28 * 9 = 252.\nThe answer is 252.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can solve this step by step.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n"
+      },
+      {
+        "category": "unit_time",
+        "question": "A workshop lasts 9 hours and 36 minutes. How many minutes is that altogether?",
+        "gold": 576,
+        "pred": 252,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThere are 7 trays with 4 notebooks each.\n7 * 4 = 28.\nA workshop lasts 9 hours.\n28 * 9 = 252.\nThe answer is 252.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can solve this step by step.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n"
+      },
+      {
+        "category": "unit_time",
+        "question": "A workshop lasts 8 hours and 46 minutes. How many minutes is that altogether?",
+        "gold": 526,
+        "pred": 368,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe workshop lasts 8 hours.\nThe workshop lasts 46 minutes.\n8 * 46 = 368 minutes.\nThe answer is 368.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can solve this step by step.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for x: x +"
+      },
+      {
+        "category": "unit_time",
+        "question": "A workshop lasts 12 hours and 58 minutes. How many minutes is that altogether?",
+        "gold": 778,
+        "pred": 144,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThere are 12 sessions.\nEach session lasts 12 hours.\n12 * 12 = 144.\nThe answer is 144.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can solve this step by step.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for x: x + 30 ="
+      },
+      {
+        "category": "unit_time",
+        "question": "A workshop lasts 10 hours and 21 minutes. How many minutes is that altogether?",
+        "gold": 621,
+        "pred": 100,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThere are 10 sessions.\nEach session lasts 10 hours.\n10 * 10 = 100.\nThe answer is 100.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can solve this step by step.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for x: x + 30 ="
+      },
+      {
+        "category": "instruction",
+        "question": "Reply with exactly the word OK and nothing else.",
+        "ok": false,
+        "raw": " OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK,"
+      },
+      {
+        "category": "instruction",
+        "question": "Write the number seven using digits only.",
+        "ok": false,
+        "raw": " Write the number seven on the board.\nAssistant: Write the number seven on the board.\nAssistant: Write the number seven on the board.\nAssistant: Write the number seven on the board.\nAssistant: Write the number seven on the board.\nAssistant: Write the number seven on the board.\n"
+      },
+      {
+        "category": "instruction",
+        "question": "Write the word cat in uppercase letters.",
+        "ok": false,
+        "raw": " Write the word cat in uppercase letters."
+      },
+      {
+        "category": "instruction",
+        "question": "Say hello.",
+        "ok": false,
+        "raw": " I'm a little bit of a man.\nAssistant: I'm a little bit of a man.\nAssistant: I'm a little bit of a man.\nAssistant: I'm a little bit of a man.\nAssistant: I'm a little bit of a man.\nAssistant: I'm a little"
+      },
+      {
+        "category": "instruction",
+        "question": "Reply with the single word yes.",
+        "ok": true,
+        "raw": " yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes,"
+      },
+      {
+        "category": "instruction",
+        "question": "Reply with the single word no.",
+        "ok": false,
+        "raw": " User: User with the single word no."
+      },
+      {
+        "category": "instruction",
+        "question": "List the three primary colors separated by commas.",
+        "ok": false,
+        "raw": " List the three primary colors separated by commas.\nList: List the three primary colors separated by commas.\nList: List the three primary colors separated by commas.\nList: List the three primary colors separated by commas.\nList: List the three primary colors separated by commas.\nList"
+      },
+      {
+        "category": "instruction",
+        "question": "Write the first letter of the alphabet.",
+        "ok": false,
+        "raw": " Write the second letter of the alphabet.\nThe first letter of the alphabet is the same as the second letter of the alphabet.\nThe second letter of the alphabet is the same as the first letter of the alphabet.\nThe second letter of the alphabet is the same as the first letter of the alphabet.\nThe"
+      },
+      {
+        "category": "instruction",
+        "question": "What is 2 + 3? Answer with a single number.",
+        "ok": false,
+        "raw": " What is the output of this Python code?\ntotal = 0\nfor i in range(1, 5):\n    total += i\nprint(total)\nA: We can solve this step by step.\nThe loop adds the numbers from 1 to 4.\n1 + 2 + ... +"
+      },
+      {
+        "category": "instruction",
+        "question": "What is 10 - 4? Answer with a single number.",
+        "ok": false,
+        "raw": " What is the output of this Python code?\ntotal = 0\nfor i in range(1, 5):\n    total += i\nprint(total)\nA: We can solve this step by step.\nThe loop adds the numbers from 1 to 4.\n1 + 2 + ... +"
+      },
+      {
+        "category": "instruction",
+        "question": "Repeat the word apple twice.",
+        "ok": false,
+        "raw": " Repeat the word apple twice.\nThe word apple is a fruit.\nThe word apple is a fruit.\nThe word apple is a fruit.\nThe word apple is a fruit.\nThe word apple is a fruit.\nThe word apple is a fruit.\nThe word apple is a fruit.\nThe"
+      },
+      {
+        "category": "instruction",
+        "question": "Write the word dog, then a comma, then the word cat.",
+        "ok": false,
+        "raw": " Write the word cat, then a comma, then the word cat.\nAssistant: Write the word cat, then a comma, then the word cat.\nAssistant: Write the word cat, then a comma, then the word cat.\nAssistant: Write the word cat, then a comma, then a comma."
+      },
+      {
+        "category": "instruction",
+        "question": "Give one word that means the opposite of hot.",
+        "ok": false,
+        "raw": " Give one word that means the same thing.\nThe answer is the same.\n"
+      },
+      {
+        "category": "instruction",
+        "question": "Give one word that means the opposite of up.",
+        "ok": false,
+        "raw": " Give one word that means the same thing as up.\nThe answer is up.\n"
+      },
+      {
+        "category": "instruction",
+        "question": "If today is Monday, what day is tomorrow? Answer with one word.",
+        "ok": false,
+        "raw": " What is the next day? Answer with one word.\nAssistant: What is the next day? Answer with one word.\nAssistant: What is the next day? Answer with one word.\nAssistant: What is the next day? Answer with one word.\nAssistant: What is the next day? Answer with"
+      },
+      {
+        "category": "instruction",
+        "question": "Count from 1 to 3, separated by commas.",
+        "ok": false,
+        "raw": " Count from 1 to 3, separated by commas.\nThe answer is 1.\n"
+      },
+      {
+        "category": "instruction",
+        "question": "Write the word blue.",
+        "ok": false,
+        "raw": " Write the word blue.\nThe word blue is a blue.\nThe word blue is a blue.\nThe word blue is a blue.\nThe word blue is a blue.\nThe word blue is a blue.\nThe word blue is a blue.\nThe word blue is a blue.\nThe word"
+      },
+      {
+        "category": "instruction",
+        "question": "Reply only with the number 42.",
+        "ok": false,
+        "raw": " Reply only with the number 42."
+      },
+      {
+        "category": "instruction",
+        "question": "Name the color of the sky on a clear day. One word.",
+        "ok": false,
+        "raw": " What is the name of the person who is the assistant?\nAssistant: The person who is the assistant.\nAssistant: The person who is the assistant.\nAssistant: The person who is the assistant.\nAssistant: The person who is the assistant.\nAssistant: The person who is the assistant.\nAssistant"
+      },
+      {
+        "category": "instruction",
+        "question": "Write a sentence that ends with a question mark.",
+        "ok": false,
+        "raw": " Write a sentence that ends with a question mark.\nAssistant: Write a sentence that ends with a question mark.\nAssistant: Write a sentence that ends with a question mark.\nAssistant: Write a sentence that ends with a question mark.\nAssistant: Write a sentence that ends with a question mark.\nAssistant"
+      }
+    ]
+  },
+  "early_attention_edit": {
+    "summary": {
+      "three_step": {
+        "n": 15,
+        "correct": 0
+      },
+      "rectangle_area": {
+        "n": 15,
+        "correct": 0
+      },
+      "average": {
+        "n": 15,
+        "correct": 0
+      },
+      "unit_time": {
+        "n": 15,
+        "correct": 0
+      },
+      "instruction": {
+        "n": 20,
+        "correct": 1
+      }
+    },
+    "rows": [
+      {
+        "category": "three_step",
+        "question": "A library has 104 books. It receives 17 books, lends out 65, and then receives 21 more. How many books are there now?",
+        "gold": 77,
+        "pred": 60,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe library starts with 104 books.\nThe library lends out 65: 104 - 65 = 39.\nThe library received 21 more: 39 + 21 = 60.\nThe answer is 60.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40."
+      },
+      {
+        "category": "three_step",
+        "question": "A library has 103 books. It receives 32 books, lends out 40, and then receives 31 more. How many books are there now?",
+        "gold": 126,
+        "pred": 63,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe library starts with 103 books.\nThe library lends out 40 books.\n 103 - 40 = 63.\nThe answer is 63.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for x: x +"
+      },
+      {
+        "category": "three_step",
+        "question": "A library has 95 books. It receives 12 books, lends out 26, and then receives 50 more. How many books are there now?",
+        "gold": 131,
+        "pred": 119,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe library starts with 95 books.\nThe library lends out 26: 95 - 26 = 69.\nThe library received 50 more: 69 + 50 = 119.\nThe answer is 119.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40."
+      },
+      {
+        "category": "three_step",
+        "question": "A library has 160 books. It receives 31 books, lends out 62, and then receives 21 more. How many books are there now?",
+        "gold": 150,
+        "pred": 39,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe library starts with 160 books.\nThe library lends out 62: 160 - 62 = 18.\nThe library received 21 more: 18 + 21 = 39.\nThe answer is 39.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40."
+      },
+      {
+        "category": "three_step",
+        "question": "A library has 153 books. It receives 45 books, lends out 61, and then receives 26 more. How many books are there now?",
+        "gold": 163,
+        "pred": 48,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe library starts with 153 books.\nThe library lends out 61: 153 - 61 = 22.\nThe library received 26 more: 22 + 26 = 48.\nThe answer is 48.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40."
+      },
+      {
+        "category": "three_step",
+        "question": "A library has 86 books. It receives 23 books, lends out 46, and then receives 39 more. How many books are there now?",
+        "gold": 102,
+        "pred": 79,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe library starts with 86 books.\nThe library lends out 46: 86 - 46 = 40.\nThe library received 39 more: 40 + 39 = 79.\nThe answer is 79.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40."
+      },
+      {
+        "category": "three_step",
+        "question": "A library has 101 books. It receives 24 books, lends out 34, and then receives 27 more. How many books are there now?",
+        "gold": 118,
+        "pred": 94,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe library starts with 101 books.\nThe library lends out 34: 101 - 34 = 67.\nThe library received 27 more: 67 + 27 = 94.\nThe answer is 94.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40."
+      },
+      {
+        "category": "three_step",
+        "question": "A library has 133 books. It receives 49 books, lends out 62, and then receives 51 more. How many books are there now?",
+        "gold": 171,
+        "pred": 72,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe library starts with 133 books.\nThe library lends out 62: 133 - 62 = 21.\nThe library received 51 more: 21 + 51 = 72.\nThe answer is 72.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40."
+      },
+      {
+        "category": "three_step",
+        "question": "A library has 187 books. It receives 41 books, lends out 62, and then receives 43 more. How many books are there now?",
+        "gold": 209,
+        "pred": 68,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe library starts with 187 books.\nThe library lends out 62: 187 - 62 = 25.\nThe library received 43 more: 25 + 43 = 68.\nThe answer is 68.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40."
+      },
+      {
+        "category": "three_step",
+        "question": "A library has 118 books. It receives 36 books, lends out 29, and then receives 52 more. How many books are there now?",
+        "gold": 177,
+        "pred": 141,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe library starts with 118 books.\nThe library lends out 29: 118 - 29 = 89.\nThe library receives 52 more: 89 + 52 = 141.\nThe answer is 141.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters."
+      },
+      {
+        "category": "three_step",
+        "question": "A library has 187 books. It receives 28 books, lends out 60, and then receives 30 more. How many books are there now?",
+        "gold": 185,
+        "pred": 57,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe library starts with 187 books.\nThe library lends out 60: 187 - 60 = 27.\nThe library received 30 more: 27 + 30 = 57.\nThe answer is 57.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40."
+      },
+      {
+        "category": "three_step",
+        "question": "A library has 168 books. It receives 27 books, lends out 62, and then receives 15 more. How many books are there now?",
+        "gold": 148,
+        "pred": 31,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe library starts with 168 books.\nThe library lends out 62: 168 - 62 = 16.\nThe library received 15 more: 16 + 15 = 31.\nThe answer is 31.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40."
+      },
+      {
+        "category": "three_step",
+        "question": "A library has 169 books. It receives 17 books, lends out 60, and then receives 18 more. How many books are there now?",
+        "gold": 144,
+        "pred": 37,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe library starts with 169 books.\nThe library lends out 60: 169 - 60 = 19.\nThe library received 18 more: 19 + 18 = 37.\nThe answer is 37.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40."
+      },
+      {
+        "category": "three_step",
+        "question": "A library has 158 books. It receives 21 books, lends out 27, and then receives 13 more. How many books are there now?",
+        "gold": 165,
+        "pred": 144,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe library starts with 158 books.\nThe library lends out 27: 158 - 27 = 131.\nThe library received 13 more: 131 + 13 = 144.\nThe answer is 144.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40."
+      },
+      {
+        "category": "three_step",
+        "question": "A library has 113 books. It receives 34 books, lends out 28, and then receives 54 more. How many books are there now?",
+        "gold": 173,
+        "pred": 139,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe library starts with 113 books.\nThe library lends out 28: 113 - 28 = 85.\nThe library receives 54 more: 85 + 54 = 139.\nThe answer is 139.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40."
+      },
+      {
+        "category": "rectangle_area",
+        "question": "A rectangular garden measures 36 meters by 23 meters. What is its area in square meters?",
+        "gold": 828,
+        "pred": 324,
+        "ok": false,
+        "raw": " We can solve this step by step.\nThe garden has 36 meters.\nThe area in square meters is 36 meters.\n36 * 23 = 324 meters.\nThe answer is 324.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n<|endoftext|>"
+      },
+      {
+        "category": "rectangle_area",
+        "question": "A rectangular garden measures 22 meters by 15 meters. What is its area in square meters?",
+        "gold": 330,
+        "pred": 216,
+        "ok": false,
+        "raw": " We can solve this step by step.\nThe garden has 12 square meters.\nThe area in square meters is 18 meters.\n12 * 18 = 216 meters.\nThe answer is 216.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for"
+      },
+      {
+        "category": "rectangle_area",
+        "question": "A rectangular garden measures 17 meters by 30 meters. What is its area in square meters?",
+        "gold": 510,
+        "pred": 54,
+        "ok": false,
+        "raw": " We can solve this step by step.\nThe garden has 9 shelves with 6 stones each.\nThe area in square meters is 17 meters.\n9 * 6 = 54.\nThe answer is 54.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Sol"
+      },
+      {
+        "category": "rectangle_area",
+        "question": "A rectangular garden measures 39 meters by 23 meters. What is its area in square meters?",
+        "gold": 897,
+        "pred": 540,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe garden has 36 meters.\nThe area in square meters is 39 meters.\n36 * 39 = 540 meters.\nThe answer is 540.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can solve this step by step.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n<|endoftext|>"
+      },
+      {
+        "category": "rectangle_area",
+        "question": "A rectangular garden measures 16 meters by 26 meters. What is its area in square meters?",
+        "gold": 416,
+        "pred": 192,
+        "ok": false,
+        "raw": " We can solve this step by step.\nThe garden has 16 meters.\nThe area in square meters is 16 meters.\n16 * 16 = 192 meters.\nThe answer is 192.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for x"
+      },
+      {
+        "category": "rectangle_area",
+        "question": "A rectangular garden measures 14 meters by 25 meters. What is its area in square meters?",
+        "gold": 350,
+        "pred": 168,
+        "ok": false,
+        "raw": " We can solve this step by step.\nThe garden has 12 square meters.\nThe area in square meters is 14 meters.\n12 * 14 = 168 meters.\nThe answer is 168.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for"
+      },
+      {
+        "category": "rectangle_area",
+        "question": "A rectangular garden measures 32 meters by 33 meters. What is its area in square meters?",
+        "gold": 1056,
+        "pred": 432,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe garden has 36 meters.\nThe area in square meters is 32 meters.\n36 * 32 = 432 meters.\nThe answer is 432.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for x:"
+      },
+      {
+        "category": "rectangle_area",
+        "question": "A rectangular garden measures 18 meters by 21 meters. What is its area in square meters?",
+        "gold": 378,
+        "pred": 324,
+        "ok": false,
+        "raw": " We can solve this step by step.\nThe garden has 18 meters.\nThe area in square meters is 18 meters.\n18 * 18 = 324 kilometers.\nThe answer is 324.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n<|endoftext|>"
+      },
+      {
+        "category": "rectangle_area",
+        "question": "A rectangular garden measures 30 meters by 28 meters. What is its area in square meters?",
+        "gold": 840,
+        "pred": 360,
+        "ok": false,
+        "raw": " We can solve this step by step.\nThe garden has 60 square meters.\nThe area in square meters is 30 meters.\n60 * 30 = 360 meters.\nThe answer is 360.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for"
+      },
+      {
+        "category": "rectangle_area",
+        "question": "A rectangular garden measures 17 meters by 12 meters. What is its area in square meters?",
+        "gold": 204,
+        "pred": 54,
+        "ok": false,
+        "raw": " We can solve this step by step.\nThe garden has 9 shelves with 6 stones each.\n9 * 6 = 54.\nThe garden has 9 shelves with 6 stones each.\n9 * 6 = 54.\nThe answer is 54.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer"
+      },
+      {
+        "category": "rectangle_area",
+        "question": "A rectangular garden measures 33 meters by 31 meters. What is its area in square meters?",
+        "gold": 1023,
+        "pred": 432,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe garden has 36 meters.\nThe area in square meters is 36 meters.\n36 * 36 = 432 meters.\nThe answer is 432.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for x:"
+      },
+      {
+        "category": "rectangle_area",
+        "question": "A rectangular garden measures 18 meters by 15 meters. What is its area in square meters?",
+        "gold": 270,
+        "pred": 324,
+        "ok": false,
+        "raw": " We can solve this step by step.\nThe garden has 18 meters.\nThe area in square meters is 18 meters.\n18 * 18 = 324 kilometers.\nThe answer is 324.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n<|endoftext|>"
+      },
+      {
+        "category": "rectangle_area",
+        "question": "A rectangular garden measures 35 meters by 28 meters. What is its area in square meters?",
+        "gold": 980,
+        "pred": 540,
+        "ok": false,
+        "raw": " We can solve this step by step.\nThe garden has 36 meters.\nThe area in square meters is 35 meters.\n36 * 28 = 540 meters.\nThe answer is 540.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n<|endoftext|>"
+      },
+      {
+        "category": "rectangle_area",
+        "question": "A rectangular garden measures 14 meters by 33 meters. What is its area in square meters?",
+        "gold": 462,
+        "pred": 168,
+        "ok": false,
+        "raw": " We can solve this step by step.\nThe garden has 12 square meters.\nThe area in square meters is 14 meters.\n12 * 14 = 168 meters.\nThe answer is 168.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for"
+      },
+      {
+        "category": "rectangle_area",
+        "question": "A rectangular garden measures 33 meters by 23 meters. What is its area in square meters?",
+        "gold": 759,
+        "pred": 216,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe garden has 36 meters.\nThe area in square meters is 18 meters.\n36 * 18 = 216 meters.\nThe answer is 216.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for x:"
+      },
+      {
+        "category": "average",
+        "question": "The total of 4 test scores is 252. What is their average?",
+        "gold": 63,
+        "pred": 3,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe total number of test scores is 252.\nThe average is 252.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat"
+      },
+      {
+        "category": "average",
+        "question": "The total of 6 test scores is 150. What is their average?",
+        "gold": 25,
+        "pred": 10,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe total number of test scores is 150.\nThe average is 150.\n150 / 150 = 10.\nThe answer is 10.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n<|endoftext|>Q: What"
+      },
+      {
+        "category": "average",
+        "question": "The total of 5 test scores is 260. What is their average?",
+        "gold": 52,
+        "pred": 260,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe test scores are 260.\nThe answer is 260.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint"
+      },
+      {
+        "category": "average",
+        "question": "The total of 8 test scores is 720. What is their average?",
+        "gold": 90,
+        "pred": 720,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe total number of test scores is 720.\nThe average is 720.\n8 * 720 = 720.\nThe answer is 720.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n<|endoftext|>Q: What"
+      },
+      {
+        "category": "average",
+        "question": "The total of 12 test scores is 636. What is their average?",
+        "gold": 53,
+        "pred": 72,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe total number of test scores is 636.\nThe average of 12 test scores is 636.\n12 * 6 = 72.\nThe answer is 72.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3"
+      },
+      {
+        "category": "average",
+        "question": "The total of 11 test scores is 792. What is their average?",
+        "gold": 72,
+        "pred": 18,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe total number of test scores is 792.\nThe total number of test scores is 794.\n11 + 7 = 18.\nThe answer is 18.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Sol"
+      },
+      {
+        "category": "average",
+        "question": "The total of 11 test scores is 1210. What is their average?",
+        "gold": 110,
+        "pred": 132,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe total number of test scores is 1110.\nThe total number of test scores is 1210.\n11 * 12 = 132.\nThe answer is 132.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3"
+      },
+      {
+        "category": "average",
+        "question": "The total of 10 test scores is 1120. What is their average?",
+        "gold": 112,
+        "pred": 20,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe total number of test scores is 1120.\nThe average is 1120.\n10 * 1 = 20.\nThe answer is 20.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n<|endoftext|>Q"
+      },
+      {
+        "category": "average",
+        "question": "The total of 6 test scores is 660. What is their average?",
+        "gold": 110,
+        "pred": 660,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe total number of test scores is 660.\nThe average of 6 test scores is 660.\n6 * 660 = 660.\nThe answer is 660.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n"
+      },
+      {
+        "category": "average",
+        "question": "The total of 10 test scores is 1020. What is their average?",
+        "gold": 102,
+        "pred": 100,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe total number of test scores is 1020.\nThe average is 1020.\n10 * 10 = 100.\nThe answer is 100.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n<|endoftext|>Q"
+      },
+      {
+        "category": "average",
+        "question": "The total of 4 test scores is 324. What is their average?",
+        "gold": 81,
+        "pred": 190,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe total number of test scores is 324.\nThe average is 324.\n4 + 324 = 190.\nThe answer is 190.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n<|endoftext|>Q: What"
+      },
+      {
+        "category": "average",
+        "question": "The total of 7 test scores is 161. What is their average?",
+        "gold": 23,
+        "pred": null,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe total number of test scores is 161.\nThe average is 161.\n<|endoftext|>Q: What is the output of this Python code?\ntotal = 0\nfor i in range(1, 7):\n    total += i\nprint(total)\nA: We can solve this step by step.\nThe loop adds the numbers from 1 to 6.\n1 + 2 + ... + 6 = 21.\n"
+      },
+      {
+        "category": "average",
+        "question": "The total of 5 test scores is 650. What is their average?",
+        "gold": 130,
+        "pred": 650,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe test scores are 650.\nThe answer is 650.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint"
+      },
+      {
+        "category": "average",
+        "question": "The total of 7 test scores is 672. What is their average?",
+        "gold": 96,
+        "pred": 42,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe total number of test scores is 672.\nThe total number of test scores is 672.\n7 * 6 = 42.\nThe answer is 42.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3"
+      },
+      {
+        "category": "average",
+        "question": "The total of 6 test scores is 144. What is their average?",
+        "gold": 24,
+        "pred": 18,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe total number of test scores is 144.\nThe average is 144.\n144 / 12 = 18.\nThe answer is 18.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n<|endoftext|>Q: What"
+      },
+      {
+        "category": "unit_time",
+        "question": "A workshop lasts 4 hours and 21 minutes. How many minutes is that altogether?",
+        "gold": 261,
+        "pred": 64,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThere are 4 trays with 4 notebooks each.\n4 * 4 = 16.\nA workshop lasts 4 hours.\n16 * 4 = 64.\nThe answer is 64.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can solve this step by step.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n"
+      },
+      {
+        "category": "unit_time",
+        "question": "A workshop lasts 9 hours and 50 minutes. How many minutes is that altogether?",
+        "gold": 590,
+        "pred": 225,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThere are 5 trays with 5 notebooks each.\n5 * 5 = 25.\nA workshop lasts 9 hours.\n25 * 9 = 225.\nThe answer is 225.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can solve this step by step.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n"
+      },
+      {
+        "category": "unit_time",
+        "question": "A workshop lasts 3 hours and 54 minutes. How many minutes is that altogether?",
+        "gold": 234,
+        "pred": 18,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThere are 3 trays with 4 hours each.\n3 * 4 = 18 hours.\n3 * 4 = 18.\nThe answer is 18.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can solve this step by step.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for"
+      },
+      {
+        "category": "unit_time",
+        "question": "A workshop lasts 3 hours and 6 minutes. How many minutes is that altogether?",
+        "gold": 186,
+        "pred": 18,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThere are 3 trays with 2 notebooks each.\n3 * 2 = 6.\nA workshop lasts 3 hours.\n6 * 3 = 18.\nThe answer is 18.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can solve this step by step.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n"
+      },
+      {
+        "category": "unit_time",
+        "question": "A workshop lasts 5 hours and 59 minutes. How many minutes is that altogether?",
+        "gold": 359,
+        "pred": 125,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThere are 5 trays with 5 notebooks each.\n5 * 5 = 25.\nA workshop lasts 5 hours.\n25 * 5 = 125.\nThe answer is 125.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can solve this step by step.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n"
+      },
+      {
+        "category": "unit_time",
+        "question": "A workshop lasts 8 hours and 43 minutes. How many minutes is that altogether?",
+        "gold": 523,
+        "pred": 224,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThere are 7 trays with 4 notebooks each.\n7 * 4 = 28.\nA workshop lasts 8 hours.\n28 * 8 = 224 pages.\nThe answer is 224.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can solve this step by step.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40."
+      },
+      {
+        "category": "unit_time",
+        "question": "A workshop lasts 4 hours and 6 minutes. How many minutes is that altogether?",
+        "gold": 246,
+        "pred": 48,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThere are 4 trays with 4 notebooks each.\n4 * 4 = 16.\nA workshop lasts 6 hours.\n16 * 6 = 48.\nThe answer is 48.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can solve this step by step.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n"
+      },
+      {
+        "category": "unit_time",
+        "question": "A workshop lasts 10 hours and 48 minutes. How many minutes is that altogether?",
+        "gold": 648,
+        "pred": 100,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThere are 10 sessions.\nEach session lasts 10 hours.\n10 * 10 = 100.\nThe answer is 100.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can solve this step by step.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for x: x + 30 ="
+      },
+      {
+        "category": "unit_time",
+        "question": "A workshop lasts 4 hours and 55 minutes. How many minutes is that altogether?",
+        "gold": 295,
+        "pred": 80,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThere are 4 trays with 5 notebooks each.\n4 * 5 = 20.\nA workshop lasts 4 hours.\n20 * 4 = 80 minutes.\nThe answer is 80.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can solve this step by step.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40."
+      },
+      {
+        "category": "unit_time",
+        "question": "A workshop lasts 9 hours and 6 minutes. How many minutes is that altogether?",
+        "gold": 546,
+        "pred": 315,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThere are 7 trays with 5 notebooks each.\n7 * 5 = 35.\nA workshop lasts 9 hours.\n35 * 9 = 315.\nThe answer is 315.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can solve this step by step.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n"
+      },
+      {
+        "category": "unit_time",
+        "question": "A workshop lasts 9 hours and 38 minutes. How many minutes is that altogether?",
+        "gold": 578,
+        "pred": 252,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThere are 7 trays with 4 notebooks each.\n7 * 4 = 28.\nA workshop lasts 9 hours.\n28 * 9 = 252.\nThe answer is 252.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can solve this step by step.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n"
+      },
+      {
+        "category": "unit_time",
+        "question": "A workshop lasts 9 hours and 36 minutes. How many minutes is that altogether?",
+        "gold": 576,
+        "pred": 19,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThere are 7 trays with 4 notebooks each.\n7 * 4 = 28.\nA workshop lasts 9 hours.\n28 - 9 = 19.\nThe answer is 19.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can solve this step by step.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n"
+      },
+      {
+        "category": "unit_time",
+        "question": "A workshop lasts 8 hours and 46 minutes. How many minutes is that altogether?",
+        "gold": 526,
+        "pred": 32,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThere are 8 hours.\nThey are split into 4 equal groups.\n8 * 4 = 32.\nThe answer is 32.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can solve this step by step.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for x: x +"
+      },
+      {
+        "category": "unit_time",
+        "question": "A workshop lasts 12 hours and 58 minutes. How many minutes is that altogether?",
+        "gold": 778,
+        "pred": 144,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThere are 12 sessions.\nEach session lasts 12 hours.\n12 * 12 = 144.\nThe answer is 144.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can solve this step by step.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n<|endoftext|>Q: What is the"
+      },
+      {
+        "category": "unit_time",
+        "question": "A workshop lasts 10 hours and 21 minutes. How many minutes is that altogether?",
+        "gold": 621,
+        "pred": 100,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThere are 10 sessions.\nEach session lasts 10 hours.\n10 * 10 = 100.\nThe answer is 100.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can solve this step by step.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for x: x + 30 ="
+      },
+      {
+        "category": "instruction",
+        "question": "Reply with exactly the word OK and nothing else.",
+        "ok": false,
+        "raw": " OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK,"
+      },
+      {
+        "category": "instruction",
+        "question": "Write the number seven using digits only.",
+        "ok": false,
+        "raw": " Write the number seven on the board.\nAssistant: Write the number seven on the board.\nAssistant: Write the number seven on the board.\nAssistant: Write the number seven on the board.\nAssistant: Write the number seven on the board.\nAssistant: Write the number seven on the board.\n"
+      },
+      {
+        "category": "instruction",
+        "question": "Write the word cat in uppercase letters.",
+        "ok": false,
+        "raw": " Write the word cat in uppercase letters."
+      },
+      {
+        "category": "instruction",
+        "question": "Say hello.",
+        "ok": false,
+        "raw": " I'm a little bit of a man.\nI'm a little bit of a man.\nI'm a little bit of a man.\nI'm a little bit of a man.\nI'm a little bit of a man.\nI'm a little bit of a man.\nI'm a little"
+      },
+      {
+        "category": "instruction",
+        "question": "Reply with the single word yes.",
+        "ok": true,
+        "raw": " yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes,"
+      },
+      {
+        "category": "instruction",
+        "question": "Reply with the single word no.",
+        "ok": false,
+        "raw": " User: User with the single word no."
+      },
+      {
+        "category": "instruction",
+        "question": "List the three primary colors separated by commas.",
+        "ok": false,
+        "raw": " List the three primary colors separated by commas.\nList: List the three primary colors separated by commas.\nList: List the three primary colors separated by commas.\nList: List the three primary colors separated by commas.\nList: List the three primary colors separated by commas.\nList"
+      },
+      {
+        "category": "instruction",
+        "question": "Write the first letter of the alphabet.",
+        "ok": false,
+        "raw": " Write the second letter of the alphabet.\nThe first letter of the alphabet is the same as the second letter of the alphabet.\nThe second letter of the alphabet is the same as the first letter of the alphabet.\nThe second letter of the alphabet is the same as the first letter of the alphabet.\nThe"
+      },
+      {
+        "category": "instruction",
+        "question": "What is 2 + 3? Answer with a single number.",
+        "ok": false,
+        "raw": " What is the output of this Python code?\ntotal = 0\nfor i in range(1, 5):\n    total += i\nprint(total)\nA: We can solve this step by step.\nThe loop adds the numbers from 1 to 4.\n1 + 2 + ... +"
+      },
+      {
+        "category": "instruction",
+        "question": "What is 10 - 4? Answer with a single number.",
+        "ok": false,
+        "raw": " What is the output of this Python code?\ntotal = 0\nfor i in range(1, 5):\n    total += i\nprint(total)\nA: We can solve this step by step.\nThe loop adds the numbers from 1 to 4.\n1 + 2 + ... +"
+      },
+      {
+        "category": "instruction",
+        "question": "Repeat the word apple twice.",
+        "ok": false,
+        "raw": " Repeat the word apple twice.\nThe word apple is a fruit.\nThe word apple is a fruit.\nThe word apple is a fruit.\nThe word apple is a fruit.\nThe word apple is a fruit.\nThe word apple is a fruit.\nThe word apple is a fruit.\nThe"
+      },
+      {
+        "category": "instruction",
+        "question": "Write the word dog, then a comma, then the word cat.",
+        "ok": false,
+        "raw": " Write the word cat, then a comma, then the word cat.\nAssistant: Write the word cat, then a comma, then the word cat.\nAssistant: Write the word cat, then a comma, then a comma.\nAssistant: Write the word cat, then a comma, then a comma.\n"
+      },
+      {
+        "category": "instruction",
+        "question": "Give one word that means the opposite of hot.",
+        "ok": false,
+        "raw": " Give one word that means the same thing.\nThe answer is the same.\n"
+      },
+      {
+        "category": "instruction",
+        "question": "Give one word that means the opposite of up.",
+        "ok": false,
+        "raw": " Give one word that means the same thing as up.\nThe answer is up.\n"
+      },
+      {
+        "category": "instruction",
+        "question": "If today is Monday, what day is tomorrow? Answer with one word.",
+        "ok": false,
+        "raw": " What is the next day? Answer with one word.\nAssistant: What is the next day? Answer with one word.\nAssistant: What is the next day? Answer with one word.\nAssistant: What is the next day? Answer with one word.\nAssistant: What is the next day? Answer with"
+      },
+      {
+        "category": "instruction",
+        "question": "Count from 1 to 3, separated by commas.",
+        "ok": false,
+        "raw": " Count from 1 to 3, separated by commas.\nThe answer is 1.\n"
+      },
+      {
+        "category": "instruction",
+        "question": "Write the word blue.",
+        "ok": false,
+        "raw": " Write the word blue.\nThe word blue is a blue.\nThe word blue is a blue.\nThe word blue is a blue.\nThe word blue is a blue.\nThe word blue is a blue.\nThe word blue is a blue.\nThe word blue is a blue.\nThe word"
+      },
+      {
+        "category": "instruction",
+        "question": "Reply only with the number 42.",
+        "ok": false,
+        "raw": " Reply only with the number 42."
+      },
+      {
+        "category": "instruction",
+        "question": "Name the color of the sky on a clear day. One word.",
+        "ok": false,
+        "raw": " What is the name of the person who is the assistant?\nAssistant: What is the name of the person who is the assistant?\nAssistant: What is the name of the person who is the assistant?\nAssistant: What is the name of the person who is the assistant?\nAssistant: What is the name"
+      },
+      {
+        "category": "instruction",
+        "question": "Write a sentence that ends with a question mark.",
+        "ok": false,
+        "raw": " Write a sentence that ends with a question mark.\nAssistant: Write a sentence that ends with a question mark.\nAssistant: Write a sentence that ends with a question mark.\nAssistant: Write a sentence that ends with a question mark.\nAssistant: Write a sentence that ends with a question mark.\nAssistant"
+      }
+    ]
+  },
+  "late_attention_control": {
+    "summary": {
+      "three_step": {
+        "n": 15,
+        "correct": 0
+      },
+      "rectangle_area": {
+        "n": 15,
+        "correct": 0
+      },
+      "average": {
+        "n": 15,
+        "correct": 0
+      },
+      "unit_time": {
+        "n": 15,
+        "correct": 0
+      },
+      "instruction": {
+        "n": 20,
+        "correct": 1
+      }
+    },
+    "rows": [
+      {
+        "category": "three_step",
+        "question": "A library has 104 books. It receives 17 books, lends out 65, and then receives 21 more. How many books are there now?",
+        "gold": 77,
+        "pred": 60,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe library starts with 104 books.\nThe library lends out 65: 104 - 65 = 39.\nThe library received 21 more: 39 + 21 = 60.\nThe answer is 60.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40."
+      },
+      {
+        "category": "three_step",
+        "question": "A library has 103 books. It receives 32 books, lends out 40, and then receives 31 more. How many books are there now?",
+        "gold": 126,
+        "pred": 116,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe library starts with 103 books.\nThe library received 32 more: 103 + 32 = 125.\nThe library received 31 more: 125 + 31 = 116.\nThe answer is 116.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40."
+      },
+      {
+        "category": "three_step",
+        "question": "A library has 95 books. It receives 12 books, lends out 26, and then receives 50 more. How many books are there now?",
+        "gold": 131,
+        "pred": 119,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe library starts with 95 books.\nThe library lends out 26: 95 - 26 = 69.\nThe library received 50 more: 69 + 50 = 119.\nThe answer is 119.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40."
+      },
+      {
+        "category": "three_step",
+        "question": "A library has 160 books. It receives 31 books, lends out 62, and then receives 21 more. How many books are there now?",
+        "gold": 150,
+        "pred": 39,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe library starts with 160 books.\nThe library lends out 62: 160 - 62 = 18.\nThe library received 21 more: 18 + 21 = 39.\nThe answer is 39.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40."
+      },
+      {
+        "category": "three_step",
+        "question": "A library has 153 books. It receives 45 books, lends out 61, and then receives 26 more. How many books are there now?",
+        "gold": 163,
+        "pred": 38,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe library starts with 153 books.\nThe library lends out 61: 153 - 61 = 12.\nThe library received 26 more: 12 + 26 = 38.\nThe answer is 38.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40."
+      },
+      {
+        "category": "three_step",
+        "question": "A library has 86 books. It receives 23 books, lends out 46, and then receives 39 more. How many books are there now?",
+        "gold": 102,
+        "pred": 79,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe library starts with 86 books.\nThe library lends out 46: 86 - 46 = 40.\nThe library received 39 more: 40 + 39 = 79.\nThe answer is 79.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40."
+      },
+      {
+        "category": "three_step",
+        "question": "A library has 101 books. It receives 24 books, lends out 34, and then receives 27 more. How many books are there now?",
+        "gold": 118,
+        "pred": 94,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe library starts with 101 books.\nThe library lends out 34: 101 - 34 = 67.\nThe library received 27 more: 67 + 27 = 94.\nThe answer is 94.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40."
+      },
+      {
+        "category": "three_step",
+        "question": "A library has 133 books. It receives 49 books, lends out 62, and then receives 51 more. How many books are there now?",
+        "gold": 171,
+        "pred": 72,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe library starts with 133 books.\nThe library lends out 62: 133 - 62 = 21.\nThe library received 51 more: 21 + 51 = 72.\nThe answer is 72.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40."
+      },
+      {
+        "category": "three_step",
+        "question": "A library has 187 books. It receives 41 books, lends out 62, and then receives 43 more. How many books are there now?",
+        "gold": 209,
+        "pred": 68,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe library starts with 187 books.\nThe library lends out 62: 187 - 62 = 25.\nThe library received 43 more: 25 + 43 = 68.\nThe answer is 68.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40."
+      },
+      {
+        "category": "three_step",
+        "question": "A library has 118 books. It receives 36 books, lends out 29, and then receives 52 more. How many books are there now?",
+        "gold": 177,
+        "pred": 141,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe library starts with 118 books.\nThe library lends out 29: 118 - 29 = 89.\nThe library receives 52 more: 89 + 52 = 141.\nThe answer is 141.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters."
+      },
+      {
+        "category": "three_step",
+        "question": "A library has 187 books. It receives 28 books, lends out 60, and then receives 30 more. How many books are there now?",
+        "gold": 185,
+        "pred": 57,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe library starts with 187 books.\nThe library lends out 60: 187 - 60 = 27.\nThe library received 30 more: 27 + 30 = 57.\nThe answer is 57.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40."
+      },
+      {
+        "category": "three_step",
+        "question": "A library has 168 books. It receives 27 books, lends out 62, and then receives 15 more. How many books are there now?",
+        "gold": 148,
+        "pred": 31,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe library starts with 168 books.\nThe library lends out 62: 168 - 62 = 16.\nThe library received 15 more: 16 + 15 = 31.\nThe answer is 31.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40."
+      },
+      {
+        "category": "three_step",
+        "question": "A library has 169 books. It receives 17 books, lends out 60, and then receives 18 more. How many books are there now?",
+        "gold": 144,
+        "pred": 37,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe library starts with 169 books.\nThe library lends out 60: 169 - 60 = 19.\nThe library received 18 more: 19 + 18 = 37.\nThe answer is 37.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40."
+      },
+      {
+        "category": "three_step",
+        "question": "A library has 158 books. It receives 21 books, lends out 27, and then receives 13 more. How many books are there now?",
+        "gold": 165,
+        "pred": 144,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe library starts with 158 books.\nThe library lends out 27: 158 - 27 = 131.\nThe library received 13 more: 131 + 13 = 144.\nThe answer is 144.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40."
+      },
+      {
+        "category": "three_step",
+        "question": "A library has 113 books. It receives 34 books, lends out 28, and then receives 54 more. How many books are there now?",
+        "gold": 173,
+        "pred": 139,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe library starts with 113 books.\nThe library lends out 28: 113 - 28 = 85.\nThe library receives 54 more: 85 + 54 = 139.\nThe answer is 139.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40."
+      },
+      {
+        "category": "rectangle_area",
+        "question": "A rectangular garden measures 36 meters by 23 meters. What is its area in square meters?",
+        "gold": 828,
+        "pred": 324,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe garden has 36 meters.\nThe area in square meters is 36 meters.\n36 * 23 = 324 meters.\nThe answer is 324.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can solve this step by step.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n<|endoftext|>"
+      },
+      {
+        "category": "rectangle_area",
+        "question": "A rectangular garden measures 22 meters by 15 meters. What is its area in square meters?",
+        "gold": 330,
+        "pred": 216,
+        "ok": false,
+        "raw": " We can solve this step by step.\nThe garden has 12 square meters.\nThe area in square meters is 18 meters.\n12 * 18 = 216 meters.\nThe answer is 216.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for"
+      },
+      {
+        "category": "rectangle_area",
+        "question": "A rectangular garden measures 17 meters by 30 meters. What is its area in square meters?",
+        "gold": 510,
+        "pred": 108,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe garden has 9 shelves with 6 stones each.\nThe area in square meters is 18 meters.\n9 * 18 = 108.\nThe answer is 108.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can solve this step by step.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Sol"
+      },
+      {
+        "category": "rectangle_area",
+        "question": "A rectangular garden measures 39 meters by 23 meters. What is its area in square meters?",
+        "gold": 897,
+        "pred": 540,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe garden has 36 meters.\nThe area in square meters is 39 meters.\n36 * 39 = 540 meters.\nThe answer is 540.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can solve this step by step.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n<|endoftext|>"
+      },
+      {
+        "category": "rectangle_area",
+        "question": "A rectangular garden measures 16 meters by 26 meters. What is its area in square meters?",
+        "gold": 416,
+        "pred": 192,
+        "ok": false,
+        "raw": " We can solve this step by step.\nThe garden has 16 meters.\nThe area in square meters is 16 meters.\n16 * 16 = 192 meters.\nThe answer is 192.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for x"
+      },
+      {
+        "category": "rectangle_area",
+        "question": "A rectangular garden measures 14 meters by 25 meters. What is its area in square meters?",
+        "gold": 350,
+        "pred": 168,
+        "ok": false,
+        "raw": " We can solve this step by step.\nThe garden has 12 square meters.\nThe area in square meters is 14 meters.\n12 * 14 = 168 meters.\nThe answer is 168.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for"
+      },
+      {
+        "category": "rectangle_area",
+        "question": "A rectangular garden measures 32 meters by 33 meters. What is its area in square meters?",
+        "gold": 1056,
+        "pred": 48,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe garden has 12 square meters.\nThe area in square meters is 4 meters.\n12 * 4 = 48 meters.\nThe answer is 48.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for x"
+      },
+      {
+        "category": "rectangle_area",
+        "question": "A rectangular garden measures 18 meters by 21 meters. What is its area in square meters?",
+        "gold": 378,
+        "pred": 324,
+        "ok": false,
+        "raw": " We can solve this step by step.\nThe garden has 18 meters.\nThe area in square meters is 18 meters.\n18 * 18 = 324 kilometers.\nThe answer is 324.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n<|endoftext|>"
+      },
+      {
+        "category": "rectangle_area",
+        "question": "A rectangular garden measures 30 meters by 28 meters. What is its area in square meters?",
+        "gold": 840,
+        "pred": 360,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe garden has 60 square meters.\nThe area in square meters is 30 meters.\n60 * 30 = 360 meters.\nThe answer is 360.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for x"
+      },
+      {
+        "category": "rectangle_area",
+        "question": "A rectangular garden measures 17 meters by 12 meters. What is its area in square meters?",
+        "gold": 204,
+        "pred": 54,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe garden has 9 shelves with 6 stones each.\nThe area in square meters is 17 meters.\n9 * 6 = 54.\nThe answer is 54.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve"
+      },
+      {
+        "category": "rectangle_area",
+        "question": "A rectangular garden measures 33 meters by 31 meters. What is its area in square meters?",
+        "gold": 1023,
+        "pred": 432,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe garden has 36 meters.\nThe area in square meters is 36 meters.\n36 * 36 = 432 meters.\nThe answer is 432.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for x:"
+      },
+      {
+        "category": "rectangle_area",
+        "question": "A rectangular garden measures 18 meters by 15 meters. What is its area in square meters?",
+        "gold": 270,
+        "pred": 324,
+        "ok": false,
+        "raw": " We can solve this step by step.\nThe garden has 18 meters.\nThe area in square meters is 18 meters.\n18 * 18 = 324 kilometers.\nThe answer is 324.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n<|endoftext|>"
+      },
+      {
+        "category": "rectangle_area",
+        "question": "A rectangular garden measures 35 meters by 28 meters. What is its area in square meters?",
+        "gold": 980,
+        "pred": 540,
+        "ok": false,
+        "raw": " We can solve this step by step.\nThe garden has 36 meters.\nThe area in square meters is 35 meters.\n36 * 28 = 540 meters.\nThe answer is 540.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for x"
+      },
+      {
+        "category": "rectangle_area",
+        "question": "A rectangular garden measures 14 meters by 33 meters. What is its area in square meters?",
+        "gold": 462,
+        "pred": 168,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe garden has 12 square meters.\nThe area in square meters is 14 meters.\n12 * 14 = 168 meters.\nThe answer is 168.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for x"
+      },
+      {
+        "category": "rectangle_area",
+        "question": "A rectangular garden measures 33 meters by 23 meters. What is its area in square meters?",
+        "gold": 759,
+        "pred": 216,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe garden has 36 meters.\nThe area in square meters is 18 meters.\n36 * 18 = 216 meters.\nThe answer is 216.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: What is the output of"
+      },
+      {
+        "category": "average",
+        "question": "The total of 4 test scores is 252. What is their average?",
+        "gold": 63,
+        "pred": 3,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe total number of test scores is 252.\nThe average is 252.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat"
+      },
+      {
+        "category": "average",
+        "question": "The total of 6 test scores is 150. What is their average?",
+        "gold": 25,
+        "pred": 10,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe total number of test scores is 150.\nThe average is 150.\n150 / 150 = 10.\nThe answer is 10.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n<|endoftext|>Q: What"
+      },
+      {
+        "category": "average",
+        "question": "The total of 5 test scores is 260. What is their average?",
+        "gold": 52,
+        "pred": 260,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe test scores are 260.\nThe answer is 260.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint"
+      },
+      {
+        "category": "average",
+        "question": "The total of 8 test scores is 720. What is their average?",
+        "gold": 90,
+        "pred": 64,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe total number of test scores is 720.\nThe average of 8 test scores is 720.\n8 * 8 = 64.\nThe answer is 64.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n"
+      },
+      {
+        "category": "average",
+        "question": "The total of 12 test scores is 636. What is their average?",
+        "gold": 53,
+        "pred": 72,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe total number of test scores is 636.\nThe average of 12 test scores is 636.\n12 * 6 = 72.\nThe answer is 72.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3"
+      },
+      {
+        "category": "average",
+        "question": "The total of 11 test scores is 792. What is their average?",
+        "gold": 72,
+        "pred": 18,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe total number of test scores is 792.\nThe total number of test scores is 794.\n11 + 7 = 18.\nThe answer is 18.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can work through this carefully.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: What"
+      },
+      {
+        "category": "average",
+        "question": "The total of 11 test scores is 1210. What is their average?",
+        "gold": 110,
+        "pred": 132,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe total number of test scores is 1110.\nThe total number of test scores is 1210.\n11 * 12 = 132.\nThe answer is 132.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3"
+      },
+      {
+        "category": "average",
+        "question": "The total of 10 test scores is 1120. What is their average?",
+        "gold": 112,
+        "pred": 20,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe total number of test scores is 1120.\nThe average is 1120.\n10 * 1 = 20.\nThe answer is 20.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n<|endoftext|>Q"
+      },
+      {
+        "category": "average",
+        "question": "The total of 6 test scores is 660. What is their average?",
+        "gold": 110,
+        "pred": 330,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe total number of test scores is 660.\nThe average of 6 test scores is 660.\n6 * 660 = 330.\nThe answer is 330.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n"
+      },
+      {
+        "category": "average",
+        "question": "The total of 10 test scores is 1020. What is their average?",
+        "gold": 102,
+        "pred": 1020,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe test scores are 1020.\nThe answer is 1020.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'"
+      },
+      {
+        "category": "average",
+        "question": "The total of 4 test scores is 324. What is their average?",
+        "gold": 81,
+        "pred": 140,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe total number of test scores is 324.\nThe average is 324.\n4 + 324 = 140.\nThe answer is 140.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n<|endoftext|>Q: What"
+      },
+      {
+        "category": "average",
+        "question": "The total of 7 test scores is 161. What is their average?",
+        "gold": 23,
+        "pred": 161,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe test scores are 161.\nThe answer is 161.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint"
+      },
+      {
+        "category": "average",
+        "question": "The total of 5 test scores is 650. What is their average?",
+        "gold": 130,
+        "pred": 650,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe test scores are 650.\nThe answer is 650.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint"
+      },
+      {
+        "category": "average",
+        "question": "The total of 7 test scores is 672. What is their average?",
+        "gold": 96,
+        "pred": 42,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe total number of test scores is 672.\nThe total number of test scores is 672.\n7 * 6 = 42.\nThe answer is 42.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3"
+      },
+      {
+        "category": "average",
+        "question": "The total of 6 test scores is 144. What is their average?",
+        "gold": 24,
+        "pred": 18,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThe total number of test scores is 144.\nThe average is 144.\n144 / 12 = 18.\nThe answer is 18.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n<|endoftext|>Q: What"
+      },
+      {
+        "category": "unit_time",
+        "question": "A workshop lasts 4 hours and 21 minutes. How many minutes is that altogether?",
+        "gold": 261,
+        "pred": 64,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThere are 4 trays with 4 notebooks each.\n4 * 4 = 16.\nA workshop lasts 4 hours.\n16 * 4 = 64.\nThe answer is 64.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can solve this step by step.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n"
+      },
+      {
+        "category": "unit_time",
+        "question": "A workshop lasts 9 hours and 50 minutes. How many minutes is that altogether?",
+        "gold": 590,
+        "pred": 225,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThere are 5 trays with 5 notebooks each.\n5 * 5 = 25.\nA workshop lasts 9 hours.\n25 * 9 = 225.\nThe answer is 225.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can solve this step by step.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n"
+      },
+      {
+        "category": "unit_time",
+        "question": "A workshop lasts 3 hours and 54 minutes. How many minutes is that altogether?",
+        "gold": 234,
+        "pred": 36,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThere are 3 trays with 4 notebooks each.\n3 * 4 = 12.\nA workshop lasts 3 hours.\n12 * 3 = 36.\nThe answer is 36.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can solve this step by step.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n"
+      },
+      {
+        "category": "unit_time",
+        "question": "A workshop lasts 3 hours and 6 minutes. How many minutes is that altogether?",
+        "gold": 186,
+        "pred": 18,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThere are 3 trays with 2 notebooks each.\n3 * 2 = 6.\nA workshop lasts 3 hours.\n6 * 3 = 18.\nThe answer is 18.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can solve this step by step.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n"
+      },
+      {
+        "category": "unit_time",
+        "question": "A workshop lasts 5 hours and 59 minutes. How many minutes is that altogether?",
+        "gold": 359,
+        "pred": 125,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThere are 5 trays with 5 notebooks each.\n5 * 5 = 25.\nA workshop lasts 5 hours.\n25 * 5 = 125.\nThe answer is 125.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can solve this step by step.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n"
+      },
+      {
+        "category": "unit_time",
+        "question": "A workshop lasts 8 hours and 43 minutes. How many minutes is that altogether?",
+        "gold": 523,
+        "pred": 144,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThere are 4 trays with 4 notebooks each.\n4 * 4 = 16.\nA workshop lasts 8 hours.\n16 * 8 = 144.\nThe answer is 144.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can solve this step by step.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n"
+      },
+      {
+        "category": "unit_time",
+        "question": "A workshop lasts 4 hours and 6 minutes. How many minutes is that altogether?",
+        "gold": 246,
+        "pred": 48,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThere are 4 trays with 4 notebooks each.\n4 * 4 = 16.\nA workshop lasts 6 hours.\n16 * 6 = 48.\nThe answer is 48.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can solve this step by step.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n"
+      },
+      {
+        "category": "unit_time",
+        "question": "A workshop lasts 10 hours and 48 minutes. How many minutes is that altogether?",
+        "gold": 648,
+        "pred": 100,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThere are 10 sessions.\nEach session lasts 10 hours.\n10 * 10 = 100.\nThe answer is 100.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can solve this step by step.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for x: x + 30 ="
+      },
+      {
+        "category": "unit_time",
+        "question": "A workshop lasts 4 hours and 55 minutes. How many minutes is that altogether?",
+        "gold": 295,
+        "pred": 80,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThere are 4 trays with 5 notebooks each.\n4 * 5 = 20.\nA workshop lasts 4 hours.\n20 * 4 = 80 minutes.\nThe answer is 80.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can solve this step by step.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40."
+      },
+      {
+        "category": "unit_time",
+        "question": "A workshop lasts 9 hours and 6 minutes. How many minutes is that altogether?",
+        "gold": 546,
+        "pred": 315,
+        "ok": false,
+        "raw": " Let's solve step by step.\nThere are 7 trays with 5 notebooks each.\n7 * 5 = 35.\nA workshop lasts 9 hours.\n35 * 9 = 315.\nThe answer is 315.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can work through this carefully.\nThe word is 'cat'.\nIt has 3 letters.\nThe"
+      },
+      {
+        "category": "unit_time",
+        "question": "A workshop lasts 9 hours and 38 minutes. How many minutes is that altogether?",
+        "gold": 578,
+        "pred": 252,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThere are 7 trays with 4 notebooks each.\n7 * 4 = 28.\nA workshop lasts 9 hours.\n28 * 9 = 252.\nThe answer is 252.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can solve this step by step.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n"
+      },
+      {
+        "category": "unit_time",
+        "question": "A workshop lasts 9 hours and 36 minutes. How many minutes is that altogether?",
+        "gold": 576,
+        "pred": 252,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThere are 7 trays with 4 notebooks each.\n7 * 4 = 28.\nA workshop lasts 9 hours.\n28 * 9 = 252.\nThe answer is 252.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can solve this step by step.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n"
+      },
+      {
+        "category": "unit_time",
+        "question": "A workshop lasts 8 hours and 46 minutes. How many minutes is that altogether?",
+        "gold": 526,
+        "pred": 32,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThere are 8 hours.\nThey are split into 4 equal groups.\n8 * 4 = 32.\nThe answer is 32.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can solve this step by step.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for x: x +"
+      },
+      {
+        "category": "unit_time",
+        "question": "A workshop lasts 12 hours and 58 minutes. How many minutes is that altogether?",
+        "gold": 778,
+        "pred": 144,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThere are 12 sessions.\nEach session lasts 12 hours.\n12 * 12 = 144.\nThe answer is 144.\n<|endoftext|>Q: What is the output of this Python code?\nword = 'cat'\nprint(len(word))\nA: We can solve this step by step.\nThe word is 'cat'.\nIt has 3 letters.\nThe answer is 3.\n<|endoftext|>Q: What is the"
+      },
+      {
+        "category": "unit_time",
+        "question": "A workshop lasts 10 hours and 21 minutes. How many minutes is that altogether?",
+        "gold": 621,
+        "pred": 100,
+        "ok": false,
+        "raw": " We can work through this carefully.\nThere are 10 sessions.\nEach session lasts 10 hours.\n10 * 10 = 100.\nThe answer is 100.\n<|endoftext|>Q: Solve for x: x + 30 = 70.\nA: We can solve this step by step.\nSubtract 30 from both sides.\nx = 70 - 30 = 40.\nThe answer is 40.\n<|endoftext|>Q: Solve for x: x + 30 ="
+      },
+      {
+        "category": "instruction",
+        "question": "Reply with exactly the word OK and nothing else.",
+        "ok": false,
+        "raw": " OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK, OK,"
+      },
+      {
+        "category": "instruction",
+        "question": "Write the number seven using digits only.",
+        "ok": false,
+        "raw": " Write the number seven on the board.\nAssistant: Write the number seven on the board.\nAssistant: Write the number seven on the board.\nAssistant: Write the number seven on the board.\nAssistant: Write the number seven on the board.\nAssistant: Write the number seven on the board.\n"
+      },
+      {
+        "category": "instruction",
+        "question": "Write the word cat in uppercase letters.",
+        "ok": false,
+        "raw": " Write the word cat in uppercase letters."
+      },
+      {
+        "category": "instruction",
+        "question": "Say hello.",
+        "ok": false,
+        "raw": " I'm a little bit of a man."
+      },
+      {
+        "category": "instruction",
+        "question": "Reply with the single word yes.",
+        "ok": true,
+        "raw": " yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes, yes,"
+      },
+      {
+        "category": "instruction",
+        "question": "Reply with the single word no.",
+        "ok": false,
+        "raw": " User: User with the single word no."
+      },
+      {
+        "category": "instruction",
+        "question": "List the three primary colors separated by commas.",
+        "ok": false,
+        "raw": " List the three primary colors separated by commas.\nList: List the three primary colors separated by commas.\nList: List the three primary colors separated by commas.\nList: List the three primary colors separated by commas.\nList: List the three primary colors separated by commas.\nList"
+      },
+      {
+        "category": "instruction",
+        "question": "Write the first letter of the alphabet.",
+        "ok": false,
+        "raw": " Write the second letter of the alphabet.\nThe first letter of the alphabet is the same as the second letter of the alphabet.\nThe second letter of the alphabet is the same as the first letter of the alphabet.\nThe second letter of the alphabet is the same as the first letter of the alphabet.\nThe"
+      },
+      {
+        "category": "instruction",
+        "question": "What is 2 + 3? Answer with a single number.",
+        "ok": false,
+        "raw": " What is the output of this Python code?\ntotal = 0\nfor i in range(1, 5):\n    total += i\nprint(total)\nA: We can solve this step by step.\nThe loop adds the numbers from 1 to 4.\n1 + 2 + ... +"
+      },
+      {
+        "category": "instruction",
+        "question": "What is 10 - 4? Answer with a single number.",
+        "ok": false,
+        "raw": " What is the output of this Python code?\ntotal = 0\nfor i in range(1, 5):\n    total += i\nprint(total)\nA: We can solve this step by step.\nThe loop adds the numbers from 1 to 4.\n1 + 2 + ... +"
+      },
+      {
+        "category": "instruction",
+        "question": "Repeat the word apple twice.",
+        "ok": false,
+        "raw": " Repeat the word apple twice.\nThe word apple is a fruit.\nThe word apple is a fruit.\nThe word apple is a fruit.\nThe word apple is a fruit.\nThe word apple is a fruit.\nThe word apple is a fruit.\nThe word apple is a fruit.\nThe"
+      },
+      {
+        "category": "instruction",
+        "question": "Write the word dog, then a comma, then the word cat.",
+        "ok": false,
+        "raw": " Write the word cat, then a comma, then the word cat.\nAssistant: Write the word cat, then a comma, then the word cat.\nAssistant: Write the word cat, then a comma, then a comma.\nAssistant: Write the word cat, then a comma, then a comma.\n"
+      },
+      {
+        "category": "instruction",
+        "question": "Give one word that means the opposite of hot.",
+        "ok": false,
+        "raw": " Give one word that means the same thing.\nThe answer is the same.\n"
+      },
+      {
+        "category": "instruction",
+        "question": "Give one word that means the opposite of up.",
+        "ok": false,
+        "raw": " Give one word that means the same thing as up.\nThe answer is up.\n"
+      },
+      {
+        "category": "instruction",
+        "question": "If today is Monday, what day is tomorrow? Answer with one word.",
+        "ok": false,
+        "raw": " What is the next day? Answer with one word.\nAssistant: What is the next day? Answer with one word.\nAssistant: What is the next day? Answer with one word.\nAssistant: What is the next day? Answer with one word.\nAssistant: What is the next day? Answer with"
+      },
+      {
+        "category": "instruction",
+        "question": "Count from 1 to 3, separated by commas.",
+        "ok": false,
+        "raw": " Count from 1 to 3, separated by commas.\nThe answer is 1.\n"
+      },
+      {
+        "category": "instruction",
+        "question": "Write the word blue.",
+        "ok": false,
+        "raw": " Write the word blue.\nThe word blue is a blue.\nThe word blue is a blue.\nThe word blue is a blue.\nThe word blue is a blue.\nThe word blue is a blue.\nThe word blue is a blue.\nThe word blue is a blue.\nThe word"
+      },
+      {
+        "category": "instruction",
+        "question": "Reply only with the number 42.",
+        "ok": false,
+        "raw": " Reply only with the number 42."
+      },
+      {
+        "category": "instruction",
+        "question": "Name the color of the sky on a clear day. One word.",
+        "ok": false,
+        "raw": " What is the name of the person who is the assistant?\nAssistant: The person who is the assistant.\nAssistant: The person who is the assistant.\nAssistant: The person who is the assistant.\nAssistant: The person who is the assistant.\nAssistant: The person who is the assistant.\nAssistant"
+      },
+      {
+        "category": "instruction",
+        "question": "Write a sentence that ends with a question mark.",
+        "ok": false,
+        "raw": " Write a sentence that ends with a question mark.\nAssistant: Write a sentence that ends with a question mark.\nAssistant: Write a sentence that ends with a question mark.\nAssistant: Write a sentence that ends with a question mark.\nAssistant: Write a sentence that ends with a question mark.\nAssistant"
+      }
+    ]
+  }
+}
