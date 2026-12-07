@@ -53,3 +53,19 @@ an average, incorrect ratio division, a hallucinated speed for a time
 conversion, and a fabricated function behavior for a code problem. These are
 examples, not population-level estimates. Many outputs continue into new
 questions after the first answer; the recorded parser scores the first answer.
+
+## Follow-up development screen
+
+`fresh_math_screen.json` contains 60 development and 40 confirmation questions
+across four problem families. It has no exact match against the earlier 1,000
+direct-eval questions; overlap with the training corpus has not been checked.
+The two splits use the same four templates, so confirmation measures new
+numbers within those templates, not generalization to unseen wording or families.
+
+`n4_edit_dev_kernel.py` evaluates development questions only on unedited N4,
+an edit that adds half of the N4-minus-base attention output weight change in
+layers 1–3, and a layers 35–37 control. Before running, the screening rule was
+at least 6 more correct of 60 than N4, no family losing more than 2/15, and no
+more than 2/20 loss on instruction checks. A passing edit remains a candidate
+requiring separate confirmation and general-capability regression. These small
+thresholds are exploratory and cannot establish statistical reliability.

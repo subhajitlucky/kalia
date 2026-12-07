@@ -1,0 +1,706 @@
+{
+  "seed": 20261207,
+  "provenance": "Programmatically generated for this follow-up; exact question overlap checked against prior 1000 direct-eval questions only. Training-corpus overlap not verified.",
+  "rows": [
+    {
+      "id": "three_step-00",
+      "family": "three_step",
+      "question": "A library has 104 books. It receives 17 books, lends out 65, and then receives 21 more. How many books are there now?",
+      "answer": 77,
+      "split": "development"
+    },
+    {
+      "id": "three_step-01",
+      "family": "three_step",
+      "question": "A library has 103 books. It receives 32 books, lends out 40, and then receives 31 more. How many books are there now?",
+      "answer": 126,
+      "split": "development"
+    },
+    {
+      "id": "three_step-02",
+      "family": "three_step",
+      "question": "A library has 95 books. It receives 12 books, lends out 26, and then receives 50 more. How many books are there now?",
+      "answer": 131,
+      "split": "development"
+    },
+    {
+      "id": "three_step-03",
+      "family": "three_step",
+      "question": "A library has 160 books. It receives 31 books, lends out 62, and then receives 21 more. How many books are there now?",
+      "answer": 150,
+      "split": "development"
+    },
+    {
+      "id": "three_step-04",
+      "family": "three_step",
+      "question": "A library has 153 books. It receives 45 books, lends out 61, and then receives 26 more. How many books are there now?",
+      "answer": 163,
+      "split": "development"
+    },
+    {
+      "id": "three_step-05",
+      "family": "three_step",
+      "question": "A library has 86 books. It receives 23 books, lends out 46, and then receives 39 more. How many books are there now?",
+      "answer": 102,
+      "split": "development"
+    },
+    {
+      "id": "three_step-06",
+      "family": "three_step",
+      "question": "A library has 101 books. It receives 24 books, lends out 34, and then receives 27 more. How many books are there now?",
+      "answer": 118,
+      "split": "development"
+    },
+    {
+      "id": "three_step-07",
+      "family": "three_step",
+      "question": "A library has 133 books. It receives 49 books, lends out 62, and then receives 51 more. How many books are there now?",
+      "answer": 171,
+      "split": "development"
+    },
+    {
+      "id": "three_step-08",
+      "family": "three_step",
+      "question": "A library has 187 books. It receives 41 books, lends out 62, and then receives 43 more. How many books are there now?",
+      "answer": 209,
+      "split": "development"
+    },
+    {
+      "id": "three_step-09",
+      "family": "three_step",
+      "question": "A library has 118 books. It receives 36 books, lends out 29, and then receives 52 more. How many books are there now?",
+      "answer": 177,
+      "split": "development"
+    },
+    {
+      "id": "three_step-10",
+      "family": "three_step",
+      "question": "A library has 187 books. It receives 28 books, lends out 60, and then receives 30 more. How many books are there now?",
+      "answer": 185,
+      "split": "development"
+    },
+    {
+      "id": "three_step-11",
+      "family": "three_step",
+      "question": "A library has 168 books. It receives 27 books, lends out 62, and then receives 15 more. How many books are there now?",
+      "answer": 148,
+      "split": "development"
+    },
+    {
+      "id": "three_step-12",
+      "family": "three_step",
+      "question": "A library has 169 books. It receives 17 books, lends out 60, and then receives 18 more. How many books are there now?",
+      "answer": 144,
+      "split": "development"
+    },
+    {
+      "id": "three_step-13",
+      "family": "three_step",
+      "question": "A library has 158 books. It receives 21 books, lends out 27, and then receives 13 more. How many books are there now?",
+      "answer": 165,
+      "split": "development"
+    },
+    {
+      "id": "three_step-14",
+      "family": "three_step",
+      "question": "A library has 113 books. It receives 34 books, lends out 28, and then receives 54 more. How many books are there now?",
+      "answer": 173,
+      "split": "development"
+    },
+    {
+      "id": "three_step-15",
+      "family": "three_step",
+      "question": "A library has 150 books. It receives 11 books, lends out 68, and then receives 36 more. How many books are there now?",
+      "answer": 129,
+      "split": "confirmation"
+    },
+    {
+      "id": "three_step-16",
+      "family": "three_step",
+      "question": "A library has 171 books. It receives 36 books, lends out 63, and then receives 16 more. How many books are there now?",
+      "answer": 160,
+      "split": "confirmation"
+    },
+    {
+      "id": "three_step-17",
+      "family": "three_step",
+      "question": "A library has 105 books. It receives 16 books, lends out 69, and then receives 44 more. How many books are there now?",
+      "answer": 96,
+      "split": "confirmation"
+    },
+    {
+      "id": "three_step-18",
+      "family": "three_step",
+      "question": "A library has 174 books. It receives 42 books, lends out 63, and then receives 53 more. How many books are there now?",
+      "answer": 206,
+      "split": "confirmation"
+    },
+    {
+      "id": "three_step-19",
+      "family": "three_step",
+      "question": "A library has 168 books. It receives 22 books, lends out 21, and then receives 32 more. How many books are there now?",
+      "answer": 201,
+      "split": "confirmation"
+    },
+    {
+      "id": "three_step-20",
+      "family": "three_step",
+      "question": "A library has 147 books. It receives 31 books, lends out 45, and then receives 51 more. How many books are there now?",
+      "answer": 184,
+      "split": "confirmation"
+    },
+    {
+      "id": "three_step-21",
+      "family": "three_step",
+      "question": "A library has 104 books. It receives 16 books, lends out 24, and then receives 49 more. How many books are there now?",
+      "answer": 145,
+      "split": "confirmation"
+    },
+    {
+      "id": "three_step-22",
+      "family": "three_step",
+      "question": "A library has 117 books. It receives 48 books, lends out 56, and then receives 27 more. How many books are there now?",
+      "answer": 136,
+      "split": "confirmation"
+    },
+    {
+      "id": "three_step-23",
+      "family": "three_step",
+      "question": "A library has 157 books. It receives 32 books, lends out 70, and then receives 17 more. How many books are there now?",
+      "answer": 136,
+      "split": "confirmation"
+    },
+    {
+      "id": "three_step-24",
+      "family": "three_step",
+      "question": "A library has 104 books. It receives 30 books, lends out 63, and then receives 16 more. How many books are there now?",
+      "answer": 87,
+      "split": "confirmation"
+    },
+    {
+      "id": "rectangle_area-00",
+      "family": "rectangle_area",
+      "question": "A rectangular garden measures 36 meters by 23 meters. What is its area in square meters?",
+      "answer": 828,
+      "split": "development"
+    },
+    {
+      "id": "rectangle_area-01",
+      "family": "rectangle_area",
+      "question": "A rectangular garden measures 22 meters by 15 meters. What is its area in square meters?",
+      "answer": 330,
+      "split": "development"
+    },
+    {
+      "id": "rectangle_area-02",
+      "family": "rectangle_area",
+      "question": "A rectangular garden measures 17 meters by 30 meters. What is its area in square meters?",
+      "answer": 510,
+      "split": "development"
+    },
+    {
+      "id": "rectangle_area-03",
+      "family": "rectangle_area",
+      "question": "A rectangular garden measures 39 meters by 23 meters. What is its area in square meters?",
+      "answer": 897,
+      "split": "development"
+    },
+    {
+      "id": "rectangle_area-04",
+      "family": "rectangle_area",
+      "question": "A rectangular garden measures 16 meters by 26 meters. What is its area in square meters?",
+      "answer": 416,
+      "split": "development"
+    },
+    {
+      "id": "rectangle_area-05",
+      "family": "rectangle_area",
+      "question": "A rectangular garden measures 14 meters by 25 meters. What is its area in square meters?",
+      "answer": 350,
+      "split": "development"
+    },
+    {
+      "id": "rectangle_area-06",
+      "family": "rectangle_area",
+      "question": "A rectangular garden measures 32 meters by 33 meters. What is its area in square meters?",
+      "answer": 1056,
+      "split": "development"
+    },
+    {
+      "id": "rectangle_area-07",
+      "family": "rectangle_area",
+      "question": "A rectangular garden measures 18 meters by 21 meters. What is its area in square meters?",
+      "answer": 378,
+      "split": "development"
+    },
+    {
+      "id": "rectangle_area-08",
+      "family": "rectangle_area",
+      "question": "A rectangular garden measures 30 meters by 28 meters. What is its area in square meters?",
+      "answer": 840,
+      "split": "development"
+    },
+    {
+      "id": "rectangle_area-09",
+      "family": "rectangle_area",
+      "question": "A rectangular garden measures 17 meters by 12 meters. What is its area in square meters?",
+      "answer": 204,
+      "split": "development"
+    },
+    {
+      "id": "rectangle_area-10",
+      "family": "rectangle_area",
+      "question": "A rectangular garden measures 33 meters by 31 meters. What is its area in square meters?",
+      "answer": 1023,
+      "split": "development"
+    },
+    {
+      "id": "rectangle_area-11",
+      "family": "rectangle_area",
+      "question": "A rectangular garden measures 18 meters by 15 meters. What is its area in square meters?",
+      "answer": 270,
+      "split": "development"
+    },
+    {
+      "id": "rectangle_area-12",
+      "family": "rectangle_area",
+      "question": "A rectangular garden measures 35 meters by 28 meters. What is its area in square meters?",
+      "answer": 980,
+      "split": "development"
+    },
+    {
+      "id": "rectangle_area-13",
+      "family": "rectangle_area",
+      "question": "A rectangular garden measures 14 meters by 33 meters. What is its area in square meters?",
+      "answer": 462,
+      "split": "development"
+    },
+    {
+      "id": "rectangle_area-14",
+      "family": "rectangle_area",
+      "question": "A rectangular garden measures 33 meters by 23 meters. What is its area in square meters?",
+      "answer": 759,
+      "split": "development"
+    },
+    {
+      "id": "rectangle_area-15",
+      "family": "rectangle_area",
+      "question": "A rectangular garden measures 18 meters by 17 meters. What is its area in square meters?",
+      "answer": 306,
+      "split": "confirmation"
+    },
+    {
+      "id": "rectangle_area-16",
+      "family": "rectangle_area",
+      "question": "A rectangular garden measures 30 meters by 19 meters. What is its area in square meters?",
+      "answer": 570,
+      "split": "confirmation"
+    },
+    {
+      "id": "rectangle_area-17",
+      "family": "rectangle_area",
+      "question": "A rectangular garden measures 29 meters by 21 meters. What is its area in square meters?",
+      "answer": 609,
+      "split": "confirmation"
+    },
+    {
+      "id": "rectangle_area-18",
+      "family": "rectangle_area",
+      "question": "A rectangular garden measures 34 meters by 29 meters. What is its area in square meters?",
+      "answer": 986,
+      "split": "confirmation"
+    },
+    {
+      "id": "rectangle_area-19",
+      "family": "rectangle_area",
+      "question": "A rectangular garden measures 36 meters by 22 meters. What is its area in square meters?",
+      "answer": 792,
+      "split": "confirmation"
+    },
+    {
+      "id": "rectangle_area-20",
+      "family": "rectangle_area",
+      "question": "A rectangular garden measures 13 meters by 30 meters. What is its area in square meters?",
+      "answer": 390,
+      "split": "confirmation"
+    },
+    {
+      "id": "rectangle_area-21",
+      "family": "rectangle_area",
+      "question": "A rectangular garden measures 21 meters by 22 meters. What is its area in square meters?",
+      "answer": 462,
+      "split": "confirmation"
+    },
+    {
+      "id": "rectangle_area-22",
+      "family": "rectangle_area",
+      "question": "A rectangular garden measures 26 meters by 15 meters. What is its area in square meters?",
+      "answer": 390,
+      "split": "confirmation"
+    },
+    {
+      "id": "rectangle_area-23",
+      "family": "rectangle_area",
+      "question": "A rectangular garden measures 27 meters by 29 meters. What is its area in square meters?",
+      "answer": 783,
+      "split": "confirmation"
+    },
+    {
+      "id": "rectangle_area-24",
+      "family": "rectangle_area",
+      "question": "A rectangular garden measures 35 meters by 12 meters. What is its area in square meters?",
+      "answer": 420,
+      "split": "confirmation"
+    },
+    {
+      "id": "average-00",
+      "family": "average",
+      "question": "The total of 4 test scores is 252. What is their average?",
+      "answer": 63,
+      "split": "development"
+    },
+    {
+      "id": "average-01",
+      "family": "average",
+      "question": "The total of 6 test scores is 150. What is their average?",
+      "answer": 25,
+      "split": "development"
+    },
+    {
+      "id": "average-02",
+      "family": "average",
+      "question": "The total of 5 test scores is 260. What is their average?",
+      "answer": 52,
+      "split": "development"
+    },
+    {
+      "id": "average-03",
+      "family": "average",
+      "question": "The total of 8 test scores is 720. What is their average?",
+      "answer": 90,
+      "split": "development"
+    },
+    {
+      "id": "average-04",
+      "family": "average",
+      "question": "The total of 12 test scores is 636. What is their average?",
+      "answer": 53,
+      "split": "development"
+    },
+    {
+      "id": "average-05",
+      "family": "average",
+      "question": "The total of 11 test scores is 792. What is their average?",
+      "answer": 72,
+      "split": "development"
+    },
+    {
+      "id": "average-06",
+      "family": "average",
+      "question": "The total of 11 test scores is 1210. What is their average?",
+      "answer": 110,
+      "split": "development"
+    },
+    {
+      "id": "average-07",
+      "family": "average",
+      "question": "The total of 10 test scores is 1120. What is their average?",
+      "answer": 112,
+      "split": "development"
+    },
+    {
+      "id": "average-08",
+      "family": "average",
+      "question": "The total of 6 test scores is 660. What is their average?",
+      "answer": 110,
+      "split": "development"
+    },
+    {
+      "id": "average-09",
+      "family": "average",
+      "question": "The total of 10 test scores is 1020. What is their average?",
+      "answer": 102,
+      "split": "development"
+    },
+    {
+      "id": "average-10",
+      "family": "average",
+      "question": "The total of 4 test scores is 324. What is their average?",
+      "answer": 81,
+      "split": "development"
+    },
+    {
+      "id": "average-11",
+      "family": "average",
+      "question": "The total of 7 test scores is 161. What is their average?",
+      "answer": 23,
+      "split": "development"
+    },
+    {
+      "id": "average-12",
+      "family": "average",
+      "question": "The total of 5 test scores is 650. What is their average?",
+      "answer": 130,
+      "split": "development"
+    },
+    {
+      "id": "average-13",
+      "family": "average",
+      "question": "The total of 7 test scores is 672. What is their average?",
+      "answer": 96,
+      "split": "development"
+    },
+    {
+      "id": "average-14",
+      "family": "average",
+      "question": "The total of 6 test scores is 144. What is their average?",
+      "answer": 24,
+      "split": "development"
+    },
+    {
+      "id": "average-15",
+      "family": "average",
+      "question": "The total of 10 test scores is 850. What is their average?",
+      "answer": 85,
+      "split": "confirmation"
+    },
+    {
+      "id": "average-16",
+      "family": "average",
+      "question": "The total of 9 test scores is 468. What is their average?",
+      "answer": 52,
+      "split": "confirmation"
+    },
+    {
+      "id": "average-17",
+      "family": "average",
+      "question": "The total of 9 test scores is 558. What is their average?",
+      "answer": 62,
+      "split": "confirmation"
+    },
+    {
+      "id": "average-18",
+      "family": "average",
+      "question": "The total of 6 test scores is 198. What is their average?",
+      "answer": 33,
+      "split": "confirmation"
+    },
+    {
+      "id": "average-19",
+      "family": "average",
+      "question": "The total of 12 test scores is 756. What is their average?",
+      "answer": 63,
+      "split": "confirmation"
+    },
+    {
+      "id": "average-20",
+      "family": "average",
+      "question": "The total of 4 test scores is 472. What is their average?",
+      "answer": 118,
+      "split": "confirmation"
+    },
+    {
+      "id": "average-21",
+      "family": "average",
+      "question": "The total of 9 test scores is 495. What is their average?",
+      "answer": 55,
+      "split": "confirmation"
+    },
+    {
+      "id": "average-22",
+      "family": "average",
+      "question": "The total of 8 test scores is 488. What is their average?",
+      "answer": 61,
+      "split": "confirmation"
+    },
+    {
+      "id": "average-23",
+      "family": "average",
+      "question": "The total of 9 test scores is 981. What is their average?",
+      "answer": 109,
+      "split": "confirmation"
+    },
+    {
+      "id": "average-24",
+      "family": "average",
+      "question": "The total of 8 test scores is 496. What is their average?",
+      "answer": 62,
+      "split": "confirmation"
+    },
+    {
+      "id": "unit_time-00",
+      "family": "unit_time",
+      "question": "A workshop lasts 4 hours and 21 minutes. How many minutes is that altogether?",
+      "answer": 261,
+      "split": "development"
+    },
+    {
+      "id": "unit_time-01",
+      "family": "unit_time",
+      "question": "A workshop lasts 9 hours and 50 minutes. How many minutes is that altogether?",
+      "answer": 590,
+      "split": "development"
+    },
+    {
+      "id": "unit_time-02",
+      "family": "unit_time",
+      "question": "A workshop lasts 3 hours and 54 minutes. How many minutes is that altogether?",
+      "answer": 234,
+      "split": "development"
+    },
+    {
+      "id": "unit_time-03",
+      "family": "unit_time",
+      "question": "A workshop lasts 3 hours and 6 minutes. How many minutes is that altogether?",
+      "answer": 186,
+      "split": "development"
+    },
+    {
+      "id": "unit_time-04",
+      "family": "unit_time",
+      "question": "A workshop lasts 5 hours and 59 minutes. How many minutes is that altogether?",
+      "answer": 359,
+      "split": "development"
+    },
+    {
+      "id": "unit_time-05",
+      "family": "unit_time",
+      "question": "A workshop lasts 8 hours and 43 minutes. How many minutes is that altogether?",
+      "answer": 523,
+      "split": "development"
+    },
+    {
+      "id": "unit_time-06",
+      "family": "unit_time",
+      "question": "A workshop lasts 4 hours and 6 minutes. How many minutes is that altogether?",
+      "answer": 246,
+      "split": "development"
+    },
+    {
+      "id": "unit_time-07",
+      "family": "unit_time",
+      "question": "A workshop lasts 10 hours and 48 minutes. How many minutes is that altogether?",
+      "answer": 648,
+      "split": "development"
+    },
+    {
+      "id": "unit_time-08",
+      "family": "unit_time",
+      "question": "A workshop lasts 4 hours and 55 minutes. How many minutes is that altogether?",
+      "answer": 295,
+      "split": "development"
+    },
+    {
+      "id": "unit_time-09",
+      "family": "unit_time",
+      "question": "A workshop lasts 9 hours and 6 minutes. How many minutes is that altogether?",
+      "answer": 546,
+      "split": "development"
+    },
+    {
+      "id": "unit_time-10",
+      "family": "unit_time",
+      "question": "A workshop lasts 9 hours and 38 minutes. How many minutes is that altogether?",
+      "answer": 578,
+      "split": "development"
+    },
+    {
+      "id": "unit_time-11",
+      "family": "unit_time",
+      "question": "A workshop lasts 9 hours and 36 minutes. How many minutes is that altogether?",
+      "answer": 576,
+      "split": "development"
+    },
+    {
+      "id": "unit_time-12",
+      "family": "unit_time",
+      "question": "A workshop lasts 8 hours and 46 minutes. How many minutes is that altogether?",
+      "answer": 526,
+      "split": "development"
+    },
+    {
+      "id": "unit_time-13",
+      "family": "unit_time",
+      "question": "A workshop lasts 12 hours and 58 minutes. How many minutes is that altogether?",
+      "answer": 778,
+      "split": "development"
+    },
+    {
+      "id": "unit_time-14",
+      "family": "unit_time",
+      "question": "A workshop lasts 10 hours and 21 minutes. How many minutes is that altogether?",
+      "answer": 621,
+      "split": "development"
+    },
+    {
+      "id": "unit_time-15",
+      "family": "unit_time",
+      "question": "A workshop lasts 10 hours and 8 minutes. How many minutes is that altogether?",
+      "answer": 608,
+      "split": "confirmation"
+    },
+    {
+      "id": "unit_time-16",
+      "family": "unit_time",
+      "question": "A workshop lasts 4 hours and 9 minutes. How many minutes is that altogether?",
+      "answer": 249,
+      "split": "confirmation"
+    },
+    {
+      "id": "unit_time-17",
+      "family": "unit_time",
+      "question": "A workshop lasts 7 hours and 6 minutes. How many minutes is that altogether?",
+      "answer": 426,
+      "split": "confirmation"
+    },
+    {
+      "id": "unit_time-18",
+      "family": "unit_time",
+      "question": "A workshop lasts 8 hours and 25 minutes. How many minutes is that altogether?",
+      "answer": 505,
+      "split": "confirmation"
+    },
+    {
+      "id": "unit_time-19",
+      "family": "unit_time",
+      "question": "A workshop lasts 5 hours and 46 minutes. How many minutes is that altogether?",
+      "answer": 346,
+      "split": "confirmation"
+    },
+    {
+      "id": "unit_time-20",
+      "family": "unit_time",
+      "question": "A workshop lasts 5 hours and 21 minutes. How many minutes is that altogether?",
+      "answer": 321,
+      "split": "confirmation"
+    },
+    {
+      "id": "unit_time-21",
+      "family": "unit_time",
+      "question": "A workshop lasts 3 hours and 29 minutes. How many minutes is that altogether?",
+      "answer": 209,
+      "split": "confirmation"
+    },
+    {
+      "id": "unit_time-22",
+      "family": "unit_time",
+      "question": "A workshop lasts 8 hours and 32 minutes. How many minutes is that altogether?",
+      "answer": 512,
+      "split": "confirmation"
+    },
+    {
+      "id": "unit_time-23",
+      "family": "unit_time",
+      "question": "A workshop lasts 12 hours and 8 minutes. How many minutes is that altogether?",
+      "answer": 728,
+      "split": "confirmation"
+    },
+    {
+      "id": "unit_time-24",
+      "family": "unit_time",
+      "question": "A workshop lasts 10 hours and 17 minutes. How many minutes is that altogether?",
+      "answer": 617,
+      "split": "confirmation"
+    }
+  ]
+}
