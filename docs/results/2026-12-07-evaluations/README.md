@@ -59,8 +59,8 @@ questions after the first answer; the recorded parser scores the first answer.
 `fresh_math_screen.json` contains 60 development and 40 confirmation questions
 across four problem families. It has no exact match against the earlier 1,000
 direct-eval questions; overlap with the training corpus has not been checked.
-The two splits use the same four templates, so confirmation measures new
-numbers within those templates, not generalization to unseen wording or families.
+The confirmation split uses separately worded templates in the same four
+families. It measures limited wording transfer, not unseen-family generalization.
 
 `n4_edit_dev_kernel.py` evaluates development questions only on unedited N4,
 an edit that adds half of the N4-minus-base attention output weight change in

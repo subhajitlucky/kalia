@@ -1,6 +1,6 @@
 {
   "seed": 20261207,
-  "provenance": "Programmatically generated for this follow-up; exact question overlap checked against prior 1000 direct-eval questions only. Training-corpus overlap not verified.",
+  "provenance": "Programmatically generated for this follow-up; confirmation uses separately worded templates. Exact question overlap checked against prior 1000 direct-eval questions only. Training-corpus overlap not verified.",
   "rows": [
     {
       "id": "three_step-00",
@@ -110,71 +110,71 @@
     {
       "id": "three_step-15",
       "family": "three_step",
-      "question": "A library has 150 books. It receives 11 books, lends out 68, and then receives 36 more. How many books are there now?",
-      "answer": 129,
+      "question": "A warehouse starts with 149 crates. Workers add 36, remove 25, then add 25. How many crates remain?",
+      "answer": 185,
       "split": "confirmation"
     },
     {
       "id": "three_step-16",
       "family": "three_step",
-      "question": "A library has 171 books. It receives 36 books, lends out 63, and then receives 16 more. How many books are there now?",
-      "answer": 160,
+      "question": "A warehouse starts with 97 crates. Workers add 37, remove 28, then add 47. How many crates remain?",
+      "answer": 153,
       "split": "confirmation"
     },
     {
       "id": "three_step-17",
       "family": "three_step",
-      "question": "A library has 105 books. It receives 16 books, lends out 69, and then receives 44 more. How many books are there now?",
-      "answer": 96,
+      "question": "A warehouse starts with 154 crates. Workers add 32, remove 51, then add 50. How many crates remain?",
+      "answer": 185,
       "split": "confirmation"
     },
     {
       "id": "three_step-18",
       "family": "three_step",
-      "question": "A library has 174 books. It receives 42 books, lends out 63, and then receives 53 more. How many books are there now?",
-      "answer": 206,
+      "question": "A warehouse starts with 179 crates. Workers add 24, remove 39, then add 37. How many crates remain?",
+      "answer": 201,
       "split": "confirmation"
     },
     {
       "id": "three_step-19",
       "family": "three_step",
-      "question": "A library has 168 books. It receives 22 books, lends out 21, and then receives 32 more. How many books are there now?",
-      "answer": 201,
+      "question": "A warehouse starts with 114 crates. Workers add 46, remove 63, then add 35. How many crates remain?",
+      "answer": 132,
       "split": "confirmation"
     },
     {
       "id": "three_step-20",
       "family": "three_step",
-      "question": "A library has 147 books. It receives 31 books, lends out 45, and then receives 51 more. How many books are there now?",
-      "answer": 184,
+      "question": "A warehouse starts with 141 crates. Workers add 26, remove 46, then add 20. How many crates remain?",
+      "answer": 141,
       "split": "confirmation"
     },
     {
       "id": "three_step-21",
       "family": "three_step",
-      "question": "A library has 104 books. It receives 16 books, lends out 24, and then receives 49 more. How many books are there now?",
-      "answer": 145,
+      "question": "A warehouse starts with 187 crates. Workers add 21, remove 26, then add 10. How many crates remain?",
+      "answer": 192,
       "split": "confirmation"
     },
     {
       "id": "three_step-22",
       "family": "three_step",
-      "question": "A library has 117 books. It receives 48 books, lends out 56, and then receives 27 more. How many books are there now?",
-      "answer": 136,
+      "question": "A warehouse starts with 140 crates. Workers add 46, remove 55, then add 35. How many crates remain?",
+      "answer": 166,
       "split": "confirmation"
     },
     {
       "id": "three_step-23",
       "family": "three_step",
-      "question": "A library has 157 books. It receives 32 books, lends out 70, and then receives 17 more. How many books are there now?",
-      "answer": 136,
+      "question": "A warehouse starts with 199 crates. Workers add 39, remove 44, then add 12. How many crates remain?",
+      "answer": 206,
       "split": "confirmation"
     },
     {
       "id": "three_step-24",
       "family": "three_step",
-      "question": "A library has 104 books. It receives 30 books, lends out 63, and then receives 16 more. How many books are there now?",
-      "answer": 87,
+      "question": "A warehouse starts with 106 crates. Workers add 24, remove 70, then add 28. How many crates remain?",
+      "answer": 88,
       "split": "confirmation"
     },
     {
@@ -285,71 +285,71 @@
     {
       "id": "rectangle_area-15",
       "family": "rectangle_area",
-      "question": "A rectangular garden measures 18 meters by 17 meters. What is its area in square meters?",
-      "answer": 306,
+      "question": "A floor is 19 feet long and 32 feet wide. How many square feet does it cover?",
+      "answer": 608,
       "split": "confirmation"
     },
     {
       "id": "rectangle_area-16",
       "family": "rectangle_area",
-      "question": "A rectangular garden measures 30 meters by 19 meters. What is its area in square meters?",
-      "answer": 570,
+      "question": "A floor is 16 feet long and 12 feet wide. How many square feet does it cover?",
+      "answer": 192,
       "split": "confirmation"
     },
     {
       "id": "rectangle_area-17",
       "family": "rectangle_area",
-      "question": "A rectangular garden measures 29 meters by 21 meters. What is its area in square meters?",
-      "answer": 609,
+      "question": "A floor is 34 feet long and 11 feet wide. How many square feet does it cover?",
+      "answer": 374,
       "split": "confirmation"
     },
     {
       "id": "rectangle_area-18",
       "family": "rectangle_area",
-      "question": "A rectangular garden measures 34 meters by 29 meters. What is its area in square meters?",
-      "answer": 986,
+      "question": "A floor is 21 feet long and 25 feet wide. How many square feet does it cover?",
+      "answer": 525,
       "split": "confirmation"
     },
     {
       "id": "rectangle_area-19",
       "family": "rectangle_area",
-      "question": "A rectangular garden measures 36 meters by 22 meters. What is its area in square meters?",
-      "answer": 792,
+      "question": "A floor is 22 feet long and 25 feet wide. How many square feet does it cover?",
+      "answer": 550,
       "split": "confirmation"
     },
     {
       "id": "rectangle_area-20",
       "family": "rectangle_area",
-      "question": "A rectangular garden measures 13 meters by 30 meters. What is its area in square meters?",
-      "answer": 390,
+      "question": "A floor is 19 feet long and 29 feet wide. How many square feet does it cover?",
+      "answer": 551,
       "split": "confirmation"
     },
     {
       "id": "rectangle_area-21",
       "family": "rectangle_area",
-      "question": "A rectangular garden measures 21 meters by 22 meters. What is its area in square meters?",
-      "answer": 462,
+      "question": "A floor is 34 feet long and 25 feet wide. How many square feet does it cover?",
+      "answer": 850,
       "split": "confirmation"
     },
     {
       "id": "rectangle_area-22",
       "family": "rectangle_area",
-      "question": "A rectangular garden measures 26 meters by 15 meters. What is its area in square meters?",
-      "answer": 390,
+      "question": "A floor is 18 feet long and 24 feet wide. How many square feet does it cover?",
+      "answer": 432,
       "split": "confirmation"
     },
     {
       "id": "rectangle_area-23",
       "family": "rectangle_area",
-      "question": "A rectangular garden measures 27 meters by 29 meters. What is its area in square meters?",
-      "answer": 783,
+      "question": "A floor is 13 feet long and 28 feet wide. How many square feet does it cover?",
+      "answer": 364,
       "split": "confirmation"
     },
     {
       "id": "rectangle_area-24",
       "family": "rectangle_area",
-      "question": "A rectangular garden measures 35 meters by 12 meters. What is its area in square meters?",
-      "answer": 420,
+      "question": "A floor is 19 feet long and 21 feet wide. How many square feet does it cover?",
+      "answer": 399,
       "split": "confirmation"
     },
     {
@@ -460,71 +460,71 @@
     {
       "id": "average-15",
       "family": "average",
-      "question": "The total of 10 test scores is 850. What is their average?",
-      "answer": 85,
+      "question": "6 parcels together weigh 714 kilograms. If they weigh the same, how many kilograms does each weigh?",
+      "answer": 119,
       "split": "confirmation"
     },
     {
       "id": "average-16",
       "family": "average",
-      "question": "The total of 9 test scores is 468. What is their average?",
-      "answer": 52,
+      "question": "9 parcels together weigh 747 kilograms. If they weigh the same, how many kilograms does each weigh?",
+      "answer": 83,
       "split": "confirmation"
     },
     {
       "id": "average-17",
       "family": "average",
-      "question": "The total of 9 test scores is 558. What is their average?",
-      "answer": 62,
+      "question": "7 parcels together weigh 595 kilograms. If they weigh the same, how many kilograms does each weigh?",
+      "answer": 85,
       "split": "confirmation"
     },
     {
       "id": "average-18",
       "family": "average",
-      "question": "The total of 6 test scores is 198. What is their average?",
-      "answer": 33,
+      "question": "7 parcels together weigh 903 kilograms. If they weigh the same, how many kilograms does each weigh?",
+      "answer": 129,
       "split": "confirmation"
     },
     {
       "id": "average-19",
       "family": "average",
-      "question": "The total of 12 test scores is 756. What is their average?",
-      "answer": 63,
+      "question": "5 parcels together weigh 185 kilograms. If they weigh the same, how many kilograms does each weigh?",
+      "answer": 37,
       "split": "confirmation"
     },
     {
       "id": "average-20",
       "family": "average",
-      "question": "The total of 4 test scores is 472. What is their average?",
-      "answer": 118,
+      "question": "6 parcels together weigh 582 kilograms. If they weigh the same, how many kilograms does each weigh?",
+      "answer": 97,
       "split": "confirmation"
     },
     {
       "id": "average-21",
       "family": "average",
-      "question": "The total of 9 test scores is 495. What is their average?",
-      "answer": 55,
+      "question": "12 parcels together weigh 1452 kilograms. If they weigh the same, how many kilograms does each weigh?",
+      "answer": 121,
       "split": "confirmation"
     },
     {
       "id": "average-22",
       "family": "average",
-      "question": "The total of 8 test scores is 488. What is their average?",
-      "answer": 61,
+      "question": "11 parcels together weigh 341 kilograms. If they weigh the same, how many kilograms does each weigh?",
+      "answer": 31,
       "split": "confirmation"
     },
     {
       "id": "average-23",
       "family": "average",
-      "question": "The total of 9 test scores is 981. What is their average?",
-      "answer": 109,
+      "question": "12 parcels together weigh 1500 kilograms. If they weigh the same, how many kilograms does each weigh?",
+      "answer": 125,
       "split": "confirmation"
     },
     {
       "id": "average-24",
       "family": "average",
-      "question": "The total of 8 test scores is 496. What is their average?",
-      "answer": 62,
+      "question": "4 parcels together weigh 516 kilograms. If they weigh the same, how many kilograms does each weigh?",
+      "answer": 129,
       "split": "confirmation"
     },
     {
@@ -635,71 +635,71 @@
     {
       "id": "unit_time-15",
       "family": "unit_time",
-      "question": "A workshop lasts 10 hours and 8 minutes. How many minutes is that altogether?",
-      "answer": 608,
+      "question": "A journey takes 7 hours plus another 47 minutes. Express the total duration in minutes.",
+      "answer": 467,
       "split": "confirmation"
     },
     {
       "id": "unit_time-16",
       "family": "unit_time",
-      "question": "A workshop lasts 4 hours and 9 minutes. How many minutes is that altogether?",
-      "answer": 249,
+      "question": "A journey takes 7 hours plus another 21 minutes. Express the total duration in minutes.",
+      "answer": 441,
       "split": "confirmation"
     },
     {
       "id": "unit_time-17",
       "family": "unit_time",
-      "question": "A workshop lasts 7 hours and 6 minutes. How many minutes is that altogether?",
-      "answer": 426,
+      "question": "A journey takes 3 hours plus another 8 minutes. Express the total duration in minutes.",
+      "answer": 188,
       "split": "confirmation"
     },
     {
       "id": "unit_time-18",
       "family": "unit_time",
-      "question": "A workshop lasts 8 hours and 25 minutes. How many minutes is that altogether?",
-      "answer": 505,
+      "question": "A journey takes 8 hours plus another 3 minutes. Express the total duration in minutes.",
+      "answer": 483,
       "split": "confirmation"
     },
     {
       "id": "unit_time-19",
       "family": "unit_time",
-      "question": "A workshop lasts 5 hours and 46 minutes. How many minutes is that altogether?",
-      "answer": 346,
+      "question": "A journey takes 11 hours plus another 6 minutes. Express the total duration in minutes.",
+      "answer": 666,
       "split": "confirmation"
     },
     {
       "id": "unit_time-20",
       "family": "unit_time",
-      "question": "A workshop lasts 5 hours and 21 minutes. How many minutes is that altogether?",
-      "answer": 321,
+      "question": "A journey takes 10 hours plus another 26 minutes. Express the total duration in minutes.",
+      "answer": 626,
       "split": "confirmation"
     },
     {
       "id": "unit_time-21",
       "family": "unit_time",
-      "question": "A workshop lasts 3 hours and 29 minutes. How many minutes is that altogether?",
-      "answer": 209,
+      "question": "A journey takes 5 hours plus another 8 minutes. Express the total duration in minutes.",
+      "answer": 308,
       "split": "confirmation"
     },
     {
       "id": "unit_time-22",
       "family": "unit_time",
-      "question": "A workshop lasts 8 hours and 32 minutes. How many minutes is that altogether?",
-      "answer": 512,
+      "question": "A journey takes 8 hours plus another 33 minutes. Express the total duration in minutes.",
+      "answer": 513,
       "split": "confirmation"
     },
     {
       "id": "unit_time-23",
       "family": "unit_time",
-      "question": "A workshop lasts 12 hours and 8 minutes. How many minutes is that altogether?",
-      "answer": 728,
+      "question": "A journey takes 4 hours plus another 11 minutes. Express the total duration in minutes.",
+      "answer": 251,
       "split": "confirmation"
     },
     {
       "id": "unit_time-24",
       "family": "unit_time",
-      "question": "A workshop lasts 10 hours and 17 minutes. How many minutes is that altogether?",
-      "answer": 617,
+      "question": "A journey takes 3 hours plus another 43 minutes. Express the total duration in minutes.",
+      "answer": 223,
       "split": "confirmation"
     }
   ]
