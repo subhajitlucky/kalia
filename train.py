@@ -5,6 +5,7 @@ import csv
 import math
 import os
 import shutil
+import tempfile
 import time
 from pathlib import Path
 
@@ -227,19 +228,33 @@ def build_optimizer(model, train_cfg: dict):
     )
 
 
-def save_checkpoint(path: Path, model, optimizer, step: int, tokens: int, config: dict) -> None:
+def save_checkpoint(path: Path, model, optimizer, step: int, tokens: int, config: dict, scaler=None) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     raw = model.module if hasattr(model, "module") else model
-    torch.save(
-        {
-            "model": raw.state_dict(),
-            "optimizer": optimizer.state_dict(),
-            "step": step,
-            "tokens": tokens,
-            "config": config,
-        },
-        path,
-    )
+    payload = {
+        "model": raw.state_dict(),
+        "optimizer": optimizer.state_dict(),
+        "step": step,
+        "tokens": tokens,
+        "config": config,
+    }
+    if scaler is not None:
+        payload["scaler"] = scaler.state_dict()
+    fd, temp_name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=path.parent)
+    os.close(fd)
+    try:
+        torch.save(payload, temp_name)
+        os.replace(temp_name, path)
+    finally:
+        if os.path.exists(temp_name):
+            os.unlink(temp_name)
+
+
+def scaler_step_succeeded(scaler, optimizer) -> bool:
+    previous_scale = scaler.get_scale()
+    scaler.step(optimizer)
+    scaler.update()
+    return scaler.get_scale() >= previous_scale
 
 
 def push_to_hub(local_path: Path, repo_id: str, path_in_repo: str) -> None:
@@ -529,6 +544,8 @@ def main(argv=None) -> None:
             # fail; this is the same optimizer the run would build at step 0.
             print("resume: checkpoint has no optimizer state; "
                   "starting a fresh optimizer")
+        if "scaler" in ckpt and ckpt["scaler"]:
+            scaler.load_state_dict(ckpt["scaler"])
         start_step, tokens_seen = ckpt["step"], ckpt["tokens"]
         # Schedule origin, for continual updates.
         #
@@ -854,14 +871,17 @@ def main(argv=None) -> None:
             lr = train_cfg["learning_rate"] * scale
             for group in optimizer.param_groups:
                 group["lr"] = group["base_lr"] * scale
-            scaler.step(optimizer)
-            scaler.update()
+            updated = scaler_step_succeeded(scaler, optimizer)
+            tokens_seen += tokens_per_step
+            if not updated:
+                if is_master:
+                    print("optimizer update skipped due to non-finite gradients; retrying step")
+                continue
 
             if ema_state is not None:
                 raw = model.module if hasattr(model, "module") else model
                 update_ema(ema_state, raw.state_dict(), train_cfg["ema_decay"])
 
-            tokens_seen += tokens_per_step
             step += 1
 
             if is_master and step % train_cfg["log_interval"] == 0:
@@ -995,7 +1015,7 @@ def main(argv=None) -> None:
                 time.time() - last_ckpt_time
             ) / 60 >= train_cfg["checkpoint_interval_minutes"]
             if due and is_master:
-                save_checkpoint(ckpt_path, model, optimizer, step, tokens_seen, config)
+                save_checkpoint(ckpt_path, model, optimizer, step, tokens_seen, config, scaler)
                 print(f"checkpoint saved at step {step}")
                 if args.hub_repo:
                     push_to_hub(ckpt_path, args.hub_repo, "checkpoints/ckpt.pt")
@@ -1004,7 +1024,7 @@ def main(argv=None) -> None:
                 last_ckpt_time = time.time()
 
         if is_master:
-            save_checkpoint(ckpt_path, model, optimizer, step, tokens_seen, config)
+            save_checkpoint(ckpt_path, model, optimizer, step, tokens_seen, config, scaler)
             print(f"final checkpoint saved at step {step}")
             if args.hub_repo:
                 push_to_hub(ckpt_path, args.hub_repo, "checkpoints/ckpt.pt")

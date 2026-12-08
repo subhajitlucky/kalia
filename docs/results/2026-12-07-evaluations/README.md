@@ -90,3 +90,19 @@ These are point-estimate gate failures, not independently verified statistical
 significance. The comparison is between separate runs; the source regression
 manifest does not pin dataset revisions or the datasets package version. The
 unavailable registered BF16 math readout remains an independent limitation.
+
+## X65 QA scoring correction
+
+The original substring check could score a contradictory or unrelated later
+mention as correct. For example, the chat output named Earth first and Jupiter
+later, and it gave an incorrect count of days before including the digit 7 in
+an unrelated list. The revised offline screen matches whole tokens in the
+first sentence or line. On the saved 20 QA outputs, base remains 1/20 and chat
+changes from 8/20 to 5/20. The rescore and source-file hash are preserved in
+`x65_qa_v2_rescore.json`.
+
+This is a conservative exploratory heuristic, not a new registered gate. It can
+miss a correct answer in a later sentence and can accept a negated answer.
+The historical result remains intact, and human review is needed for semantic
+correctness. The revised runner uses a separate output filename and marks its
+bars exploratory so it cannot overwrite or silently replace the old result.

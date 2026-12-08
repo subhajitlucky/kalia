@@ -57,3 +57,56 @@ def test_n4_resume_does_not_fall_back_to_x64(kernel, failure, monkeypatch):
     with pytest.raises(error):
         job.local_ckpt("test credential")
     assert requests == [job.HF_RUN]
+
+
+def test_failed_checkpoint_write_preserves_previous_file(tmp_path, monkeypatch):
+    import train
+    import torch
+
+    path = tmp_path / "ckpt.pt"
+    path.write_bytes(b"previous checkpoint")
+    model = torch.nn.Linear(2, 2)
+    optimizer = torch.optim.SGD(model.parameters(), lr=0.1)
+
+    def interrupted_save(_payload, destination):
+        with open(destination, "wb") as handle:
+            handle.write(b"partial")
+        raise OSError("disk full")
+
+    monkeypatch.setattr(train.torch, "save", interrupted_save)
+    with pytest.raises(OSError, match="disk full"):
+        train.save_checkpoint(path, model, optimizer, 1, 2, {})
+    assert path.read_bytes() == b"previous checkpoint"
+    assert list(tmp_path.iterdir()) == [path]
+
+
+def test_scaler_reports_skipped_nonfinite_update():
+    import torch
+    from train import scaler_step_succeeded
+
+    parameter = torch.nn.Parameter(torch.tensor(1.0))
+    optimizer = torch.optim.SGD([parameter], lr=0.1)
+    scaler = torch.amp.GradScaler("cpu")
+    scaler.scale(parameter * torch.tensor(float("inf"))).backward()
+    assert not scaler_step_succeeded(scaler, optimizer)
+    assert parameter.item() == 1.0
+    optimizer.zero_grad(set_to_none=True)
+    scaler.scale(parameter.square()).backward()
+    assert scaler_step_succeeded(scaler, optimizer)
+    assert parameter.item() < 1.0
+
+
+def test_checkpoint_round_trips_scaler_state(tmp_path):
+    import torch
+    from train import save_checkpoint
+
+    model = torch.nn.Linear(2, 2)
+    optimizer = torch.optim.SGD(model.parameters(), lr=0.1)
+    scaler = torch.amp.GradScaler("cpu")
+    scaler.scale(model(torch.ones(1, 2)).sum()).backward()
+    scaler.step(optimizer)
+    scaler.update()
+    path = tmp_path / "ckpt.pt"
+    save_checkpoint(path, model, optimizer, 1, 2, {}, scaler)
+    restored = torch.load(path, weights_only=False)
+    assert restored["scaler"] == scaler.state_dict()

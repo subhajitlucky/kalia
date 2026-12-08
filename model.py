@@ -1503,9 +1503,11 @@ class GPT(nn.Module):
         top_k: int | None = 200,
         generator: torch.Generator | None = None,
         prefix_embeds: torch.Tensor | None = None,
+        eos_token_id: int | None = None,
     ) -> torch.Tensor:
         was_training = self.training
         self.eval()
+        finished = torch.zeros(idx.size(0), dtype=torch.bool, device=idx.device)
         for _ in range(max_new_tokens):
             if prefix_embeds is not None:
                 keep = max(1, self.cfg.context_len - prefix_embeds.size(1))
@@ -1519,7 +1521,12 @@ class GPT(nn.Module):
                 logits = logits.masked_fill(logits < top, float("-inf"))
             probs = F.softmax(logits, dim=-1)
             sample = torch.multinomial(probs, num_samples=1, generator=generator)
+            if eos_token_id is not None:
+                sample = torch.where(finished[:, None], eos_token_id, sample)
+                finished |= sample[:, 0] == eos_token_id
             idx = torch.cat((idx, sample), dim=1)
+            if eos_token_id is not None and bool(finished.all()):
+                break
         if was_training:
             self.train()
         return idx

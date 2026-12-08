@@ -2089,3 +2089,15 @@ checkpoint. Preserve both the math and regression results; investigate the
 retention regression before spending more on the N4 continuation. Raw per-task
 results, original manifest and a derived hash-bound aggregate are in
 `docs/results/2026-12-07-evaluations/n4_regression/`.
+
+## D124 — X65 QA substring false positives corrected in exploratory scorer
+
+The saved X65 QA output shows the substring scorer credited Jupiter after an
+initial Earth answer and the digit 7 inside a later unrelated list after an
+incorrect answer. A first-sentence whole-token screen changes chat QA from
+8/20 to 5/20 and leaves base at 1/20. The stricter screen also excludes a
+correct water formula in a second sentence, so it remains a heuristic, not a
+semantic-quality verdict. Historical output and preregistered results are
+preserved. The revised runner marks its gate exploratory and writes to a
+separate file. Raw score changes and limits are documented in
+`docs/results/2026-12-07-evaluations/`.

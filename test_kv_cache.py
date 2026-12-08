@@ -229,3 +229,36 @@ def test_engine_cache_matches_recompute() -> None:
     assert cached.kv_cache_active
     assert run_engine(plain, "abc") == run_engine(cached, "abc")
 
+
+
+def test_cached_engine_continues_after_context_fills() -> None:
+    model = GPT(GPTConfig(vocab_size=256, n_layer=1, n_head=2,
+                          n_embd=16, context_len=8)).eval()
+    engines = [KaliaEngine(DEFAULT_SPECS["kalia-v031"], model, CharEncoding(),
+                           torch.device("cpu"), max_new_tokens=4,
+                           chat_template="plain", use_kv_cache=cache)
+               for cache in (False, True)]
+    completions = []
+    for engine in engines:
+        original_sample = engine._sample_next
+        engine._sample_next = lambda *args, **kwargs: 65
+        events = list(engine.generate_events("abcdefg", max_new_tokens=4, temperature=0))
+        completions.append(events[-1]["completion_tokens"])
+        engine._sample_next = original_sample
+    assert completions == [4, 4]
+    assert run_engine(engines[0], "abcdefg", 4) == run_engine(engines[1], "abcdefg", 4)
+
+
+def test_generate_stops_at_optional_eos() -> None:
+    model = tiny_model()
+    eos = 3
+
+    def forward(idx, *args, **kwargs):
+        logits = torch.full((idx.size(0), idx.size(1), model.cfg.vocab_size), -100.0)
+        logits[:, :, eos] = 100.0
+        return logits, None
+
+    model.forward = forward
+    prompt = torch.tensor([[1, 2]])
+    assert model.generate(prompt, max_new_tokens=4, top_k=1, eos_token_id=eos).tolist() == [[1, 2, eos]]
+    assert model.generate(prompt, max_new_tokens=4, top_k=1).shape[1] == 6

@@ -70,9 +70,7 @@ def main() -> None:
     model = GPT(cfg)
     model.load_state_dict(payload["model"])
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    model = model.to(device).eval()
-    if device == "cuda":
-        model = model.half()
+    model = model.to(device).float().eval()
     print("checkpoint", ckpt, "device", device, flush=True)
 
     import tiktoken
@@ -81,8 +79,15 @@ def main() -> None:
     def generate(prompt: str) -> str:
         ids = torch.tensor([enc.encode_ordinary(prompt)], dtype=torch.long, device=device)
         with torch.inference_mode():
-            out = model.generate(ids, max_new_tokens=MAX_NEW, temperature=1.0, top_k=1)
-        return enc.decode(out[0, ids.size(1):].tolist())
+            generated = []
+            for _ in range(MAX_NEW):
+                logits, _ = model(ids[:, -model.cfg.context_len:])
+                token = int(logits[0, -1].argmax())
+                if token == enc.eot_token:
+                    break
+                generated.append(token)
+                ids = torch.cat((ids, torch.tensor([[token]], device=device)), dim=1)
+        return enc.decode(generated)
 
     rows = []
     for q, gold in make_eval():
@@ -94,7 +99,7 @@ def main() -> None:
 
     n = len(rows)
     metrics = {
-        "experiment": "N4-smoke-direct",
+        "experiment": "N4-smoke-direct-fp32-eos",
         "n": n,
         "accuracy": sum(r["ok"] for r in rows) / n,
         "format_rate": sum(r["format_ok"] for r in rows) / n,
@@ -117,7 +122,7 @@ def main() -> None:
         api = HfApi(token=token)
         for name in ("metrics.json", "results.json"):
             api.upload_file(path_or_fileobj=str(out / name),
-                            path_in_repo=f"evals/N4_smoke_direct_{name}",
+                            path_in_repo=f"evals/N4_smoke_direct_fp32_eos_{name}",
                             repo_id=HF_REPO)
         print("uploaded N4 direct artifacts", flush=True)
 

@@ -1,0 +1,263 @@
+{
+  "experiment": "X65-chat-eval-qa-v2-offline-rescore",
+  "source_sha256": "8d47347b94a20c105038b642e254f00d81afd83136f3ab926010d6784c575512",
+  "scoring": "first sentence or line, normalized whole-token answer match",
+  "gate_eligible": false,
+  "limitations": "Heuristic can reject correct answers in later sentences and can accept a negated answer. Human review required.",
+  "arms": {
+    "base": {
+      "n": 20,
+      "previous_correct": 1,
+      "revised_correct": 1,
+      "rows": [
+        {
+          "prompt": "What is the capital of France?",
+          "gold": "paris",
+          "old_ok": false,
+          "revised_ok": false
+        },
+        {
+          "prompt": "What is the capital of Japan?",
+          "gold": "tokyo",
+          "old_ok": false,
+          "revised_ok": false
+        },
+        {
+          "prompt": "What is 2 + 2?",
+          "gold": "4",
+          "old_ok": false,
+          "revised_ok": false
+        },
+        {
+          "prompt": "What is 3 times 3?",
+          "gold": "9",
+          "old_ok": false,
+          "revised_ok": false
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "gold": "jupiter",
+          "old_ok": false,
+          "revised_ok": false
+        },
+        {
+          "prompt": "Which planet is known as the red planet?",
+          "gold": "mars",
+          "old_ok": false,
+          "revised_ok": false
+        },
+        {
+          "prompt": "What is the chemical formula for water?",
+          "gold": "h2o",
+          "old_ok": false,
+          "revised_ok": false
+        },
+        {
+          "prompt": "What is the largest ocean on Earth?",
+          "gold": "pacific",
+          "old_ok": false,
+          "revised_ok": false
+        },
+        {
+          "prompt": "Who wrote Romeo and Juliet?",
+          "gold": "shakespeare",
+          "old_ok": false,
+          "revised_ok": false
+        },
+        {
+          "prompt": "What is the opposite of big?",
+          "gold": "small",
+          "old_ok": false,
+          "revised_ok": false
+        },
+        {
+          "prompt": "How many days are in a week?",
+          "gold": "seven|7",
+          "old_ok": false,
+          "revised_ok": false
+        },
+        {
+          "prompt": "At sea level, at what temperature Celsius does water boil?",
+          "gold": "100",
+          "old_ok": false,
+          "revised_ok": false
+        },
+        {
+          "prompt": "What is the fastest land animal?",
+          "gold": "cheetah",
+          "old_ok": false,
+          "revised_ok": false
+        },
+        {
+          "prompt": "What is the currency of Japan?",
+          "gold": "yen",
+          "old_ok": true,
+          "revised_ok": true
+        },
+        {
+          "prompt": "What language is spoken in Brazil?",
+          "gold": "portuguese",
+          "old_ok": false,
+          "revised_ok": false
+        },
+        {
+          "prompt": "On which continent is Egypt?",
+          "gold": "africa",
+          "old_ok": false,
+          "revised_ok": false
+        },
+        {
+          "prompt": "How many legs does a spider have?",
+          "gold": "eight|8",
+          "old_ok": false,
+          "revised_ok": false
+        },
+        {
+          "prompt": "What is the chemical symbol for gold?",
+          "gold": "au",
+          "old_ok": false,
+          "revised_ok": false
+        },
+        {
+          "prompt": "Which planet is closest to the sun?",
+          "gold": "mercury",
+          "old_ok": false,
+          "revised_ok": false
+        },
+        {
+          "prompt": "What is 5 + 7?",
+          "gold": "12",
+          "old_ok": false,
+          "revised_ok": false
+        }
+      ]
+    },
+    "chat": {
+      "n": 20,
+      "previous_correct": 8,
+      "revised_correct": 5,
+      "rows": [
+        {
+          "prompt": "What is the capital of France?",
+          "gold": "paris",
+          "old_ok": true,
+          "revised_ok": true
+        },
+        {
+          "prompt": "What is the capital of Japan?",
+          "gold": "tokyo",
+          "old_ok": true,
+          "revised_ok": true
+        },
+        {
+          "prompt": "What is 2 + 2?",
+          "gold": "4",
+          "old_ok": false,
+          "revised_ok": false
+        },
+        {
+          "prompt": "What is 3 times 3?",
+          "gold": "9",
+          "old_ok": false,
+          "revised_ok": false
+        },
+        {
+          "prompt": "What is the largest planet in our solar system?",
+          "gold": "jupiter",
+          "old_ok": true,
+          "revised_ok": false
+        },
+        {
+          "prompt": "Which planet is known as the red planet?",
+          "gold": "mars",
+          "old_ok": false,
+          "revised_ok": false
+        },
+        {
+          "prompt": "What is the chemical formula for water?",
+          "gold": "h2o",
+          "old_ok": true,
+          "revised_ok": false
+        },
+        {
+          "prompt": "What is the largest ocean on Earth?",
+          "gold": "pacific",
+          "old_ok": true,
+          "revised_ok": true
+        },
+        {
+          "prompt": "Who wrote Romeo and Juliet?",
+          "gold": "shakespeare",
+          "old_ok": false,
+          "revised_ok": false
+        },
+        {
+          "prompt": "What is the opposite of big?",
+          "gold": "small",
+          "old_ok": true,
+          "revised_ok": true
+        },
+        {
+          "prompt": "How many days are in a week?",
+          "gold": "seven|7",
+          "old_ok": true,
+          "revised_ok": false
+        },
+        {
+          "prompt": "At sea level, at what temperature Celsius does water boil?",
+          "gold": "100",
+          "old_ok": false,
+          "revised_ok": false
+        },
+        {
+          "prompt": "What is the fastest land animal?",
+          "gold": "cheetah",
+          "old_ok": false,
+          "revised_ok": false
+        },
+        {
+          "prompt": "What is the currency of Japan?",
+          "gold": "yen",
+          "old_ok": true,
+          "revised_ok": true
+        },
+        {
+          "prompt": "What language is spoken in Brazil?",
+          "gold": "portuguese",
+          "old_ok": false,
+          "revised_ok": false
+        },
+        {
+          "prompt": "On which continent is Egypt?",
+          "gold": "africa",
+          "old_ok": false,
+          "revised_ok": false
+        },
+        {
+          "prompt": "How many legs does a spider have?",
+          "gold": "eight|8",
+          "old_ok": false,
+          "revised_ok": false
+        },
+        {
+          "prompt": "What is the chemical symbol for gold?",
+          "gold": "au",
+          "old_ok": false,
+          "revised_ok": false
+        },
+        {
+          "prompt": "Which planet is closest to the sun?",
+          "gold": "mercury",
+          "old_ok": false,
+          "revised_ok": false
+        },
+        {
+          "prompt": "What is 5 + 7?",
+          "gold": "12",
+          "old_ok": false,
+          "revised_ok": false
+        }
+      ]
+    }
+  }
+}

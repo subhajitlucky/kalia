@@ -556,9 +556,19 @@ class KaliaEngine:
                         break
 
                 if cache is not None:
-                    if len(generated) >= max_new or cache.remaining <= 0:
+                    if len(generated) >= max_new:
                         break
-                    logits = self.model.forward_with_cache(token, cache)
+                    if cache.remaining <= 0:
+                        # Recompute the rolling window once the fixed cache is full.
+                        idx = torch.tensor(
+                            [(prompt_ids + generated)[-self.context_len:]],
+                            dtype=torch.long,
+                            device=self.device,
+                        )
+                        cache = None
+                        logits = None
+                    else:
+                        logits = self.model.forward_with_cache(token, cache)
                 else:
                     idx = torch.cat((idx, token), dim=1)
                     logits = None

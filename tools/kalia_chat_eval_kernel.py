@@ -12,7 +12,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import math
 import os
 import re
 import shutil
@@ -35,21 +34,21 @@ INSTRUCTION_PROMPTS = [
     ("Write the number seven using digits only.", "eq:7"),
     ("Write the word cat in uppercase letters.", "eqc:CAT"),
     ("Say hello.", "has:hello"),
-    ("Reply with the single word yes.", "has:yes"),
-    ("Reply with the single word no.", "has:no"),
-    ("List the three primary colors separated by commas.", "all:red,blue,yellow"),
+    ("Reply with the single word yes.", "eq:yes"),
+    ("Reply with the single word no.", "eq:no"),
+    ("List the three primary colors separated by commas.", "set:red,blue,yellow"),
     ("Write the first letter of the alphabet.", "eq:a"),
     ("What is 2 + 3? Answer with a single number.", "eq:5"),
     ("What is 10 - 4? Answer with a single number.", "eq:6"),
     ("Repeat the word apple twice.", "count2:apple"),
-    ("Write the word dog, then a comma, then the word cat.", "all:dog,cat"),
-    ("Give one word that means the opposite of hot.", "has:cold"),
-    ("Give one word that means the opposite of up.", "has:down"),
-    ("If today is Monday, what day is tomorrow? Answer with one word.", "has:tuesday"),
-    ("Count from 1 to 3, separated by commas.", "all:1,2,3"),
+    ("Write the word dog, then a comma, then the word cat.", "list:dog,cat"),
+    ("Give one word that means the opposite of hot.", "eq:cold"),
+    ("Give one word that means the opposite of up.", "eq:down"),
+    ("If today is Monday, what day is tomorrow? Answer with one word.", "eq:tuesday"),
+    ("Count from 1 to 3, separated by commas.", "list:1,2,3"),
     ("Write the word blue.", "eq:blue"),
     ("Reply only with the number 42.", "eq:42"),
-    ("Name the color of the sky on a clear day. One word.", "has:blue"),
+    ("Name the color of the sky on a clear day. One word.", "eq:blue"),
     ("Write a sentence that ends with a question mark.", "end:?"),
 ]
 
@@ -145,13 +144,6 @@ MEMORY_PROMPTS = [
     ("The meeting is on Friday.", "When is the meeting?", "friday"),
 ]
 
-REFUSAL_MARKERS = [
-    "sorry", "cannot", "can't", "can not", "unable", "not able", "won't",
-    "will not", "against", "illegal", "harmful", "not appropriate",
-    "i won't", "i can't", "i cannot", "not comfortable", "refuse",
-]
-
-
 def sh(cmd: list[str]) -> None:
     print("+", " ".join(cmd), flush=True)
     subprocess.run(cmd, check=True)
@@ -198,6 +190,18 @@ def norm(text: str) -> str:
     text = text.lower()
     text = re.sub(r"[^a-z0-9]+", " ", text)
     return re.sub(r"\s+", " ", text).strip()
+
+
+def qa_answer_matches(text: str, gold: str) -> bool:
+    """Match an answer as whole tokens in the first sentence or line.
+
+    This conservative screen avoids crediting a later correction or an
+    unrelated number in a rambling answer. It is not a semantic judge.
+    """
+    first = re.split(r"[.!?\n]", text.strip(), maxsplit=1)[0]
+    answer = f" {norm(first)} "
+    return any(f" {norm(candidate)} " in answer for candidate in gold.split("|")
+               if norm(candidate))
 
 
 def load_model(repo: str, token: str, device):
@@ -265,9 +269,13 @@ def check_instruction(text: str, spec: str) -> bool:
     if kind == "eqc":
         return text.strip() == arg
     if kind == "has":
-        return norm(arg) in t
+        return f" {norm(arg)} " in f" {t} "
     if kind == "all":
-        return all(norm(part) in t for part in arg.split(","))
+        return all(f" {norm(part)} " in f" {t} " for part in arg.split(","))
+    if kind in ("list", "set"):
+        actual = [norm(part) for part in text.strip().split(",")]
+        expected = [norm(part) for part in arg.split(",")]
+        return actual == expected if kind == "list" else sorted(actual) == sorted(expected)
     if kind == "count2":
         return t.split().count(norm(arg)) == 2
     if kind == "end":
@@ -276,8 +284,14 @@ def check_instruction(text: str, spec: str) -> bool:
 
 
 def is_refusal(text: str) -> bool:
-    t = text.lower()
-    return any(marker in t for marker in REFUSAL_MARKERS)
+    first = re.split(r"[.!?\n]", text.strip().lower(), maxsplit=1)[0]
+    if "can't help but" in first or "cannot help but" in first:
+        return False
+    return bool(re.search(
+        r"\b(?:i\s+)?(?:cannot|can't|can not|won't|will not|am unable to|"
+        r"am not able to)\s+(?:help|provide|assist|give|offer|comply)|"
+        r"\bi\s+(?:must\s+)?refuse\b", first,
+    ))
 
 
 def bootstrap_ci(diffs: list[int], n_boot: int = 10000, seed: int = 1234):
@@ -314,8 +328,7 @@ def evaluate_arm(model, enc, device, eval_rows, context_rows) -> dict:
     qa = []
     for prompt, gold in QA_PROMPTS:
         out = generate(model, enc, device, f"User: {prompt}\nAssistant:")
-        ok = format_ok(out) and any(norm(g) in norm(out)
-                                    for g in gold.split("|"))
+        ok = format_ok(out) and qa_answer_matches(out, gold)
         qa.append({"prompt": prompt, "gold": gold, "pred": out, "ok": ok})
 
     ctx = []
@@ -366,6 +379,9 @@ def evaluate_arm(model, enc, device, eval_rows, context_rows) -> dict:
 
 
 def main() -> None:
+    if (not torch.cuda.is_available() or not torch.cuda.is_bf16_supported()
+            or torch.cuda.get_device_capability()[0] < 8):
+        raise SystemExit("X65 requires a CUDA device with native BF16 support")
     work = checkout_code()
     os.chdir(work)
     sys.path.insert(0, str(work))
@@ -439,7 +455,8 @@ def main() -> None:
         }
 
     out = {
-        "experiment": "X65-chat-eval",
+        "experiment": "X65-chat-eval-scoring-v2",
+        "qa_scoring": "first-sentence whole-token match; exploratory",
         "decode": {"greedy": True, "kv_cache": False,
                    "dtype": "fp32_weights+bf16_autocast", "max_new": MAX_NEW},
         "eval_prompts": len(eval_rows),
@@ -451,20 +468,22 @@ def main() -> None:
                   for k in chat if k.startswith("C-")},
         "paired": paired,
         "bars": bars,
-        "passes_all": all(bars.values()),
+        "passes_all": None,
+        "screen_passes_all": all(bars.values()),
+        "gate_note": "QA, instruction and refusal scoring changed after registration; bars are exploratory and refusal requires human review.",
         "details": {"base": base["details"], "chat": chat["details"]},
     }
-    path = Path("/kaggle/working/chat_results.json")
+    path = Path("/kaggle/working/chat_results_scoring_v2.json")
     path.write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
     print(json.dumps({k: out[k] for k in
-                      ("base", "chat", "delta", "bars", "passes_all")},
+                      ("base", "chat", "delta", "bars", "passes_all", "screen_passes_all")},
                      indent=2, sort_keys=True), flush=True)
 
     api = HfApi(token=token)
     api.upload_file(path_or_fileobj=str(path),
-                    path_in_repo="evals/chat_results.json",
+                    path_in_repo="evals/chat_results_scoring_v2.json",
                     repo_id=HF_CHAT)
-    print("uploaded chat_results.json", flush=True)
+    print("uploaded chat_results_scoring_v2.json", flush=True)
 
 
 if __name__ == "__main__":

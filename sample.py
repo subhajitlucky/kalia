@@ -34,8 +34,13 @@ def generate_text(
     model = load_model(ckpt_path, device)
     ids = encoder.encode_ordinary(prompt)
     idx = torch.tensor(ids, dtype=torch.long, device=device).unsqueeze(0)
-    out = model.generate(idx, max_new_tokens=max_new_tokens, temperature=temperature, top_k=top_k)
-    return encoder.decode(out[0].tolist())
+    eos_token_id = getattr(encoder, "eot_token", None)
+    out = model.generate(idx, max_new_tokens=max_new_tokens, temperature=temperature,
+                         top_k=top_k, eos_token_id=eos_token_id)
+    tokens = out[0].tolist()
+    if len(tokens) > len(ids) and eos_token_id is not None and tokens[-1] == eos_token_id:
+        tokens.pop()
+    return encoder.decode(tokens)
 
 
 def main() -> None:

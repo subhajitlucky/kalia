@@ -301,9 +301,17 @@ def main() -> None:
             if micro % GRAD_ACCUM == 0:
                 scaler.unscale_(opt)
                 torch.nn.utils.clip_grad_norm_(model.parameters(), GRAD_CLIP)
+                previous_scale = scaler.get_scale()
                 scaler.step(opt)
                 scaler.update()
                 opt.zero_grad(set_to_none=True)
+                if scaler.get_scale() < previous_scale:
+                    print("optimizer update skipped due to non-finite gradients", flush=True)
+                    if (time.time() - t0) / 60 > MAX_MINUTES:
+                        print("MAX_MINUTES reached; stopping", flush=True)
+                        stop = True
+                        break
+                    continue
                 global_step += 1
                 if global_step % 20 == 0:
                     rec = {"epoch": epoch, "step": global_step,
@@ -319,10 +327,14 @@ def main() -> None:
         if not stop and micro % GRAD_ACCUM:
             scaler.unscale_(opt)
             torch.nn.utils.clip_grad_norm_(model.parameters(), GRAD_CLIP)
+            previous_scale = scaler.get_scale()
             scaler.step(opt)
             scaler.update()
             opt.zero_grad(set_to_none=True)
-            global_step += 1
+            if scaler.get_scale() >= previous_scale:
+                global_step += 1
+            else:
+                print("partial optimizer update skipped due to non-finite gradients", flush=True)
 
         val = evaluate(model, val_rows, device)
         print("epoch", epoch, "val_loss", round(val, 5),
