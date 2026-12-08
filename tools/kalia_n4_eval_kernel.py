@@ -34,6 +34,12 @@ REVISIONS = {
 MAX_NEW = 96
 
 
+def parse_answer(text: str) -> int | None:
+    first_response = text.split("<|endoftext|>", 1)[0]
+    match = re.search(r"The answer is\s*(-?\d+)", first_response)
+    return int(match.group(1)) if match else None
+
+
 def find_code_root() -> str:
     hits = sorted(glob.glob("/kaggle/input/**/model.py", recursive=True))
     preferred = [p for p in hits if "/kalia-code-dev/" in p]
@@ -67,7 +73,7 @@ def main() -> None:
     sys.path.insert(0, work)
     from model import GPT, GPTConfig
     from huggingface_hub import HfApi, hf_hub_download
-    from tools.analyze_n4_gate import CHECKPOINTS, DATA_REVISION, EVAL_DATA, EVAL_PREFIX, INFERENCE
+    from tools.analyze_n4_gate import CHECKPOINTS, DATA_REVISION, EVAL_DATA, INFERENCE
     from tools.analyze_n4_gate import ROW_FILES, SET_SIZES, sha256_file
 
     datasets = []
@@ -111,9 +117,15 @@ def main() -> None:
                                device=device)
             with torch.inference_mode(), torch.autocast(
                     device_type="cuda", dtype=torch.bfloat16):
-                out = model.generate(ids, max_new_tokens=MAX_NEW,
-                                     temperature=1.0, top_k=1)
-            return enc.decode(out[0, ids.size(1):].tolist())
+                generated = []
+                for _ in range(MAX_NEW):
+                    logits, _ = model(ids[:, -model.cfg.context_len:])
+                    token = int(logits[0, -1].argmax())
+                    if token == enc.eot_token:
+                        break
+                    generated.append(token)
+                    ids = torch.cat((ids, torch.tensor([[token]], device=device)), dim=1)
+            return enc.decode(generated)
 
         # Numerics gate: full fp16 weights produced word salad in v1. The N4
         # arm was trained on this exact template, so a sane instrument must
@@ -125,7 +137,7 @@ def main() -> None:
             samples = []
             for rec in probe:
                 text = generate(f"Q: {rec['q']}\nA:")
-                hit = re.search(r"The answer is\s*(-?\d+)", text) is not None
+                hit = parse_answer(text) is not None
                 hits += int(hit)
                 if len(samples) < 5:
                     samples.append(text[:240])
@@ -145,12 +157,11 @@ def main() -> None:
         rows = []
         for i, rec in enumerate(problems):
             text = generate(f"Q: {rec['q']}\nA:")
-            m = re.search(r"The answer is\s*(-?\d+)", text)
-            pred = int(m.group(1)) if m else None
+            pred = parse_answer(text)
             rows.append({
                 "set": rec["set"], "q": rec["q"], "gold": rec["gold"],
                 "family": rec["family"], "pred": pred,
-                "ok": pred == rec["gold"], "format_ok": m is not None,
+                "ok": pred == rec["gold"], "format_ok": pred is not None,
                 "raw": text,
             })
             if (i + 1) % 25 == 0:
@@ -181,7 +192,7 @@ def main() -> None:
             "accuracy": sum(r["ok"] for r in rows) / n,
             "format_rate": sum(r["format_ok"] for r in rows) / n,
             "max_new": MAX_NEW,
-            "inference": INFERENCE,
+            "inference": INFERENCE + "+eos_stop",
             "by_set": by_set,
             "by_family": by_family,
         }
@@ -200,8 +211,8 @@ def main() -> None:
             torch.cuda.empty_cache()
 
         manifest = {
-            "schema": 2,
-            "inference": INFERENCE,
+            "schema": 3,
+            "inference": INFERENCE + "+eos_stop",
             "numerics_probe": probe_summary,
             "checkpoints": CHECKPOINTS,
             "checkpoint_revisions": REVISIONS,
@@ -213,8 +224,8 @@ def main() -> None:
         }
         (out / "manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
         commit = HfApi(token=write_token).upload_folder(
-            repo_id=HF_RUN, folder_path=out, path_in_repo=EVAL_PREFIX,
-            commit_message="Publish complete v2 N4 evaluation and manifest",
+            repo_id=HF_RUN, folder_path=out, path_in_repo="evals/n4-direct-eos-v3",
+            commit_message="Publish EOS-stopped N4 diagnostic evaluation",
         )
         print("uploaded N4 direct eval:", commit.oid, flush=True)
 

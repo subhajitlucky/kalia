@@ -41,6 +41,11 @@ MIN_LR_RATIO = 0.10
 WEIGHT_DECAY = 0.10
 GRAD_CLIP = 1.0
 MAX_LEN = 1024
+BASE_SHA256 = "29f67da88e66157c1d6910741876e82a071391e22ec3f123d4a6a39b7091e6d3"
+DATA_SHA256 = {
+    "train.jsonl": "eaf0c67ffa72fd3fd979fccb940cecf7dfb30b00333d765d05e923b83b7f2dd6",
+    "val.jsonl": "2204fb4f78b137e5f3795c34731258f02d40279cdf82355b1afc65c873e4ea34",
+}
 
 
 def sh(cmd: list[str]) -> None:
@@ -103,6 +108,13 @@ def sha256_file(path: Path) -> str:
         for block in iter(lambda: fh.read(1 << 20), b""):
             h.update(block)
     return h.hexdigest()
+
+
+def verify_inputs(directory: Path, expected_hashes: dict[str, str]) -> None:
+    for name, expected in expected_hashes.items():
+        path = directory / name
+        if not path.is_file() or sha256_file(path) != expected:
+            raise SystemExit(f"Input hash mismatch or missing file: {name}")
 
 
 def load_jsonl(path: Path) -> list[dict]:
@@ -226,11 +238,17 @@ def main() -> None:
     token = find_token()
     os.environ["HF_TOKEN"] = token
     data_dir = download_data(token)
+    verify_inputs(data_dir, DATA_SHA256)
     manifest = json.loads((data_dir / "manifest.json").read_text())
+    for name, expected in DATA_SHA256.items():
+        if manifest.get("files", {}).get(name, {}).get("sha256") != expected:
+            raise SystemExit(f"Manifest hash mismatch: {name}")
     print("data manifest", json.dumps(manifest["counts"], sort_keys=True), flush=True)
 
     ckpt_path = local_ckpt(token)
     ckpt_sha = sha256_file(ckpt_path)
+    if ckpt_sha != BASE_SHA256:
+        raise SystemExit("Base checkpoint hash does not match registered X64")
     payload = torch.load(ckpt_path, map_location="cpu", weights_only=False)
     from model import GPT, GPTConfig
     raw_cfg = payload.get("config") or {}

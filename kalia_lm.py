@@ -102,8 +102,18 @@ class KaliaLM(LM):
         results = []
         for request in requests:
             context, continuation = self._args(request)
-            ctx_ids = self.tok_encode(context)
-            cont_ids = self.tok_encode(continuation)
+            if not continuation:
+                results.append((0.0, True))
+                continue
+            context_tokens = self.tok_encode(context)
+            combined_tokens = self.tok_encode(context + continuation)
+            boundary = 0
+            for context_token, combined_token in zip(context_tokens, combined_tokens):
+                if context_token != combined_token:
+                    break
+                boundary += 1
+            ctx_ids = combined_tokens[:boundary]
+            cont_ids = combined_tokens[boundary:]
             if not cont_ids:
                 results.append((0.0, True))
                 continue

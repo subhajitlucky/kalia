@@ -2101,3 +2101,25 @@ semantic-quality verdict. Historical output and preregistered results are
 preserved. The revised runner marks its gate exploratory and writes to a
 separate file. Raw score changes and limits are documented in
 `docs/results/2026-12-07-evaluations/`.
+
+## D125 — Benchmark boundary correction and distributed evaluation
+
+The benchmark adapter previously tokenized context and continuation separately.
+GPT-2 BPE can merge across their boundary, so the resulting token sequence can
+differ from the encoding of the combined text. New evaluations encode the
+combined text and label their output `joint-context-continuation-v2`. Existing
+X64 and N4 nine-task scores in D110 and D123 remain historical measurements;
+their gate comparison is provisional until both checkpoints are rescored with
+the same corrected implementation and pinned datasets. The number of affected
+examples and change in scores have not yet been measured.
+
+Rank-zero validation now uses the underlying model and synchronizes results
+and failures with peers. Rank-zero checkpoint work and time-budget decisions
+are also synchronized. Multi-GB uploads can still delay all workers, and no
+new real multi-GPU training run has verified throughput or timeout behavior.
+
+Chat semantic, context, memory and refusal heuristics are diagnostic only and
+return unreviewed status rather than a pass. The EOS-stopped N4 evaluator
+writes a distinct v3 artifact; it does not rewrite the registered v2 result.
+X65 training and evaluation now verify their registered data and checkpoint
+hashes before use.

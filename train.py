@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import datetime
 import math
 import os
 import shutil
@@ -94,13 +95,37 @@ def load_config(path: Path) -> dict:
 
 def setup_distributed():
     if "RANK" in os.environ:
-        torch.distributed.init_process_group(backend="nccl")
+        # Rank zero may upload multi-GB checkpoints while peers wait.
+        torch.distributed.init_process_group(backend="nccl", timeout=datetime.timedelta(hours=2))
         rank = int(os.environ["RANK"])
         world = int(os.environ["WORLD_SIZE"])
         local_rank = int(os.environ.get("LOCAL_RANK", 0))
         torch.cuda.set_device(local_rank)
         return rank, world
     return 0, 1
+
+
+def rank_zero_call(is_master: bool, world: int, action):
+    """Run an action on rank zero and propagate its result or failure to peers."""
+    result = [None, None]
+    if is_master:
+        try:
+            result[0] = action()
+        except Exception as exc:
+            result[1] = f"{type(exc).__name__}: {exc}"
+    if world > 1:
+        torch.distributed.broadcast_object_list(result, src=0)
+    if result[1] is not None:
+        raise RuntimeError(f"Rank-zero operation failed: {result[1]}")
+    return result[0]
+
+
+def rank_zero_flag(value: bool, is_master: bool, world: int, device) -> bool:
+    if world == 1:
+        return value
+    flag = torch.tensor([int(value) if is_master else 0], device=device)
+    torch.distributed.broadcast(flag, src=0)
+    return bool(flag.item())
 
 
 SCHEDULES = ("cosine", "wsd")
@@ -344,6 +369,7 @@ def evaluate(
     With ``doc_mask`` false this is byte-identical to what every recorded run
     used, which is asserted by a test rather than assumed.
     """
+    model = model.module if hasattr(model, "module") else model
     was_training = model.training
     model.eval()
     device = next(model.parameters()).device
@@ -792,7 +818,9 @@ def main(argv=None) -> None:
         hard_max_steps = train_cfg["max_steps"]
     try:
         while step < hard_max_steps:
-            if args.max_minutes is not None and (time.time() - start_time) / 60 >= args.max_minutes:
+            stop_due = (args.max_minutes is not None
+                        and (time.time() - start_time) / 60 >= args.max_minutes)
+            if rank_zero_flag(stop_due, is_master, world, device):
                 if is_master:
                     print("time budget reached; stopping cleanly")
                 break
@@ -918,7 +946,7 @@ def main(argv=None) -> None:
                 and step > 0
                 and step % adaptive_every == 0
             ):
-                if is_master:
+                def reweight_on_master():
                     losses = per_source_loss(
                         model, train_ds, device, generator=generator,
                         batches=int(train_cfg.get("adaptive_batches", 4)),
@@ -946,22 +974,11 @@ def main(argv=None) -> None:
                     print(f"step {step} | per-source loss " +
                           " ".join(f"{n}={losses[n]:.3f}" for n in train_ds.source_names))
                     print(f"step {step} | weights {detail} | {strat}")
-                # Broadcast the *post-update* weights. The first real run (X26)
-                # sent the pre-update tensor, so every non-master rank sampled a
-                # stale mixture until the next reweight -- the one thing the
-                # broadcast exists to prevent. set_probabilities stores it on
-                # CPU because the sampler draws with a CPU generator, and the
-                # barrier keeps ranks from entering the next step's collectives
-                # while the master is still finishing the reweight.
-                if world > 1:
-                    probs_t = torch.tensor(
-                        [train_ds.probabilities()[n] for n in train_ds.source_names],
-                        device=device,
-                    )
-                    torch.distributed.broadcast(probs_t, src=0)
-                    if not is_master:
-                        train_ds.set_probabilities(probs_t)
-                    torch.distributed.barrier()
+                    return [probs[n] for n in train_ds.source_names]
+
+                probabilities = rank_zero_call(is_master, world, reweight_on_master)
+                if not is_master:
+                    train_ds.set_probabilities(probabilities)
 
             if (
                 val_ds is not None
@@ -969,7 +986,7 @@ def main(argv=None) -> None:
                 and step % train_cfg["eval_interval"] == 0
             ):
                 target = train_cfg.get("target_val_loss")
-                if is_master:
+                def evaluate_on_master():
                     val_loss, val_bpb = evaluate(
                         model, val_ds, train_cfg["eval_steps"], bytes_per_token,
                         doc_mask=doc_mask,
@@ -983,19 +1000,13 @@ def main(argv=None) -> None:
                         row.append(f"{val_bpb:.4f}")
                     with open(val_log_path, "a", newline="") as fh:
                         csv.writer(fh).writerow(row)
-                    if target is not None and decay_start is None and val_loss <= target:
-                        decay_start = step
-                        print(f"target val loss {target} reached at step {step}")
-                if target is not None and world > 1:
-                    flag = torch.tensor(
-                        [decay_start if decay_start is not None else -1],
-                        device=device,
-                        dtype=torch.long,
-                    )
+                    return val_loss
 
-                    torch.distributed.broadcast(flag, src=0)
-                    if decay_start is None and int(flag.item()) >= 0:
-                        decay_start = int(flag.item())
+                val_loss = rank_zero_call(is_master, world, evaluate_on_master)
+                if target is not None and decay_start is None and val_loss <= target:
+                    decay_start = step
+                    if is_master:
+                        print(f"target val loss {target} reached at step {step}")
                 if target is not None and decay_start is not None and not decay_stop_scheduled:
                     decay_stop_scheduled = True
                     extra = int(train_cfg.get("decay_steps_after_target", 0))
@@ -1008,19 +1019,22 @@ def main(argv=None) -> None:
                     if is_master:
                         print(f"target reached: decaying {extra} steps, then stopping")
 
-            if train_cfg["sample_interval"] > 0 and step % train_cfg["sample_interval"] == 0 and is_master:
-                print_sample(model, train_cfg["sample_tokens"])
+            if train_cfg["sample_interval"] > 0 and step % train_cfg["sample_interval"] == 0:
+                rank_zero_call(is_master, world, lambda: print_sample(model, train_cfg["sample_tokens"]))
 
             due = train_cfg["checkpoint_interval_minutes"] > 0 and (
                 time.time() - last_ckpt_time
             ) / 60 >= train_cfg["checkpoint_interval_minutes"]
-            if due and is_master:
-                save_checkpoint(ckpt_path, model, optimizer, step, tokens_seen, config, scaler)
-                print(f"checkpoint saved at step {step}")
-                if args.hub_repo:
-                    push_to_hub(ckpt_path, args.hub_repo, "checkpoints/ckpt.pt")
-                    push_to_hub(log_path, args.hub_repo, "logs/train_log.csv")
-                    push_to_hub(val_log_path, args.hub_repo, "logs/val_log.csv")
+            if rank_zero_flag(due, is_master, world, device):
+                def checkpoint_on_master():
+                    save_checkpoint(ckpt_path, model, optimizer, step, tokens_seen, config, scaler)
+                    print(f"checkpoint saved at step {step}")
+                    if args.hub_repo:
+                        push_to_hub(ckpt_path, args.hub_repo, "checkpoints/ckpt.pt")
+                        push_to_hub(log_path, args.hub_repo, "logs/train_log.csv")
+                        push_to_hub(val_log_path, args.hub_repo, "logs/val_log.csv")
+
+                rank_zero_call(is_master, world, checkpoint_on_master)
                 last_ckpt_time = time.time()
 
         if is_master:
