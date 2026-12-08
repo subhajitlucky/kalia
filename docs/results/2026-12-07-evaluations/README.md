@@ -75,3 +75,18 @@ the early-layer edit and late-layer control each scored 0/60 on the development
 math examples and 1/20 on instruction checks. The edit missed the pre-set
 +6/60 screening bar. No confirmation run or promotion follows. The raw
 predictions are preserved in `n4_edit_development.json`.
+
+## N4 nine-task regression, completed 2026-12-08
+
+The T4 FP32 run pinned the N4 checkpoint and code and completed all nine tasks
+using lm-eval 0.4.9, limit 2,000 where available. Per-task results and its
+original manifest are in `n4_regression/`. The consolidated JSON is an exact
+aggregation of the per-task output, with a derived hash-bound manifest.
+
+The unweighted mean of `acc,none` is 0.42806 versus the recorded X64 mean
+0.4435. This misses the frozen 0.4335 mean floor. LAMBADA is 0.2460 versus
+0.2865, a 4.05 percentage-point drop, exceeding the 3-point per-task guard.
+These are point-estimate gate failures, not independently verified statistical
+significance. The comparison is between separate runs; the source regression
+manifest does not pin dataset revisions or the datasets package version. The
+unavailable registered BF16 math readout remains an independent limitation.

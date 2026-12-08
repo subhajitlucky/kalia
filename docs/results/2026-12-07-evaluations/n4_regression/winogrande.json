@@ -1,0 +1,7 @@
+{
+  "winogrande": {
+    "alias": "winogrande",
+    "acc,none": 0.494869771112865,
+    "acc_stderr,none": 0.014051745961790525
+  }
+}

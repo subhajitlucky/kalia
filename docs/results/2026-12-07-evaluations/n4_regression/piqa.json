@@ -1,0 +1,9 @@
+{
+  "piqa": {
+    "alias": "piqa",
+    "acc,none": 0.6158868335146899,
+    "acc_stderr,none": 0.011348160741479063,
+    "acc_norm,none": 0.6137105549510338,
+    "acc_norm_stderr,none": 0.011360138833823712
+  }
+}

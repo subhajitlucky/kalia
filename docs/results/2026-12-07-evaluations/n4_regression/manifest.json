@@ -1,0 +1,26 @@
+{
+  "checkpoint_sha256": "b9f6dff3c3cbce534cfb54f8c3fc04b41aadd08914471d1841934f681a03ecf5",
+  "code_commit": "9100de3579435d5a8f29ae43a8742921b1473b62",
+  "code_hashes": {
+    "model.py": "026b06d15e92e6d8427a5414527577ec98e1b1b09f315db1f1274609ae2a1d87",
+    "kalia_lm.py": "56b5abf618c336222358d7af798c56dc04341f1650cbc1b9a4dd3a6b54e9b499",
+    "eval_reversibility.py": "e0a9d7fc1c67ae337ba55d218951b18ded73fe8624a107e3325b5ebd1736430e",
+    "eval_bench.py": "58a16e13355906aafa840528394431e0ad8f55bc7e71aaae28fdbf6a6aa74c14"
+  },
+  "torch": "2.11.0+cu130",
+  "gpu": "Tesla T4",
+  "precision": "fp32",
+  "limit": 2000,
+  "tasks": [
+    "arc_easy",
+    "arc_challenge",
+    "boolq",
+    "hellaswag",
+    "lambada_openai",
+    "openbookqa",
+    "piqa",
+    "sciq",
+    "winogrande"
+  ],
+  "lm_eval": "0.4.9"
+}

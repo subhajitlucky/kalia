@@ -1,0 +1,9 @@
+{
+  "openbookqa": {
+    "alias": "openbookqa",
+    "acc,none": 0.178,
+    "acc_stderr,none": 0.01712362218906232,
+    "acc_norm,none": 0.288,
+    "acc_norm_stderr,none": 0.020271503835075255
+  }
+}

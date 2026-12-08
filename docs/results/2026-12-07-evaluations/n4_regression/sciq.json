@@ -1,0 +1,9 @@
+{
+  "sciq": {
+    "alias": "sciq",
+    "acc,none": 0.716,
+    "acc_stderr,none": 0.014267009061031241,
+    "acc_norm,none": 0.652,
+    "acc_norm_stderr,none": 0.015070604603768328
+  }
+}

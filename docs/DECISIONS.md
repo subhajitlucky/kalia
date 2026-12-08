@@ -2073,3 +2073,19 @@ within the same four problem families. Exact overlap with previous direct eval
 questions was checked; training-corpus overlap was not. CPU FP32 raw outputs,
 script, data and limitations are in `docs/results/2026-12-07-evaluations/`.
 The nine-task general regression remains pending.
+
+## D123 — N4 general regression misses both retention guards
+
+The N4 nine-task regression completed on Tesla T4 FP32 with the pinned N4
+checkpoint, code and lm-eval 0.4.9. The raw-accuracy mean is 0.42806 versus
+X64's recorded 0.4435, below the frozen 0.4335 floor. LAMBADA fell from 0.2865
+to 0.2460, a 4.05 pp decline, exceeding the 3 pp per-task guard. Both are
+point-estimate gate failures; the source manifest does not pin dataset revisions
+or datasets package version, so this is not a paired statistical conclusion.
+The N4 math run used FP32 rather than the registered BF16 autocast.
+
+Decision under the frozen table: do not promote or ship N4 as a passing stage
+checkpoint. Preserve both the math and regression results; investigate the
+retention regression before spending more on the N4 continuation. Raw per-task
+results, original manifest and a derived hash-bound aggregate are in
+`docs/results/2026-12-07-evaluations/n4_regression/`.

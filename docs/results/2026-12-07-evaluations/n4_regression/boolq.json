@@ -1,0 +1,7 @@
+{
+  "boolq": {
+    "alias": "boolq",
+    "acc,none": 0.5865,
+    "acc_stderr,none": 0.01101451473136169
+  }
+}

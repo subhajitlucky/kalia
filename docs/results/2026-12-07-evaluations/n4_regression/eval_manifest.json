@@ -1,0 +1,20 @@
+{
+  "checkpoint": {
+    "sha256": "b9f6dff3c3cbce534cfb54f8c3fc04b41aadd08914471d1841934f681a03ecf5"
+  },
+  "bench_sha256": "b31aa7b594f213f70dcbfb8b6be8dea01995ca23895200f16b5ccaf7b0c52ec7",
+  "tasks": [
+    "arc_easy",
+    "arc_challenge",
+    "boolq",
+    "hellaswag",
+    "lambada_openai",
+    "openbookqa",
+    "piqa",
+    "sciq",
+    "winogrande"
+  ],
+  "limit": 2000,
+  "source_run_manifest": "manifest.json",
+  "note": "Aggregated without rescoring from nine task files. Source run used GPU FP32; dataset revisions were not pinned in the source manifest."
+}
