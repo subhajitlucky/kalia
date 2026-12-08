@@ -25,7 +25,7 @@ os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 HF_BASE = "kalia-lm/kalia-v150-run"
 HF_DATA = "kalia-lm/kalia-n4-data"
 HF_RUN = "kalia-lm/kalia-n4-run"
-COMMIT = "da038965b5dbd4997d50a8aa08f7a3b9c0fa20e7"
+COMMIT = "0d27bc87a5d8fa8dd8fd7ec41f2bafa8b6987154"
 ROOT = Path("/kaggle/working/kalia")
 TARGET_TOKENS = 1_000_000_000
 TARGET_TOTAL_TOKENS = 2_517_106_688 + TARGET_TOKENS

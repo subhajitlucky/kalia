@@ -322,15 +322,14 @@ def resolve_resume_checkpoint(args, is_master: bool, world: int) -> Path | None:
         repo = args.resume_from or args.hub_repo
 
     if repo or args.hub_repo:
-        args.hub_repo = args.hub_repo or repo
         error = [None]
         if is_master:
             try:
                 if repo and not pull_from_hub(repo, "checkpoints/ckpt.pt", checkpoint):
                     raise RuntimeError(f"Hub checkpoint unavailable in {repo}")
-                if not repo or args.hub_repo == repo:
+                if not repo or not args.hub_repo or args.hub_repo == repo:
                     for name in ("train_log.csv", "val_log.csv"):
-                        pull_from_hub(args.hub_repo, f"logs/{name}", args.out_dir / name)
+                        pull_from_hub(repo or args.hub_repo, f"logs/{name}", args.out_dir / name)
             except Exception as exc:
                 error[0] = f"Could not restore Hub checkpoint or logs from {repo or args.hub_repo}: {exc}"
         if world > 1:

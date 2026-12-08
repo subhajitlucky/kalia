@@ -97,6 +97,27 @@ class KaliaLM(LM):
     def _args(request):
         return request.args if hasattr(request, "args") else tuple(request)
 
+    def _score_tokens(self, context, targets):
+        """Score disjoint target spans, carrying prior tokens into each window."""
+        context = context[-self.max_length:] or [self.eot_token_id]
+        ids = context + targets
+        start = len(context)
+        total = 0.0
+        greedy = True
+        while start < len(ids):
+            # Fill the first window, then overlap by at least half a window.
+            capacity = (self.max_length - len(context) + 1 if start == len(context)
+                        else max(1, self.max_length // 2))
+            end = min(len(ids), start + capacity)
+            inputs = ids[max(0, end - 1 - self.max_length):end - 1]
+            logits = self._logits(inputs)[-(end - start):]
+            labels = torch.tensor(ids[start:end], device=logits.device)
+            logp = torch.log_softmax(logits, dim=-1)
+            total += float(logp.gather(1, labels[:, None]).sum())
+            greedy = greedy and bool((logits.argmax(dim=-1) == labels).all())
+            start = end
+        return total, greedy
+
     # ---- primitives --------------------------------------------------------
     def loglikelihood(self, requests):
         results = []
@@ -112,51 +133,15 @@ class KaliaLM(LM):
                 if context_token != combined_token:
                     break
                 boundary += 1
-            ctx_ids = combined_tokens[:boundary]
-            cont_ids = combined_tokens[boundary:]
-            if not cont_ids:
-                results.append((0.0, True))
-                continue
-            if not ctx_ids:
-                ctx_ids = [self.eot_token_id]  # pseudo-BOS so the first token has a predictor
-            if len(cont_ids) >= self.max_length:
-                ctx_ids = [self.eot_token_id]
-                cont_ids = cont_ids[: self.max_length - 1]
-            elif len(ctx_ids) + len(cont_ids) > self.max_length:
-                ctx_ids = ctx_ids[-(self.max_length - len(cont_ids)):]
-            ids = ctx_ids + cont_ids
-            logits = self._logits(ids)
-            start = len(ctx_ids) - 1
-            logp = torch.log_softmax(logits[start : start + len(cont_ids)], dim=-1)
-            targets = torch.tensor(cont_ids, device=logp.device)
-            token_logps = logp.gather(1, targets.unsqueeze(1)).squeeze(1)
-            is_greedy = bool((logp.argmax(dim=-1) == targets).all())
-            results.append((float(token_logps.sum()), is_greedy))
+            results.append(self._score_tokens(combined_tokens[:boundary], combined_tokens[boundary:]))
         return results
 
     def loglikelihood_rolling(self, requests):
         results = []
-        stride = max(1, self.max_length // 2)
         for request in requests:
             (text,) = self._args(request)
-            ids = self.tok_encode(text)
-            if len(ids) < 2:
-                results.append((0.0,))
-                continue
-            total = 0.0
-            for start in range(0, len(ids), stride):
-                chunk = ids[start : start + self.max_length]
-                if len(chunk) < 2:
-                    break
-                logits = self._logits(chunk)
-                logp = torch.log_softmax(logits[:-1], dim=-1)
-                targets = torch.tensor(chunk[1:], device=logp.device)
-                token_logps = logp.gather(1, targets.unsqueeze(1)).squeeze(1)
-                if start == 0:
-                    total += float(token_logps.sum())
-                else:
-                    total += float(token_logps[stride - 1 :].sum())
-            results.append((total,))
+            score, _ = self._score_tokens([], self.tok_encode(text))
+            results.append(score)
         return results
 
     def generate_until(self, requests):

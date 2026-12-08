@@ -101,6 +101,7 @@ def main() -> None:
         bootstrap_iters=100,
     )
     for metrics in results["results"].values():
+        metrics["kalia_scoring"] = "windowed-all-targets-v1"
         metrics["kalia_tokenization"] = "joint-context-continuation-v2"
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(results["results"], indent=2))

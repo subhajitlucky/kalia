@@ -1,6 +1,6 @@
 """Kaggle GPU: N4 10B-token in-model math/code continual pretraining.
 
-Consumes the v2 train shard (900M) for the 1B pilot, then v3 shards 01-09 for
+Consumes the v2 train shard (900M) for the 1B pilot, then v3 shards 01-08 and the v4 hard shard for
 the remaining 9B. Each session trains on one shard bucket, mixes 10% replay
 from the original 2.4B corpus, checkpoints every 30 minutes, and can resume
 across Kaggle sessions. Procedural math/code plus historical replay. The X64 base remains frozen.
@@ -9,12 +9,14 @@ across Kaggle sessions. Procedural math/code plus historical replay. The X64 bas
 from __future__ import annotations
 
 import glob
+import hashlib
 import json
 import math
 import os
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 import torch
@@ -54,38 +56,36 @@ def find_token() -> str:
     return token.strip()
 
 
-def data_relpath(progress: int) -> str:
+def shard_window(progress: int) -> tuple[str, int]:
+    if not 0 <= progress < TARGET_TOKENS:
+        raise ValueError(f"Progress outside training budget: {progress}")
     if progress < PILOT_TOKENS:
-        return "v2/train.bin"
-    basic_end = PILOT_TOKENS + BASIC_SHARDS * SHARD_TOKENS
-    if progress < basic_end:
-        idx = 1 + (progress - PILOT_TOKENS) // SHARD_TOKENS
-        return f"v3/shard_{idx:02d}.bin"
-    return "v4/hard_01.bin"
+        return "v2/train.bin", PILOT_TOKENS
+    idx = 1 + (progress - PILOT_TOKENS) // SHARD_TOKENS
+    if idx <= BASIC_SHARDS:
+        return f"v3/shard_{idx:02d}.bin", PILOT_TOKENS + idx * SHARD_TOKENS
+    return "v4/hard_01.bin", TARGET_TOKENS
 
 
-def download_data(token: str, relpath: str) -> Path:
-    from huggingface_hub import hf_hub_download
+def download_data(token: str, relpath: str, root=Path("/kaggle/working/n4data")):
+    from huggingface_hub import HfApi, hf_hub_download
 
-    out = Path("/kaggle/working/n4data")
-    out.mkdir(parents=True, exist_ok=True)
-    dest = out / "train.bin"
-    if not dest.exists() or dest.stat().st_size == 0:
-        p = hf_hub_download(HF_DATA, relpath, repo_type="dataset",
-                            token=token, local_dir=str(out))
-        src = Path(p)
-        if src != dest:
-            shutil.move(str(src), str(dest))
-        print("train data", relpath, dest.stat().st_size, flush=True)
-    val_dest = out / "val.bin"
-    if not val_dest.exists() or val_dest.stat().st_size == 0:
-        p = hf_hub_download(HF_DATA, "v2/val.bin", repo_type="dataset",
-                            token=token, local_dir=str(out))
-        src = Path(p)
-        if src != val_dest:
-            shutil.move(str(src), str(val_dest))
-        print("val data", val_dest.stat().st_size, flush=True)
-    return out
+    info = HfApi(token=token).dataset_info(HF_DATA, files_metadata=True)
+    entries = {entry.rfilename: entry for entry in info.siblings}
+    root.mkdir(parents=True, exist_ok=True)
+    view = Path(tempfile.mkdtemp(prefix="session-", dir=root))
+    digests = {}
+    for filename, remote in (("train.bin", relpath), ("val.bin", "v2/val.bin")):
+        expected = entries[remote].lfs.sha256
+        source = Path(hf_hub_download(HF_DATA, remote, repo_type="dataset",
+                                      revision=info.sha, token=token, cache_dir=str(root / "cache")))
+        with source.open("rb") as handle:
+            digest = hashlib.file_digest(handle, "sha256").hexdigest()
+        if digest != expected:
+            raise RuntimeError(f"SHA-256 mismatch for {remote} at {info.sha}")
+        (view / filename).symlink_to(source.resolve())
+        digests[remote] = digest
+    return view, info.sha, digests
 
 
 def local_ckpt(token: str) -> Path:
@@ -131,11 +131,9 @@ def main() -> None:
         print("10B target already reached; nothing to train", flush=True)
         return
 
-    relpath = data_relpath(progress)
-    data_dir = download_data(token, relpath)
-    session_end = BASE_TOKENS + min(progress + SHARD_TOKENS, TARGET_TOKENS)
-    if progress < PILOT_TOKENS:
-        session_end = BASE_TOKENS + PILOT_TOKENS
+    relpath, boundary = shard_window(progress)
+    data_dir, data_revision, data_hashes = download_data(token, relpath)
+    session_end = BASE_TOKENS + boundary
     remaining_session = max(0, session_end - start_tokens)
     print("data", relpath, "session end tokens", session_end,
           "session tokens", remaining_session, flush=True)
@@ -212,6 +210,8 @@ train:
         "experiment": "N4-10b",
         "checkpoint": str(final),
         "data": relpath,
+        "data_revision": data_revision,
+        "data_sha256": data_hashes,
         "start_step": start_step,
         "final_step": int(ck.get("step", -1)),
         "start_tokens": start_tokens,

@@ -110,3 +110,64 @@ def test_checkpoint_round_trips_scaler_state(tmp_path):
     save_checkpoint(path, model, optimizer, 1, 2, {}, scaler)
     restored = torch.load(path, weights_only=False)
     assert restored["scaler"] == scaler.state_dict()
+
+
+@pytest.mark.parametrize("destination", [None, "example/derived", "example/base"])
+def test_hub_resume_preserves_explicit_upload_destination(tmp_path, monkeypatch, destination):
+    from types import SimpleNamespace
+
+    args = SimpleNamespace(resume=True, resume_from="example/base",
+                           hub_repo=destination, out_dir=tmp_path)
+
+    def download(repo, name, path):
+        assert repo == "example/base"
+        path.write_bytes(b"source")
+        return True
+
+    monkeypatch.setattr(train, "pull_from_hub", download)
+    assert train.resolve_resume_checkpoint(args, True, 1).read_bytes() == b"source"
+    assert args.hub_repo == destination
+
+
+@pytest.mark.parametrize(("progress", "name", "end"), [
+    (999_999_999, "v2/train.bin", 1_000_000_000),
+    (1_800_000_000, "v3/shard_01.bin", 2_000_000_000),
+    (2_000_000_000, "v3/shard_02.bin", 3_000_000_000),
+    (8_999_999_999, "v3/shard_08.bin", 9_000_000_000),
+    (9_000_000_000, "v4/hard_01.bin", 10_000_000_000),
+])
+def test_n4_resume_ends_at_shard_boundary(progress, name, end):
+    from tools.kalia_n4_train_10b_kernel import shard_window
+    assert shard_window(progress) == (name, end)
+
+
+def test_n4_retry_verifies_requested_shard(tmp_path, monkeypatch):
+    import hashlib
+    from types import SimpleNamespace
+    import huggingface_hub as hub
+    from tools.kalia_n4_train_10b_kernel import download_data
+
+    names = ["v3/shard_01.bin", "v3/shard_02.bin", "v2/val.bin"]
+    entries = []
+    for name in names:
+        path = tmp_path / name
+        path.parent.mkdir(exist_ok=True)
+        path.write_bytes(name.encode())
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        entries.append(SimpleNamespace(rfilename=name, lfs=SimpleNamespace(sha256=digest)))
+    info = SimpleNamespace(sha="snapshot", siblings=entries)
+    monkeypatch.setattr(hub.HfApi, "dataset_info", lambda *a, **kw: info)
+
+    def download(repo, name, *, revision, **kwargs):
+        assert revision == info.sha
+        return tmp_path / name
+
+    monkeypatch.setattr(hub, "hf_hub_download", download)
+    (tmp_path / "train.bin").write_bytes(b"stale legacy cache")
+    for name in names[:2]:
+        view, _, hashes = download_data("mock", name, tmp_path)
+        assert (view / "train.bin").read_bytes() == name.encode()
+        assert set(hashes) == {name, names[2]}
+    (tmp_path / names[1]).write_bytes(b"wrong shard")
+    with pytest.raises(RuntimeError, match="SHA-256 mismatch"):
+        download_data("mock", names[1], tmp_path)
