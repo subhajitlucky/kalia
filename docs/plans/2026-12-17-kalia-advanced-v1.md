@@ -21,6 +21,10 @@
    - Training runs in resumable sessions of at most ~5 hours from the pinned dataset kernel; each session uploads its checkpoint to Kaggle output and the next session resumes from it. No release or change to X64.
    - Gates for keeping a checkpoint: finite losses, validation improvement on held-out mixture, and later English retention check (Phase 1 passages, ≤+0.03 nats/token vs X64) plus fresh generated-answer evaluation. Keep X64 if regressions occur.
 
+## X64 fixed-window baseline (17 December 2026)
+
+CPU baseline kernel `subhajitlucky/kalia-advanced-v1-baseline` v1 completed in 517.6 s. On 100 fixed evenly spaced held-out `val.bin` windows, original X64 loss is **2.9413 nats/token (SE 0.0450)**; Phase 1 English retention baseline is **4.50713 nats/token (SE 0.02632)**, matching the historical score. Per-window and per-passage losses are in `docs/results/kalia-advanced-v1/baseline.json` for paired comparison with the continued checkpoint.
+
 ## Expected scope
 
 At the measured X64 rate (~6.7k tokens/s on dual T4), 500M tokens is about 20.7 training hours. The first session is intentionally bounded to the free-tier quota; additional quota/sessions extend only after held-out validation improves.
