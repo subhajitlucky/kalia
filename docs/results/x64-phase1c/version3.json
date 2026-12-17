@@ -1,0 +1,394 @@
+{
+  "dev": {
+    "records": 4000,
+    "steps": 11759,
+    "tokens": 401405
+  },
+  "excluded_inputs": 2865,
+  "files": {
+    "A-dev.bin": "8427f2ad15380ac2ede4c95ac99171d98c49e55cb047b589b7631b7e45529658",
+    "A-dev.jsonl": "cad411c8276576a11b5b547202ca47778deb360678afc13ea4b8583b1dd43121",
+    "A-train.bin": "bd7dce8755c1cee96bc782e4bea14de662b2332d0820304446a76b347bbb4ec5",
+    "A-train.jsonl": "7e959949ffa4b92f7e4bc8bc3a0c44bda216e94de44f1172af9ba9e408c3e526",
+    "B-dev.bin": "4f782c30e93974616b79982175907923f755e263d4fdf9e2be511579a9b09f7c",
+    "B-dev.jsonl": "6d575570d41eddcb0eb9dcd64a038de2522d3c4e1f14c680fadaa34df0f4b1f6",
+    "B-train.bin": "f9b971d56c4953d976b55702d48af552c8e94060b6234066e2fa3cfad2196bbb",
+    "B-train.jsonl": "488f3ff1422adb5d8169b986f8132cc0ee586585549b2b3a948a1a0e6dc0d4b3",
+    "C-dev.bin": "0701a5d3821f218f89b586824422b98801bf1f6ba2f38ec95a9e20e2479f9fc3",
+    "C-dev.jsonl": "56430ce828a17f8fcab109324b5bc88fad698008ee74324e77c04a9df0fc54c0",
+    "C-train.bin": "a596080bc34370a4c61d874ebb624deb5f14bb1c094fa46b22b16c6c1073b36c",
+    "C-train.jsonl": "fae91af2bbf82c01133d2e6d4de897a43e6ff3830ad9df675582d632db89ac1c",
+    "D-dev.bin": "fe9ed28cdf3639c4b063d616b6731dda9a69e67062343365090e7ef463554fbf",
+    "D-dev.jsonl": "a4416cf8e07a861abab7d4ba3cc443a7426a94a8a87f2c2500de51c10f3dd6bb",
+    "D-train.bin": "dbeef3a8dde58dad5ceb7e70114570f31fae9525f72bc65bdd2ae34e4158f067",
+    "D-train.jsonl": "057533ad71d00066a53ccf6d2e6b0b985682eaeebfcae732c54b7370fa4b1a6a",
+    "E-dev.bin": "5da47c0ce36deedecd9d9b08e1f308bfddfc037b8154de6a2573f39b150c133e",
+    "E-dev.jsonl": "4affb7f2540626c197c1e5ae2d417aa2857f85a1b506a0679c69c0aa910abda3",
+    "E-train.bin": "3d917f51eba98dcad8dfc25240dc07c3993e46a52eddc1d3d689bf1f9df36463",
+    "E-train.jsonl": "6710c26d5e5412d2b46c243e5e4613d31d8f5124310321737b74919143c9d3ef",
+    "F-dev.bin": "73a1344bf3678c8e818706ed43ddb3aaff3219ea8d3b1e56781d78ec921379dd",
+    "F-dev.jsonl": "497d24e12dfd7efa48449910fb0cacab6274602c4a3c6cd12df82fb19a9e99f6",
+    "F-train.bin": "3666197f311d6c3bba728150ed8c580d5d95b29b66588f83e2b160040307617d",
+    "F-train.jsonl": "34140fdf1e2938b357b372cd8ca9da745be8e53f936615de6456d5cb1e28d805",
+    "G-dev.bin": "22fd5d75650e142b4208c870e63f963e6ca1c27f5dc2e6c82b2303e41194ec4e",
+    "G-dev.jsonl": "a0099eed2aad09b1e77802ab790d5748ec6ce172cfab8186fe53668d02cd76c1",
+    "G-train.bin": "1bada4e3c7da110e60c5bf98aef2606e4f336b9fc88428981415a8cc0d447c87",
+    "G-train.jsonl": "d0454c3ed43561c4d45feb0b63e1e835bcc1ab1d4eb372ca4a59d61fc169a7ca",
+    "H-dev.bin": "5a0968e6e0227328fd1ad6ae39ad2a2ceda26b7bde640f9b38198a918a8e2312",
+    "H-dev.jsonl": "8bb6b74221283a106eafc4c95f61fcfa059faeee40fbee711ffad9e56ed418d9",
+    "H-train.bin": "69812533668072096afd5a848280038243067e7f3bbc8100ce3549f1538d293b",
+    "H-train.jsonl": "6723c3e5c308e0ee1f34ff4424912394cb1a9826f31c302bc38739f4447cdb8b",
+    "review-A.txt": "72516bbb5c21d01a4d044ba01ab67b4661a953d06b69a4f2102c911c0d105586",
+    "review-B.txt": "6347bb1f701cbc11203b3352ae624ae63dd395015057e6c64ff5c201216cb1cd",
+    "review-C.txt": "b99a3510a6ed03525748b0b193d49ebddc77ddc277cc61ec4573ea5e95c10769",
+    "review-D.txt": "c5c3fda753cc5d96fddd239af048c09a46b1ec01a209d90ad5ae62055a81323e",
+    "review-E.txt": "1e5c15a49b5365dd331a2cd9b14e6b2bfd4c56febe53f87eed26a493bd78bea3",
+    "review-F.txt": "ce89287ae6bf7808d20ffd6b8ec657c41741cc05b617e45f0ce526f4a7b70e63",
+    "review-G.txt": "d03475dea50f4405a95ef838e275a793287724bee2460f8effe923e5b2f86725",
+    "review-H.txt": "78bf31760e5dc9c38ad0de2eddffd0d64876dff699bffd3fb54a1a053edec369"
+  },
+  "prior_windows": 51377691,
+  "seconds": 309.433691008,
+  "stats": {
+    "A": {
+      "dev": {
+        "join": 78,
+        "read": 78,
+        "recover": 96,
+        "repeat": 83,
+        "ungroup": 77,
+        "write": 88
+      },
+      "records": {
+        "dev": 500,
+        "train": 100000
+      },
+      "reject": {
+        "degenerate": 5849,
+        "duplicate": 30938,
+        "eval_tuple": 2200,
+        "split_full": 1465
+      },
+      "steps": {
+        "dev": 192,
+        "train": 37494
+      },
+      "styles": {
+        "0": 86341,
+        "1": 4747,
+        "2": 4634,
+        "3": 4778
+      },
+      "tokens": {
+        "dev": 12317,
+        "train": 2474389
+      },
+      "train": {
+        "join": 16476,
+        "read": 16487,
+        "recover": 18747,
+        "repeat": 16305,
+        "ungroup": 15627,
+        "write": 16358
+      }
+    },
+    "B": {
+      "dev": {
+        "decimal_compare": 78,
+        "digit_exchange": 82,
+        "fraction_compare": 97,
+        "nearest_value": 83,
+        "round_multiple": 83,
+        "signed_rank": 77
+      },
+      "records": {
+        "dev": 500,
+        "train": 100000
+      },
+      "reject": {
+        "degenerate": 2153,
+        "duplicate": 5,
+        "overlap_fraction_compare": 2,
+        "split_full": 1078
+      },
+      "steps": {
+        "dev": 1345,
+        "train": 266035
+      },
+      "styles": {
+        "0": 24865,
+        "1": 25250,
+        "2": 25073,
+        "3": 25312
+      },
+      "tokens": {
+        "dev": 44074,
+        "train": 8790913
+      },
+      "train": {
+        "decimal_compare": 16954,
+        "digit_exchange": 15181,
+        "fraction_compare": 17218,
+        "nearest_value": 17115,
+        "round_multiple": 16521,
+        "signed_rank": 17011
+      }
+    },
+    "C": {
+      "dev": {
+        "add": 85,
+        "divide": 83,
+        "multiply": 73,
+        "remainder_div": 94,
+        "subtract": 81,
+        "two_operations": 84
+      },
+      "records": {
+        "dev": 500,
+        "train": 500000
+      },
+      "reject": {
+        "duplicate": 146385,
+        "eval_tuple": 4379,
+        "split_full": 10145
+      },
+      "steps": {
+        "dev": 1925,
+        "train": 2036963
+      },
+      "styles": {
+        "0": 125577,
+        "1": 124758,
+        "2": 124976,
+        "3": 125189
+      },
+      "tokens": {
+        "dev": 43969,
+        "train": 46333930
+      },
+      "train": {
+        "add": 74203,
+        "divide": 71011,
+        "multiply": 73539,
+        "remainder_div": 104469,
+        "subtract": 74726,
+        "two_operations": 102052
+      }
+    },
+    "D": {
+      "dev": {
+        "decimal_difference": 82,
+        "decimal_product": 63,
+        "fraction_quotient": 90,
+        "fraction_sum": 81,
+        "reverse_discount": 95,
+        "successive_percent": 89
+      },
+      "records": {
+        "dev": 500,
+        "train": 200000
+      },
+      "reject": {
+        "degenerate": 10288,
+        "duplicate": 1003,
+        "eval_tuple": 2,
+        "split_full": 2724
+      },
+      "steps": {
+        "dev": 1581,
+        "train": 634680
+      },
+      "styles": {
+        "0": 50207,
+        "1": 49982,
+        "2": 50364,
+        "3": 49947
+      },
+      "tokens": {
+        "dev": 44931,
+        "train": 17972801
+      },
+      "train": {
+        "decimal_difference": 31770,
+        "decimal_product": 28465,
+        "fraction_quotient": 35001,
+        "fraction_sum": 34680,
+        "reverse_discount": 34911,
+        "successive_percent": 35173
+      }
+    },
+    "E": {
+      "dev": {
+        "absolute_linear": 65,
+        "clear_denominators": 77,
+        "distribute_linear": 95,
+        "linear_both_sides": 91,
+        "quadratic_factors": 88,
+        "system_elimination": 84
+      },
+      "records": {
+        "dev": 500,
+        "train": 200000
+      },
+      "reject": {
+        "degenerate": 793,
+        "duplicate": 1335,
+        "split_full": 2634
+      },
+      "steps": {
+        "dev": 1577,
+        "train": 633797
+      },
+      "styles": {
+        "0": 50000,
+        "1": 49935,
+        "2": 50206,
+        "3": 50359
+      },
+      "tokens": {
+        "dev": 47775,
+        "train": 19257962
+      },
+      "train": {
+        "absolute_linear": 33879,
+        "clear_denominators": 33797,
+        "distribute_linear": 33662,
+        "linear_both_sides": 33468,
+        "quadratic_factors": 31579,
+        "system_elimination": 33615
+      }
+    },
+    "F": {
+      "dev": {
+        "cost_intersection": 100,
+        "row_equation": 96,
+        "rye_fraction": 94,
+        "ticket_mix": 77,
+        "two_speeds": 133
+      },
+      "records": {
+        "dev": 500,
+        "train": 200000
+      },
+      "reject": {
+        "duplicate": 1118,
+        "split_full": 2730
+      },
+      "steps": {
+        "dev": 2000,
+        "train": 800000
+      },
+      "styles": {
+        "0": 50197,
+        "1": 49994,
+        "2": 50162,
+        "3": 50147
+      },
+      "tokens": {
+        "dev": 69947,
+        "train": 27755568
+      },
+      "train": {
+        "cost_intersection": 40248,
+        "row_equation": 39046,
+        "rye_fraction": 40229,
+        "ticket_mix": 40270,
+        "two_speeds": 40207
+      }
+    },
+    "G": {
+      "dev": {
+        "cart_order": 104,
+        "prerequisite_closure": 121,
+        "report_consistency": 42,
+        "room_exclusion": 98,
+        "tag_colors": 135
+      },
+      "records": {
+        "dev": 500,
+        "train": 200000
+      },
+      "reject": {
+        "degenerate": 31534,
+        "overlap_report_consistency": 56,
+        "split_full": 2632
+      },
+      "steps": {
+        "dev": 2053,
+        "train": 816128
+      },
+      "styles": {
+        "0": 50264,
+        "1": 49946,
+        "2": 50283,
+        "3": 50007
+      },
+      "tokens": {
+        "dev": 78786,
+        "train": 31430741
+      },
+      "train": {
+        "cart_order": 46073,
+        "prerequisite_closure": 46170,
+        "report_consistency": 15110,
+        "room_exclusion": 46005,
+        "tag_colors": 46642
+      }
+    },
+    "H": {
+      "dev": {
+        "cart_coupling": 86,
+        "conveyor_timing": 81,
+        "echo_range": 86,
+        "lift_efficiency": 69,
+        "screw_encoder": 94,
+        "stereo_depth": 84
+      },
+      "records": {
+        "dev": 500,
+        "train": 100000
+      },
+      "reject": {
+        "duplicate": 389,
+        "split_full": 1037
+      },
+      "steps": {
+        "dev": 1086,
+        "train": 216425
+      },
+      "styles": {
+        "0": 25273,
+        "1": 24927,
+        "2": 25035,
+        "3": 25265
+      },
+      "tokens": {
+        "dev": 59606,
+        "train": 11983166
+      },
+      "train": {
+        "cart_coupling": 16494,
+        "conveyor_timing": 16824,
+        "echo_range": 16425,
+        "lift_efficiency": 16731,
+        "screw_encoder": 16805,
+        "stereo_depth": 16721
+      }
+    }
+  },
+  "targets": {
+    "A": 100000,
+    "B": 100000,
+    "C": 500000,
+    "D": 200000,
+    "E": 200000,
+    "F": 200000,
+    "G": 200000,
+    "H": 100000
+  },
+  "train": {
+    "records": 1600000,
+    "steps": 5441522,
+    "tokens": 165999470
+  }
+}

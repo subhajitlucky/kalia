@@ -1,0 +1,286 @@
+{
+  "add_compact": {
+    "n": 100,
+    "numeric": 60,
+    "correct": 3,
+    "nonzero_correct": 2,
+    "most_frequent": [
+      [
+        1,
+        12
+      ],
+      [
+        0,
+        10
+      ]
+    ]
+  },
+  "add_compact_two": {
+    "n": 100,
+    "numeric": 100,
+    "correct": 10,
+    "nonzero_correct": 10,
+    "most_frequent": [
+      [
+        7,
+        62
+      ],
+      [
+        6,
+        28
+      ]
+    ]
+  },
+  "add_spaced": {
+    "n": 100,
+    "numeric": 36,
+    "correct": 1,
+    "nonzero_correct": 0,
+    "most_frequent": [
+      [
+        1,
+        18
+      ],
+      [
+        0,
+        10
+      ]
+    ]
+  },
+  "add_spaced_two": {
+    "n": 100,
+    "numeric": 100,
+    "correct": 12,
+    "nonzero_correct": 11,
+    "most_frequent": [
+      [
+        7,
+        68
+      ],
+      [
+        9,
+        20
+      ]
+    ]
+  },
+  "add_verbal": {
+    "n": 100,
+    "numeric": 100,
+    "correct": 10,
+    "nonzero_correct": 9,
+    "most_frequent": [
+      [
+        2,
+        15
+      ],
+      [
+        0,
+        10
+      ]
+    ]
+  },
+  "add_verbal_two": {
+    "n": 100,
+    "numeric": 100,
+    "correct": 10,
+    "nonzero_correct": 10,
+    "most_frequent": [
+      [
+        7,
+        83
+      ],
+      [
+        9,
+        14
+      ]
+    ]
+  },
+  "copy_compact": {
+    "n": 100,
+    "numeric": 75,
+    "correct": 2,
+    "nonzero_correct": 1,
+    "most_frequent": [
+      [
+        1,
+        68
+      ],
+      [
+        0,
+        7
+      ]
+    ]
+  },
+  "copy_compact_two": {
+    "n": 100,
+    "numeric": 98,
+    "correct": 26,
+    "nonzero_correct": 25,
+    "most_frequent": [
+      [
+        42,
+        55
+      ],
+      [
+        48,
+        7
+      ]
+    ]
+  },
+  "copy_spaced": {
+    "n": 100,
+    "numeric": 5,
+    "correct": 0,
+    "nonzero_correct": 0,
+    "most_frequent": [
+      [
+        1,
+        5
+      ]
+    ]
+  },
+  "copy_spaced_two": {
+    "n": 100,
+    "numeric": 100,
+    "correct": 30,
+    "nonzero_correct": 29,
+    "most_frequent": [
+      [
+        42,
+        39
+      ],
+      [
+        64,
+        7
+      ]
+    ]
+  },
+  "copy_verbal": {
+    "n": 100,
+    "numeric": 100,
+    "correct": 23,
+    "nonzero_correct": 23,
+    "most_frequent": [
+      [
+        1,
+        63
+      ],
+      [
+        9,
+        4
+      ]
+    ]
+  },
+  "copy_verbal_two": {
+    "n": 100,
+    "numeric": 100,
+    "correct": 77,
+    "nonzero_correct": 77,
+    "most_frequent": [
+      [
+        42,
+        19
+      ],
+      [
+        53,
+        2
+      ]
+    ]
+  },
+  "multiply_compact": {
+    "n": 100,
+    "numeric": 46,
+    "correct": 6,
+    "nonzero_correct": 1,
+    "most_frequent": [
+      [
+        1,
+        28
+      ],
+      [
+        0,
+        5
+      ]
+    ]
+  },
+  "multiply_compact_two": {
+    "n": 100,
+    "numeric": 100,
+    "correct": 4,
+    "nonzero_correct": 2,
+    "most_frequent": [
+      [
+        8,
+        82
+      ],
+      [
+        9,
+        13
+      ]
+    ]
+  },
+  "multiply_spaced": {
+    "n": 100,
+    "numeric": 18,
+    "correct": 0,
+    "nonzero_correct": 0,
+    "most_frequent": [
+      [
+        1,
+        16
+      ],
+      [
+        2,
+        2
+      ]
+    ]
+  },
+  "multiply_spaced_two": {
+    "n": 100,
+    "numeric": 100,
+    "correct": 2,
+    "nonzero_correct": 2,
+    "most_frequent": [
+      [
+        9,
+        61
+      ],
+      [
+        10,
+        30
+      ]
+    ]
+  },
+  "multiply_verbal": {
+    "n": 100,
+    "numeric": 100,
+    "correct": 19,
+    "nonzero_correct": 9,
+    "most_frequent": [
+      [
+        2,
+        16
+      ],
+      [
+        9,
+        12
+      ]
+    ]
+  },
+  "multiply_verbal_two": {
+    "n": 100,
+    "numeric": 100,
+    "correct": 5,
+    "nonzero_correct": 5,
+    "most_frequent": [
+      [
+        9,
+        74
+      ],
+      [
+        8,
+        17
+      ]
+    ]
+  }
+}

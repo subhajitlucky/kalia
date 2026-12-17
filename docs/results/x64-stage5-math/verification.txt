@@ -1,0 +1,11 @@
+Metamath - Version 0.195 30-Dec-2020          Type HELP for help, EXIT to exit.
+MM> Continuous scrolling is now in effect.
+MM> Reading source file "set.mm"... 42541707 bytes
+42541707 bytes were read into the source buffer.
+The source has 202763 statements; 2694 are $a and 40413 are $p.
+No errors were found.  However, proofs were not checked.  Type VERIFY PROOF *
+if you want to check them.
+MM> 0 10%  20%  30%  40%  50%  60%  70%  80%  90% 100%
+..................................................
+All proofs in the database were verified in 3.37 s.
+MM> 

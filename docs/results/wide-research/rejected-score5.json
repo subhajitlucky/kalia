@@ -1,0 +1,26 @@
+{
+  "source": "data/CC-MAIN-2013-20/train-00013-of-00014.parquet",
+  "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+  "digest": "71c607b1a2bc3cd304009b5601ac662041af1e0879506fd360c47d32de967d56",
+  "tokenizer": "0b909069ec48d67678b7bf015bf8c58818de9f94ce59d54705b2372f1cdb9a5b",
+  "docs": 61,
+  "tokens": 97967,
+  "dev_hosts": 7,
+  "int_score": 5,
+  "min_language_score": 0.9,
+  "hosts": 63,
+  "max_docs_per_host": 3,
+  "counts": {
+    "source_rows": 785905,
+    "score5": 547,
+    "depth_7": 2,
+    "depth_6": 2,
+    "depth_5": 10,
+    "depth_4": 13,
+    "depth_3": 20,
+    "overlap_rejected": 1,
+    "depth_2": 21
+  },
+  "train_sha": "ebed4361b0fe79838ef4cf62b32df84120869d85ad0b2e4934578c4391fb9acb",
+  "dev_sha": "f00ec7c499c6f044fea0985b1ed6cd207d715814a0141d7745531b1d822d22b6"
+}

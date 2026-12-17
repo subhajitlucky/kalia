@@ -1,0 +1,92 @@
+bayes 8682117872842437534
+A factory sends 4% of its parts through line A and the rest through B. The rejection rates are 40% for A and 26% for B. Given a rejected part chosen uniformly from all rejects, what is the probability it came from A?
+
+1. For a random part the probability of coming from A and failing inspection is (1/25) × (2/5) = 2/125.
+2. Line B processes 96% of the parts. Its contribution to the rejection probability is (24/25) × (13/50) = 156/625.
+3. These cases are disjoint and exhaust all rejects, so their probabilities sum to 166/625.
+4. Conditioning on rejection divides the first contribution by that sum. The result is (2/125) / (166/625) = 5/83.
+
+bayes 8812770678980044805
+A factory sends 50% of its parts through line A and the rest through B. The rejection rates are 18% for A and 61% for B. Given a rejected part chosen uniformly from all rejects, what is the probability it came from A?
+
+1. For a random part the probability of coming from A and failing inspection is (1/2) × (9/50) = 9/100.
+2. Line B processes 50% of the parts. Its contribution to the rejection probability is (1/2) × (61/100) = 61/200.
+3. These cases are disjoint and exhaust all rejects, so their probabilities sum to 79/200.
+4. Conditioning on rejection divides the first contribution by that sum. The result is (9/100) / (79/200) = 18/79.
+
+linear_system 4730954960159841549
+Solve 17x - 3y = -18 and -13x + 14y = -4 over the rationals.
+
+1. The determinant is (17)(14) - (-3)(-13) = 199. It is nonzero, so there is a unique solution.
+2. Multiply the first equation by 14 and subtract -3 times the second. The y terms cancel and 199x = -264.
+3. Multiply the second equation by 17 and subtract -13 times the first. This gives 199y = -302.
+4. Dividing both equations by 199 yields (x, y) = (-264/199, -302/199).
+
+taylor 8524152102466501628
+Find the coefficient of h^5 in P(-5 + h) for P(x) = 12x^6 + 4x^5 + 6x^4 + 11x^3 - 8x^2 - 4x - 2.
+
+1. Only terms of degree at least 5 can supply 5 factors of h. Apply the binomial theorem to each of them.
+2. Degree 5 contributes (4) × 1 × 1 = 4.
+3. Degree 6 contributes (12) × 6 × (-5)^1 = -360.
+4. The contributions sum to -356. As a check, the derivative of order 5 at -5 is -42720, which gives the same coefficient after division by 120.
+
+complex_series 6495593287429959015
+Find the coefficient of x^7 in the Maclaurin expansion of (1 + 15x)/[(x − (-3))(x − (3))] and its radius of convergence.
+
+1. Write the fraction as U/(x − (-3)) + V/(x − (3)). Multiply by the denominator and substitute the two roots.
+2. At -3 this gives U = -44/(-6) = 22/3. At 3 it gives V = 46/(6) = 23/3.
+3. For a nonzero root r, the geometric expansion of 1/(x − r) has coefficient −1/r^8 at degree 7.
+4. The contributions are -22/19683 and -23/19683. Adding gives -5/2187.
+5. Neither pole cancels. The nearest one is at distance min(3, 3) = 3 from zero, which is the radius.
+
+projection 5692077858413838489
+Find the closest point to u = (9, -15, -10, 19, -9) on the line spanned by v = (-14, 1, -8, 13, -6) in Euclidean space.
+
+1. Write a point on the line as t v. At the minimum the error u − t v is perpendicular to v.
+2. The inner products are u · v = 240 and v · v = 466. The latter is positive, so the squared distance is strictly convex in t.
+3. Solving (u − t v) · v = 0 gives t = 120/233. The closest point is (-1680/233, 120/233, -960/233, 1560/233, -720/233).
+4. The residual (3777/233, -3615/233, -1370/233, 2867/233, -1377/233) has dot product zero with v, as required.
+
+exponential_integral 1550543665869462293
+Find an antiderivative of exp(-18x) times P(x), where P(x) = -6x^7 - 10x^6 + x^5 + x^4 + 13x^3 + 13x^2 + 14x + 10.
+
+1. Try exp(-18x) times a polynomial Q. By the product rule we need Q′(x) + (-18)Q(x) = P(x).
+2. At degree 7, the derivative contributes 0. The required coefficient of Q is (-6 - (0))/(-18) = 1/3.
+3. At degree 6, the derivative contributes 7/3. The required coefficient of Q is (-10 - (7/3))/(-18) = 37/54.
+4. At degree 5, the derivative contributes 37/9. The required coefficient of Q is (1 - (37/9))/(-18) = 14/81.
+5. At degree 4, the derivative contributes 70/81. The required coefficient of Q is (1 - (70/81))/(-18) = -11/1458.
+6. At degree 3, the derivative contributes -22/729. The required coefficient of Q is (13 - (-22/729))/(-18) = -9499/13122.
+7. At degree 2, the derivative contributes -9499/4374. The required coefficient of Q is (13 - (-9499/4374))/(-18) = -66361/78732.
+8. At degree 1, the derivative contributes -66361/39366. The required coefficient of Q is (14 - (-66361/39366))/(-18) = -617485/708588.
+9. At degree 0, the derivative contributes -617485/708588. The required coefficient of Q is (10 - (-617485/708588))/(-18) = -7703365/12754584.
+10. Therefore exp(-18x) times ((1/3)x^7 + (37/54)x^6 + (14/81)x^5 - (11/1458)x^4 - (9499/13122)x^3 - (66361/78732)x^2 - (617485/708588)x - 7703365/12754584) differentiates to the given function.
+
+linear_ode 2870503194699100750
+Solve y′ + (-10)y = 6x^4 + 12x^3 + 5x^2 + 4x + 10 with y(0) = 5.
+
+1. Try a polynomial Q of degree 4 for a particular solution. Its leading coefficient is (6)/(-10) = -3/5.
+2. If p(j) and q(j) denote coefficients of degree j on the right and in Q, match powers from high to low using q(j) = [p(j) − (j+1)q(j+1)]/(-10).
+3. This gives Q(x) = -(3/5)x^4 - (36/25)x^3 - (233/250)x^2 - (733/1250)x - 13233/12500. Its derivative is -(12/5)x^3 - (108/25)x^2 - (233/125)x - 733/1250, so adding (-10)Q recovers the forcing polynomial.
+4. The homogeneous solution is C exp(10x). At zero we need C = 5 − (-13233/12500) = 75733/12500.
+5. Thus y(x) = Q(x) + (75733/12500) exp(10x).
+
+polynomial_division 2546702792580663013
+Divide -18x^7 - x^6 + 9x^5 - 14x^4 + 13x^3 - 18x^2 + 12x + 16 by x - 12. Find both quotient and remainder.
+
+1. The divisor is monic with root 12. Start the quotient with leading coefficient -18.
+2. For the coefficient of degree 5 in the quotient, combine -1 with (12) × (-18) to get -217.
+3. For the coefficient of degree 4 in the quotient, combine 9 with (12) × (-217) to get -2595.
+4. For the coefficient of degree 3 in the quotient, combine -14 with (12) × (-2595) to get -31154.
+5. For the coefficient of degree 2 in the quotient, combine 13 with (12) × (-31154) to get -373835.
+6. For the coefficient of degree 1 in the quotient, combine -18 with (12) × (-373835) to get -4486038.
+7. For the coefficient of degree 0 in the quotient, combine 12 with (12) × (-4486038) to get -53832444.
+8. The last update gives the remainder 16 + (12) × (-53832444) = -645989312.
+9. The quotient is -18x^6 - 217x^5 - 2595x^4 - 31154x^3 - 373835x^2 - 4486038x - 53832444. Substitution of 12 into the original polynomial confirms the remainder -645989312.
+
+matrix_power 1978384611357164078
+Compute the power A^3 of the matrix with rows (10, -12) and (0, -12).
+
+1. Upper triangular matrices stay upper triangular under multiplication. The diagonal entries become (10)^3 = 1000 and (-12)^3 = -1728.
+2. Let u(k) be the upper right entry of A^k. Multiplying by A on the right gives u(k+1) = (-12)(10)^k + (-12)u(k), with u(1) = -12.
+3. Unrolling gives -12 times a geometric sum. Since 10 and -12 differ, that sum is [(10)^3 − (-12)^3]/[10 − (-12)] = 124.
+4. The resulting rows are (1000, -1488) and (0, -1728).

@@ -1,0 +1,492 @@
+{
+  "manifest": {
+    "checkpoint": "29f67da88e66157c1d6910741876e82a071391e22ec3f123d4a6a39b7091e6d3",
+    "wiki": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91",
+    "questions": "b8b3ce53c30146471372eac88fe4fb014fd919b63c0cd36e65116500844722d3",
+    "english": "13b92d9dd74e09d6865dd9df997a6f3154075d482803b8eab8c576604e6f7ed5",
+    "exclusions": "3b34b7f5cab349680f3019e04d049198903e9d7b030ff8cc94bb6e63db4b08ad",
+    "torch": "2.11.0+cpu",
+    "device": "cpu",
+    "parameters": 147803904,
+    "predictions": "c507c01ed76da11d1b455965ea21475df608f3efdcccac02015bce993716d93c",
+    "losses": "c6c74b2f2fe1ff8ba6fc215cec15d4d1bfa7253ba998fed9f7d53d4fdfba2597"
+  },
+  "all": {
+    "n": 2500,
+    "ranked": 636,
+    "greedy": 11,
+    "numeric": 404,
+    "top1": 11,
+    "nll": 6.198858976745606,
+    "rank_ci95": [
+      0.2464443832710178,
+      0.2623556167289822
+    ],
+    "constant": 470,
+    "perfect": 0
+  },
+  "domains": {
+    "advanced": {
+      "n": 300,
+      "ranked": 77,
+      "greedy": 0,
+      "numeric": 70,
+      "top1": 0,
+      "nll": 6.998997313976288,
+      "rank_ci95": [
+        0.23592286408986446,
+        0.27741046924346885
+      ],
+      "constant": 55,
+      "perfect": 0
+    },
+    "algorithms": {
+      "n": 300,
+      "ranked": 73,
+      "greedy": 0,
+      "numeric": 0,
+      "top1": 0,
+      "nll": 6.747146585782369,
+      "rank_ci95": [
+        0.23026666666666668,
+        0.2564
+      ],
+      "constant": 70,
+      "perfect": 0
+    },
+    "logic": {
+      "n": 300,
+      "ranked": 72,
+      "greedy": 0,
+      "numeric": 0,
+      "top1": 0,
+      "nll": 5.791473249594371,
+      "rank_ci95": [
+        0.22547020457972808,
+        0.25452979542027193
+      ],
+      "constant": 60,
+      "perfect": 0
+    },
+    "math": {
+      "n": 500,
+      "ranked": 126,
+      "greedy": 6,
+      "numeric": 227,
+      "top1": 6,
+      "nll": 5.865806317329406,
+      "rank_ci95": [
+        0.22680120432985323,
+        0.27719879567014677
+      ],
+      "constant": 65,
+      "perfect": 0
+    },
+    "robotics": {
+      "n": 300,
+      "ranked": 74,
+      "greedy": 5,
+      "numeric": 100,
+      "top1": 5,
+      "nll": 6.335302506287893,
+      "rank_ci95": [
+        0.22694930034825248,
+        0.26638403298508084
+      ],
+      "constant": 62,
+      "perfect": 0
+    },
+    "science": {
+      "n": 300,
+      "ranked": 78,
+      "greedy": 0,
+      "numeric": 0,
+      "top1": 0,
+      "nll": 6.1626867270469665,
+      "rank_ci95": [
+        0.23639480893860326,
+        0.28360519106139676
+      ],
+      "constant": 61,
+      "perfect": 0
+    },
+    "transfer": {
+      "n": 500,
+      "ranked": 136,
+      "greedy": 0,
+      "numeric": 7,
+      "top1": 0,
+      "nll": 5.907124736785889,
+      "rank_ci95": [
+        0.25438460497361803,
+        0.289615395026382
+      ],
+      "constant": 97,
+      "perfect": 0
+    }
+  },
+  "methods": {
+    "acceleration": {
+      "n": 100,
+      "ranked": 21,
+      "greedy": 0,
+      "numeric": 0,
+      "top1": 0,
+      "nll": 6.8461806678771975,
+      "rank_ci95": [
+        0.16368700686272442,
+        0.25631299313727557
+      ],
+      "constant": 17,
+      "perfect": 0
+    },
+    "average": {
+      "n": 100,
+      "ranked": 26,
+      "greedy": 0,
+      "numeric": 0,
+      "top1": 0,
+      "nll": 6.802725644111633,
+      "rank_ci95": [
+        0.2255835310740144,
+        0.2944164689259856
+      ],
+      "constant": 17,
+      "perfect": 0
+    },
+    "balance": {
+      "n": 100,
+      "ranked": 26,
+      "greedy": 0,
+      "numeric": 2,
+      "top1": 0,
+      "nll": 6.375571601390838,
+      "rank_ci95": [
+        0.2255835310740144,
+        0.2944164689259856
+      ],
+      "constant": 21,
+      "perfect": 0
+    },
+    "batches": {
+      "n": 100,
+      "ranked": 33,
+      "greedy": 0,
+      "numeric": 7,
+      "top1": 0,
+      "nll": 5.020982093811035,
+      "rank_ci95": [
+        0.2754359092442658,
+        0.3845640907557342
+      ],
+      "constant": 16,
+      "perfect": 0
+    },
+    "bits": {
+      "n": 100,
+      "ranked": 23,
+      "greedy": 0,
+      "numeric": 0,
+      "top1": 0,
+      "nll": 5.165283839702607,
+      "rank_ci95": [
+        0.19080000000000003,
+        0.2692
+      ],
+      "constant": 16,
+      "perfect": 0
+    },
+    "circuit": {
+      "n": 100,
+      "ranked": 30,
+      "greedy": 0,
+      "numeric": 0,
+      "top1": 0,
+      "nll": 5.497263360023498,
+      "rank_ci95": [
+        0.24341967361941666,
+        0.3565803263805833
+      ],
+      "constant": 17,
+      "perfect": 0
+    },
+    "clock": {
+      "n": 100,
+      "ranked": 26,
+      "greedy": 0,
+      "numeric": 0,
+      "top1": 0,
+      "nll": 4.485283234119415,
+      "rank_ci95": [
+        0.2255835310740144,
+        0.2944164689259856
+      ],
+      "constant": 19,
+      "perfect": 0
+    },
+    "determinant": {
+      "n": 100,
+      "ranked": 26,
+      "greedy": 0,
+      "numeric": 0,
+      "top1": 0,
+      "nll": 8.877112736701966,
+      "rank_ci95": [
+        0.2404,
+        0.2796
+      ],
+      "constant": 22,
+      "perfect": 0
+    },
+    "energy": {
+      "n": 100,
+      "ranked": 24,
+      "greedy": 0,
+      "numeric": 0,
+      "top1": 0,
+      "nll": 6.044097993373871,
+      "rank_ci95": [
+        0.22039999999999998,
+        0.2596
+      ],
+      "constant": 22,
+      "perfect": 0
+    },
+    "gear": {
+      "n": 100,
+      "ranked": 27,
+      "greedy": 5,
+      "numeric": 100,
+      "top1": 5,
+      "nll": 4.846013062000274,
+      "rank_ci95": [
+        0.24286502871446763,
+        0.2971349712855324
+      ],
+      "constant": 23,
+      "perfect": 0
+    },
+    "grid": {
+      "n": 100,
+      "ranked": 25,
+      "greedy": 0,
+      "numeric": 0,
+      "top1": 0,
+      "nll": 7.7584503602981565,
+      "rank_ci95": [
+        0.25,
+        0.25
+      ],
+      "constant": 25,
+      "perfect": 0
+    },
+    "integral": {
+      "n": 100,
+      "ranked": 26,
+      "greedy": 0,
+      "numeric": 70,
+      "top1": 0,
+      "nll": 6.534876456260681,
+      "rank_ci95": [
+        0.2255835310740144,
+        0.2944164689259856
+      ],
+      "constant": 20,
+      "perfect": 0
+    },
+    "inverse": {
+      "n": 100,
+      "ranked": 25,
+      "greedy": 0,
+      "numeric": 0,
+      "top1": 0,
+      "nll": 5.585002748966217,
+      "rank_ci95": [
+        0.201,
+        0.299
+      ],
+      "constant": 13,
+      "perfect": 0
+    },
+    "ordering": {
+      "n": 100,
+      "ranked": 24,
+      "greedy": 0,
+      "numeric": 0,
+      "top1": 0,
+      "nll": 6.75784209728241,
+      "rank_ci95": [
+        0.22039999999999998,
+        0.2596
+      ],
+      "constant": 22,
+      "perfect": 0
+    },
+    "parity": {
+      "n": 100,
+      "ranked": 23,
+      "greedy": 0,
+      "numeric": 0,
+      "top1": 0,
+      "nll": 4.882423880100251,
+      "rank_ci95": [
+        0.20286502871446763,
+        0.25713497128553237
+      ],
+      "constant": 17,
+      "perfect": 0
+    },
+    "paths": {
+      "n": 100,
+      "ranked": 25,
+      "greedy": 0,
+      "numeric": 0,
+      "top1": 0,
+      "nll": 6.936085042953491,
+      "rank_ci95": [
+        0.22170983680970835,
+        0.27829016319029165
+      ],
+      "constant": 23,
+      "perfect": 0
+    },
+    "perimeter": {
+      "n": 100,
+      "ranked": 26,
+      "greedy": 0,
+      "numeric": 95,
+      "top1": 0,
+      "nll": 6.707217793464661,
+      "rank_ci95": [
+        0.2255835310740144,
+        0.2944164689259856
+      ],
+      "constant": 20,
+      "perfect": 0
+    },
+    "remainder": {
+      "n": 100,
+      "ranked": 28,
+      "greedy": 6,
+      "numeric": 100,
+      "top1": 6,
+      "nll": 4.283769421577453,
+      "rank_ci95": [
+        0.1936338800995051,
+        0.36636611990049495
+      ],
+      "constant": 7,
+      "perfect": 0
+    },
+    "residue_pair": {
+      "n": 100,
+      "ranked": 29,
+      "greedy": 0,
+      "numeric": 0,
+      "top1": 0,
+      "nll": 7.10562415599823,
+      "rank_ci95": [
+        0.25333175760961535,
+        0.3266682423903846
+      ],
+      "constant": 21,
+      "perfect": 0
+    },
+    "reverse": {
+      "n": 100,
+      "ranked": 20,
+      "greedy": 0,
+      "numeric": 30,
+      "top1": 0,
+      "nll": 5.159747126102448,
+      "rank_ci95": [
+        0.13070353544371835,
+        0.26929646455628165
+      ],
+      "constant": 0,
+      "perfect": 0
+    },
+    "search": {
+      "n": 100,
+      "ranked": 23,
+      "greedy": 0,
+      "numeric": 0,
+      "top1": 0,
+      "nll": 5.686538023948669,
+      "rank_ci95": [
+        0.20286502871446763,
+        0.25713497128553237
+      ],
+      "constant": 23,
+      "perfect": 0
+    },
+    "sets": {
+      "n": 100,
+      "ranked": 25,
+      "greedy": 0,
+      "numeric": 0,
+      "top1": 0,
+      "nll": 5.734153771400452,
+      "rank_ci95": [
+        0.22170983680970835,
+        0.27829016319029165
+      ],
+      "constant": 21,
+      "perfect": 0
+    },
+    "stack": {
+      "n": 100,
+      "ranked": 25,
+      "greedy": 0,
+      "numeric": 0,
+      "top1": 0,
+      "nll": 7.618816690444946,
+      "rank_ci95": [
+        0.25,
+        0.25
+      ],
+      "constant": 24,
+      "perfect": 0
+    },
+    "torque": {
+      "n": 100,
+      "ranked": 26,
+      "greedy": 0,
+      "numeric": 0,
+      "top1": 0,
+      "nll": 7.313713788986206,
+      "rank_ci95": [
+        0.2404,
+        0.2796
+      ],
+      "constant": 22,
+      "perfect": 0
+    },
+    "wave": {
+      "n": 100,
+      "ranked": 24,
+      "greedy": 0,
+      "numeric": 0,
+      "top1": 0,
+      "nll": 6.94669882774353,
+      "rank_ci95": [
+        0.2055835310740144,
+        0.2744164689259856
+      ],
+      "constant": 22,
+      "perfect": 0
+    }
+  },
+  "english": {
+    "n": 500,
+    "targets": 48000,
+    "nll": 4.507134450368896,
+    "perplexity": 90.66165046728563,
+    "se": 0.026320381393720303
+  },
+  "failure_modes": {
+    "non_numeric": 2096,
+    "numeric_miss": 393
+  },
+  "seconds": 399.54532495500007
+}

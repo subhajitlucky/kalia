@@ -1,0 +1,25 @@
+{
+  "source": "Cornell-University/arxiv",
+  "source_sha": "d694ac56624d0bf161de0f3af1abfacc4f45d7d7470da88af2cf0c2fb0814d2a",
+  "policy": "academic-ccby-v1",
+  "tokenizer": "0b909069ec48d67678b7bf015bf8c58818de9f94ce59d54705b2372f1cdb9a5b",
+  "docs": 15805,
+  "tokens": 4194379,
+  "dev_groups": 256,
+  "subjects": {
+    "physics": 2011,
+    "cs": 7055,
+    "cond-mat": 1740,
+    "quant-ph": 725,
+    "hep-ph": 402,
+    "math": 1155,
+    "astro-ph": 1618,
+    "gr-qc": 253,
+    "stat": 607,
+    "hep-th": 239
+  },
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "eligible": 42618,
+  "train_sha": "812c241f93196b48e6612cbaf43deb290554878529c07bf3a78fe5004fd91e00",
+  "dev_sha": "a7897c80cce072a1a21e38a066a3039ebc3dbc343f51c66a95ecb4f50066e8e4"
+}

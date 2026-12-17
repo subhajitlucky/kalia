@@ -1,0 +1,69 @@
+{
+  "books_manifest": "75367e7e0e581622772525de8f166ba099ced1de5a92868145d9ab0b9b3ca3d0",
+  "dtype": "<u2",
+  "eos": 50256,
+  "files": {
+    "LICENSE": "6a1ee543e5282cd9061881edf462e6fdab181f328da71fc2c9a6950a80e94d01",
+    "derivations.jsonl": "be172418e03d675a3548a51c44e068f02cd68c4e9ea6d47d51c7d44a1d3698c2",
+    "dev.bin": "7d8f54b9e795fa6d84fb1d3dc4ac21a9119a4939b437389d9c3b3deab1dbc9e1",
+    "dev.jsonl": "76eebb334d7d9ede37343c5565f2143702b6ef7a9f2c28238f15b24902bfcad4",
+    "train.bin": "db39fba8089f054e773e2cb1535a13cfa65e9821ea997624488c7b154e7374ae",
+    "train.jsonl": "b45304d854ad2eef2d05d47f4721fd598708955e40e27e8f5accd65cfe2acaff"
+  },
+  "official_proofs": 40413,
+  "rejected": {
+    "held_goal_in_train": 26,
+    "reference_overlap": 83,
+    "same_goal_and_rule_trace": 59,
+    "same_normalized_statement": 496,
+    "short": 107
+  },
+  "replayed": 26039,
+  "revision": "27abc3a4bf1fb61d403cba8203397d6b64a5801a",
+  "source_sha256": "b61f8212a8f1e14a245e433b615c92d7a75f297d24fb0477e6f023f5158376f8",
+  "splits": {
+    "dev": {
+      "equality_steps": 22586,
+      "fit_1024": 757,
+      "fit_512": 411,
+      "packed_ids": 2664223,
+      "proofs": 1375,
+      "steps": 35674,
+      "tokens": 2662848,
+      "topics": {
+        "graph-theory": 1375
+      },
+      "with_equality": 1238
+    },
+    "train": {
+      "equality_steps": 287443,
+      "fit_1024": 15705,
+      "fit_512": 11576,
+      "packed_ids": 39856078,
+      "proofs": 23893,
+      "steps": 636149,
+      "tokens": 39832185,
+      "topics": {
+        "algebra": 2571,
+        "analysis": 569,
+        "categories": 507,
+        "functions": 1441,
+        "geometry": 452,
+        "linear-algebra": 576,
+        "logic": 2286,
+        "number-theory": 828,
+        "numbers": 4975,
+        "order": 273,
+        "structures": 376,
+        "tarski": 142,
+        "topology": 2320,
+        "zf": 6350,
+        "zfc": 227
+      },
+      "with_equality": 18057
+    }
+  },
+  "tokenizer": "gpt2",
+  "trace_sha256": "7ad6fc3cc4df43ab16940e8883714674b34218df90371fb54fe686b5546f5efc",
+  "verifier_sha256": "7426fe8483bf5265b02f37df92080e9a117a84691cb376433327e28fb443bdc6"
+}

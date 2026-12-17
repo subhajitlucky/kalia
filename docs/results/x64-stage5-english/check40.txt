@@ -1,0 +1,33 @@
+interpolation 3966129018164566824
+A polynomial P of degree at most two passes through (2, -31), (5, -358), (6, -539). Determine P(4).
+
+1. Use Lagrange interpolation. Each basis polynomial is one at its own node and vanishes at the two other nodes.
+2. At node 2, the weight is [(4 - (5))(4 - (6))]/[(2 - (5))(2 - (6))] = 1/6. Its contribution is (-31) × (1/6) = -31/6.
+3. At node 5, the weight is [(4 - (2))(4 - (6))]/[(5 - (2))(5 - (6))] = 4/3. Its contribution is (-358) × (4/3) = -1432/3.
+4. At node 6, the weight is [(4 - (2))(4 - (5))]/[(6 - (2))(6 - (5))] = -1/2. Its contribution is (-539) × (-1/2) = 539/2.
+5. Summing the three contributions gives P(4) = -213.
+
+congruence 1297927627320283274
+Solve 309x ≡ 300 modulo 342. Give all residues from 0 through 341.
+
+1. The greatest common divisor of 309 and 342 is 3, which divides 300. Divide the coefficient, right side and modulus by this divisor.
+2. The reduced equation is 103x ≡ 100 modulo 114. Since 103 × 31 = 3193 leaves remainder 1, multiply by 31.
+3. This gives x ≡ 22 modulo 114. There are 3 lifts modulo 342, spaced 114 apart.
+4. The solutions in increasing order are 22, 136, 250.
+
+congruence 4821378879671073139
+Solve 35x ≡ 475 modulo 745. Give all residues from 0 through 744.
+
+1. The greatest common divisor of 35 and 745 is 5, which divides 475. Divide the coefficient, right side and modulus by this divisor.
+2. The reduced equation is 7x ≡ 95 modulo 149. Since 7 × 64 = 448 leaves remainder 1, multiply by 64.
+3. This gives x ≡ 120 modulo 149. There are 5 lifts modulo 745, spaced 149 apart.
+4. The solutions in increasing order are 120, 269, 418, 567, 716.
+
+interpolation 792417648945357793
+A polynomial P of degree at most two passes through (-3, 159), (1, -5), (2, 29). Determine P(0).
+
+1. Use Lagrange interpolation. Each basis polynomial is one at its own node and vanishes at the two other nodes.
+2. At node -3, the weight is [(0 - (1))(0 - (2))]/[(-3 - (1))(-3 - (2))] = 1/10. Its contribution is (159) × (1/10) = 159/10.
+3. At node 1, the weight is [(0 - (-3))(0 - (2))]/[(1 - (-3))(1 - (2))] = 3/2. Its contribution is (-5) × (3/2) = -15/2.
+4. At node 2, the weight is [(0 - (-3))(0 - (1))]/[(2 - (-3))(2 - (1))] = -3/5. Its contribution is (29) × (-3/5) = -87/5.
+5. Summing the three contributions gives P(0) = -9.

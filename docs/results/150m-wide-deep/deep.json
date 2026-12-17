@@ -1,0 +1,336 @@
+{
+  "arm": "deep",
+  "config": {
+    "model": {
+      "vocab_size": 32000,
+      "n_layer": 32,
+      "n_head": 8,
+      "n_kv_head": 2,
+      "ffn_hidden": 2304,
+      "n_embd": 512,
+      "context_len": 2048,
+      "dropout": 0.0,
+      "qk_norm": false,
+      "logit_softcap": 0.0
+    },
+    "train": {
+      "optimizer": "adamw",
+      "micro_batch_size": 1,
+      "grad_accum_steps": 16,
+      "max_steps": 100,
+      "learning_rate": 0.0006,
+      "min_lr_ratio": 0.1,
+      "warmup_steps": 10,
+      "weight_decay": 0.1,
+      "beta1": 0.9,
+      "beta2": 0.95,
+      "grad_clip": 1.0,
+      "eval_interval": 50,
+      "eval_steps": 20,
+      "sample_interval": 0,
+      "sample_tokens": 40,
+      "checkpoint_interval_minutes": 30,
+      "log_interval": 10,
+      "seed": 1338,
+      "doc_mask": false
+    }
+  },
+  "gpu": "Tesla T4",
+  "parameters": 150635008,
+  "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "train_tokens_available": 2466703,
+  "val_tokens_available": 256175,
+  "train_windows_sha256": "7c2396d378134145e94e50491a5ce16ab79b8bbd5dfc4e282f1a9a06d58b53b1",
+  "validation": {
+    "50": [
+      7.1034650802612305,
+      6.510709762573242,
+      7.097262382507324,
+      7.034497261047363,
+      6.994222164154053,
+      7.060858726501465,
+      7.245458126068115,
+      6.85935115814209,
+      7.143333435058594,
+      7.04335880279541,
+      6.996615409851074,
+      6.850344181060791,
+      6.933971881866455,
+      6.895676612854004,
+      6.890832424163818,
+      7.008685111999512,
+      6.6596503257751465,
+      6.662725448608398,
+      6.8979997634887695,
+      6.860522747039795
+    ],
+    "100": [
+      6.728097915649414,
+      6.211918830871582,
+      6.866919994354248,
+      6.781538009643555,
+      6.734142780303955,
+      6.733224868774414,
+      6.953087329864502,
+      6.553879737854004,
+      6.8777384757995605,
+      6.730935573577881,
+      6.732509613037109,
+      6.502988338470459,
+      6.608023643493652,
+      6.6183929443359375,
+      6.595940589904785,
+      6.684043884277344,
+      6.380101680755615,
+      6.429929256439209,
+      6.608237266540527,
+      6.616208076477051
+    ]
+  },
+  "tokens": 3276800,
+  "train_seconds": 419.3647393339996,
+  "skipped_updates": 0,
+  "peak_allocated_bytes": 5742940672,
+  "equations": [
+    {
+      "id": "chal-152",
+      "predicted": ", and the first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first",
+      "expected": "( ( 544.0 * 10 ) * 32.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-486",
+      "predicted": ", and the first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first",
+      "expected": "( 65.0 * 6.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-196",
+      "predicted": ", and the first @-@ first first @-@ first first @-@ first @-@ first @-@ first first @-@ first first",
+      "expected": "( 4.0 * 7.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-798",
+      "predicted": ", and the first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first",
+      "expected": "( 14.0 / 2.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-18",
+      "predicted": ", and the first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first",
+      "expected": "( 732.0 + 682.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-123",
+      "predicted": ", and the first @-@ first @-@ first first @-@ first first @-@ first first @-@ first first @-@ first",
+      "expected": "( 8.0 - 4.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-50",
+      "predicted": ", and the first @-@ first @-@ first @-@ first first @-@ first first @-@ first first first @-@ first",
+      "expected": "( 415.0 - 149.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-300",
+      "predicted": ", and the first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first",
+      "expected": "( ( 25.0 + 18.0 ) + 2.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-297",
+      "predicted": ", and the first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first",
+      "expected": "( 12.0 / 6.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-780",
+      "predicted": ", the first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first @",
+      "expected": "( 22.0 * 46.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-326",
+      "predicted": ", and the first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first",
+      "expected": "( 38.0 / 2.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-586",
+      "predicted": ", and the first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first",
+      "expected": "( 14.0 + 16.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-566",
+      "predicted": ", and the first @-@ first @-@ first first @-@ first @-@ first @-@ first @-@ first first @-",
+      "expected": "( 28.0 / 14.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-167",
+      "predicted": ", and the first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first",
+      "expected": "( ( 14.0 * 6.0 ) + 11.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-387",
+      "predicted": ", the first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first @",
+      "expected": "( 26.0 * 2.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-392",
+      "predicted": ", the first @-@ first first @-@ first first @-@ first @-@ first @-@ first first @-@ first @-",
+      "expected": "( 19.0 + 18.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-410",
+      "predicted": ", and the first @-@ first @-@ first first first @-@ first @-@ first @-@ first @-@ first first @",
+      "expected": "( 154.0 + 301.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-218",
+      "predicted": ", and the first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first",
+      "expected": "( ( 8.0 + 10.0 ) * 4.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-415",
+      "predicted": ", the first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first @",
+      "expected": "( 28.0 - 11.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-268",
+      "predicted": ", and the first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first",
+      "expected": "( 12.0 + 17.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-350",
+      "predicted": ", and the first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first",
+      "expected": "( 3.0 + 10.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-447",
+      "predicted": ", and the first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first",
+      "expected": "( 10.0 / 2.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-71",
+      "predicted": ", and the first @-@ first first first @-@ first first first @-@ first first @-@ first @-@ first first @-",
+      "expected": "( ( 1357.0 * 223.0 ) * 73.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-61",
+      "predicted": ", the first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first first @-@ first",
+      "expected": "( ( 12.0 - 15.0 ) + 14.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-640",
+      "predicted": ", the first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first @",
+      "expected": "( 11.0 - 8.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-425",
+      "predicted": ", and the first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first",
+      "expected": "( ( 51.0 - 8.0 ) * 130.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-593",
+      "predicted": ", and the first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first first @-@",
+      "expected": "( 42.0 / 3.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-380",
+      "predicted": ", the first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first @",
+      "expected": "( 5.0 - 2.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-402",
+      "predicted": ", and the first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first",
+      "expected": "( 8.0 - 5.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-901",
+      "predicted": ", the first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first first @-@ first",
+      "expected": "( 20.0 - 17.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-423",
+      "predicted": ", the first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first @",
+      "expected": "( 4950.0 / 495.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-790",
+      "predicted": ", and the first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first",
+      "expected": "( 42.0 - 31.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-590",
+      "predicted": ", and the first @-@ first @-@ first @-@ first @-@ first @-@ first first @-@ first first @-",
+      "expected": "( 6.0 + 7.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-856",
+      "predicted": ", and the first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first",
+      "expected": "( 14.0 / 7.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-869",
+      "predicted": ", the first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first @",
+      "expected": "( 12.0 - 9.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-611",
+      "predicted": ", and the first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first",
+      "expected": "( ( 10.0 + 18.0 ) * 11.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-391",
+      "predicted": ", and the first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first",
+      "expected": "( ( 2.0 + 9.0 ) - 5.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-111",
+      "predicted": ", and the first @-@ first @-@ first @-@ first first @-@ first @-@ first @-@ first first @-",
+      "expected": "( 52.0 / 26.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-477",
+      "predicted": ", and the first @-@ first first @-@ first first first @-@ first first @-@ first @-@ first @-@ first",
+      "expected": "( 178.0 / 2.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-932",
+      "predicted": ", and the first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first @-@ first",
+      "expected": "( 53.0 * 57.0 )",
+      "exact": false
+    }
+  ]
+}

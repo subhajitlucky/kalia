@@ -1,0 +1,74 @@
+[
+  {
+    "repo": "statistics",
+    "books": [
+      "statistics"
+    ],
+    "revision": "28e0444d673d4537f601efd721536b0cfb32f83a",
+    "url": "https://codeload.github.com/openstax/osbooks-statistics/tar.gz/28e0444d673d4537f601efd721536b0cfb32f83a",
+    "sha256": "d7c00c6709c91a3eb07b73f0419e14c257164608687a6895b2cdffdd6a042e68",
+    "credit": "OpenStax, Rice University",
+    "authors": "Barbara Illowsky, Susan Dean",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Selected XML passages, omitted media and exercises outside examples, normalized whitespace and linearized supported MathML.",
+    "split": "dev"
+  },
+  {
+    "repo": "astronomy",
+    "books": [
+      "astronomy-2e"
+    ],
+    "revision": "a1ba3675d5bb6931882f8b6c47530acda05c06f1",
+    "url": "https://codeload.github.com/openstax/osbooks-astronomy/tar.gz/a1ba3675d5bb6931882f8b6c47530acda05c06f1",
+    "sha256": "b21bb15ad62e909740978e945a074e2eced6b50f609c7ecc0d438d7b15982857",
+    "credit": "OpenStax, Rice University",
+    "authors": "Andrew Fraknoi, David Morrison, Sidney C. Wolff",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Selected XML passages, omitted media and exercises outside examples, normalized whitespace and linearized supported MathML.",
+    "split": "train"
+  },
+  {
+    "repo": "university-physics-bundle",
+    "books": [
+      "university-physics-volume-1",
+      "university-physics-volume-2",
+      "university-physics-volume-3"
+    ],
+    "revision": "960910eb911d8087037768196f1febf53fded1ca",
+    "url": "https://codeload.github.com/openstax/osbooks-university-physics-bundle/tar.gz/960910eb911d8087037768196f1febf53fded1ca",
+    "sha256": "9f2b34528d36ab52b76942f345742b3c8393d52be8ae6b66b0720cdd106f2714",
+    "credit": "OpenStax, Rice University",
+    "authors": "Samuel J. Ling, Jeff Sanny, William Moebs",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Selected XML passages, omitted media and exercises outside examples, normalized whitespace and linearized supported MathML.",
+    "split": "train"
+  },
+  {
+    "repo": "principles-economics-bundle",
+    "books": [
+      "principles-economics-3e"
+    ],
+    "revision": "445cabb32bd005a3d4db118d6fed752b1aaa3ed5",
+    "url": "https://codeload.github.com/openstax/osbooks-principles-economics-bundle/tar.gz/445cabb32bd005a3d4db118d6fed752b1aaa3ed5",
+    "sha256": "513774de68c72e38fb5c65f1a43af2e4f879bb050bf4b3fd27c0278ae7e88226",
+    "credit": "OpenStax, Rice University",
+    "authors": "David Shapiro, Daniel MacDonald, Steven A. Greenlaw",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Selected XML passages, omitted media and exercises outside examples, normalized whitespace and linearized supported MathML.",
+    "split": "train"
+  },
+  {
+    "repo": "introduction-philosophy",
+    "books": [
+      "introduction-philosophy"
+    ],
+    "revision": "e4ed2a4414e63c204ee95df622e64205f7866fa9",
+    "url": "https://codeload.github.com/openstax/osbooks-introduction-philosophy/tar.gz/e4ed2a4414e63c204ee95df622e64205f7866fa9",
+    "sha256": "a00975022b52335d49e38d4d06ebd140acad001fa2a2132c385f8478869683de",
+    "credit": "OpenStax, Rice University",
+    "authors": "Nathan Smith",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Selected XML passages, omitted media and exercises outside examples, normalized whitespace and linearized supported MathML.",
+    "split": "train"
+  }
+]

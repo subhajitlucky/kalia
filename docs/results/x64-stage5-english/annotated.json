@@ -1,0 +1,75 @@
+{
+  "rev": "27abc3a4bf1fb61d403cba8203397d6b64a5801a",
+  "source": {
+    "LICENSE": "6a1ee543e5282cd9061881edf462e6fdab181f328da71fc2c9a6950a80e94d01",
+    "dev.bin": "9a79fd6ac5fd4f2c02fbac10db90f554319550d9060156b9ac20870d56f485ed",
+    "dev.jsonl": "85dc254374ce6a7851252ca7fce18ac1655ee239f19e694597fbc1f1e538d385",
+    "train.bin": "4f4dd4c91ef7b342ba9258164ddf68cd1137c6d31e76ebe743f42ef23fc5f8ab",
+    "train.jsonl": "3e980ad4435f04795b507807cc66737ccd9b17b8a298d7cb2845aec8dfcc91d0"
+  },
+  "stats": {
+    "dev": {
+      "whole": 164,
+      "inferences": 1090,
+      "tokens": 84481,
+      "records": 164,
+      "rejected": {
+        "no title": 274,
+        "unusable explanation": 264,
+        "too short": 36,
+        "size": 19
+      }
+    },
+    "train": {
+      "whole": 4335,
+      "inferences": 81409,
+      "tokens": 8031093,
+      "part": 9916,
+      "records": 14251,
+      "rejected": {
+        "too short": 8018,
+        "no title": 26435,
+        "repetitive": 515,
+        "unusable explanation": 18033,
+        "size": 3717,
+        "overlap": 4
+      }
+    }
+  },
+  "seed": 5421,
+  "glossary": {
+    "->": "implies",
+    "<->": "if and only if",
+    "/\\": "and",
+    "\\/": "or",
+    "-.": "not",
+    "e.": "belongs to",
+    "e/": "does not belong to",
+    "C_": "is a subclass of",
+    "=/=": "\u2260",
+    "<_": "\u2264",
+    "A.": "for every",
+    "E.": "there exists",
+    "E!": "there exists exactly one",
+    "CC": "\u2102",
+    "RR": "\u211d",
+    "ZZ": "\u2124",
+    "NN": "\u2115",
+    "QQ": "\u211a",
+    "NN0": "\u2115\u2080",
+    "u.": "\u222a",
+    "i^i": "\u2229",
+    "(/)": "\u2205"
+  },
+  "tokenizer": "gpt2",
+  "dtype": "<u2",
+  "eos": 50256,
+  "files": {
+    "LICENSE": "6a1ee543e5282cd9061881edf462e6fdab181f328da71fc2c9a6950a80e94d01",
+    "dev.bin": "00739a64be5701825ae1ea6393a1c9f8013cc83bd590933a4a163fa8f9317df2",
+    "train.jsonl": "beaf8d2d21a0f97329e643df51bf6321ce7b2f2f2b6ca2b13c1bbd672c94b5fd",
+    "train.bin": "217a6c56dcc7fe214b5f69cd93931d72bf81e445c27354b603b543a81b61110c",
+    "NOTICE.txt": "e5e821e06ccbf5ee55c4df6e97514d6871ed2a43120a10616cce680c446e4386",
+    "dev.jsonl": "0aec68d65866f49dc74405a74b4cb05af7eafa99ccc60b784e7012d77c92c542"
+  }
+}

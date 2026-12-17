@@ -1,0 +1,22 @@
+{
+  "analysis/calculus/mean_value": {
+    "sha256": "193bd497e4b6b559ec24ff4d69b5fb6a9b394ea7b616b17cf695cf6088c3f440",
+    "theorem_nodes": 74
+  },
+  "linear_algebra/lagrange": {
+    "sha256": "8f863ca2311a3f819d71f0ffd91527d7f230e190645e410f1289b46a5d881850",
+    "theorem_nodes": 16
+  },
+  "number_theory/fermat4": {
+    "sha256": "fbfef34053297feccc419e784eb4318ad9e68aa5490a79295347b23608d503a3",
+    "theorem_nodes": 14
+  },
+  "number_theory/pythagorean_triples": {
+    "sha256": "86af2fb7f4119c74b20b06420c3959ed44e802050803b112237219c1f88064e8",
+    "theorem_nodes": 33
+  },
+  "number_theory/quadratic_reciprocity": {
+    "sha256": "471aec490571871e39c69fd996ea07d34cc8896d0fe4d194b246b9eea8ba296b",
+    "theorem_nodes": 26
+  }
+}

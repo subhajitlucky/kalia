@@ -1,0 +1,1602 @@
+[
+  {
+    "id": "chal-643",
+    "prediction": "304*75",
+    "grade": [
+      true,
+      true
+    ]
+  },
+  {
+    "id": "chal-674",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-584",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-342",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-440",
+    "prediction": "7+2",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-406",
+    "prediction": "13-6",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-35",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-272",
+    "prediction": "45*9",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-989",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-886",
+    "prediction": "5+15",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-108",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-987",
+    "prediction": "3+9",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-949",
+    "prediction": "146*157",
+    "grade": [
+      true,
+      true
+    ]
+  },
+  {
+    "id": "chal-488",
+    "prediction": "153*17",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-77",
+    "prediction": "2-4",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-564",
+    "prediction": "12+11",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-199",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-281",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-385",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-328",
+    "prediction": "3*78",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-394",
+    "prediction": "4*36",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-879",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-377",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-660",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-63",
+    "prediction": "26*52",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-487",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-895",
+    "prediction": "109+74",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-671",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-733",
+    "prediction": "270*5",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-451",
+    "prediction": "54*18",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-278",
+    "prediction": "10+2",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-151",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-442",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-662",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-929",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-525",
+    "prediction": "3+8",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-403",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-725",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-153",
+    "prediction": "10*45",
+    "grade": [
+      true,
+      true
+    ]
+  },
+  {
+    "id": "chal-215",
+    "prediction": "66*3",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-52",
+    "prediction": "8-14",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-594",
+    "prediction": "215*5",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-323",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-398",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-428",
+    "prediction": "10+8",
+    "grade": [
+      true,
+      true
+    ]
+  },
+  {
+    "id": "chal-331",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-811",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-144",
+    "prediction": "10*60",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-503",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-511",
+    "prediction": "10*5",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-337",
+    "prediction": "34-841",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-449",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-303",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-458",
+    "prediction": "8*2",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-728",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-156",
+    "prediction": "10*2",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-117",
+    "prediction": "40*400",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-158",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-920",
+    "prediction": "4*2",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-631",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-388",
+    "prediction": "21*7",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-550",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-115",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-347",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-212",
+    "prediction": "25*14",
+    "grade": [
+      true,
+      true
+    ]
+  },
+  {
+    "id": "chal-370",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-228",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-110",
+    "prediction": "58-35",
+    "grade": [
+      true,
+      true
+    ]
+  },
+  {
+    "id": "chal-583",
+    "prediction": "8+3",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-476",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-739",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-354",
+    "prediction": "66*28",
+    "grade": [
+      true,
+      true
+    ]
+  },
+  {
+    "id": "chal-85",
+    "prediction": "5*4",
+    "grade": [
+      true,
+      true
+    ]
+  },
+  {
+    "id": "chal-761",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-860",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-280",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-924",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-991",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-747",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-305",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-820",
+    "prediction": "19*133",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-985",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-287",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-143",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-246",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-589",
+    "prediction": "291-315",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-472",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-863",
+    "prediction": "2*12",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-854",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-998",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-456",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-502",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-306",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-899",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-381",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-446",
+    "prediction": "31*61",
+    "grade": [
+      true,
+      true
+    ]
+  },
+  {
+    "id": "chal-765",
+    "prediction": "919+1307",
+    "grade": [
+      true,
+      true
+    ]
+  },
+  {
+    "id": "chal-213",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-187",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-844",
+    "prediction": "4*56",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-872",
+    "prediction": "11*9",
+    "grade": [
+      true,
+      true
+    ]
+  },
+  {
+    "id": "chal-62",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-182",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-173",
+    "prediction": "26*33",
+    "grade": [
+      true,
+      true
+    ]
+  },
+  {
+    "id": "chal-355",
+    "prediction": "12-14",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-54",
+    "prediction": "11*22",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-783",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-657",
+    "prediction": "907611+455682",
+    "grade": [
+      true,
+      true
+    ]
+  },
+  {
+    "id": "chal-697",
+    "prediction": "11*2",
+    "grade": [
+      true,
+      true
+    ]
+  },
+  {
+    "id": "chal-864",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-824",
+    "prediction": "18*36",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-653",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-366",
+    "prediction": "44+58",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-803",
+    "prediction": "5+6",
+    "grade": [
+      true,
+      true
+    ]
+  },
+  {
+    "id": "chal-275",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-925",
+    "prediction": "13+8",
+    "grade": [
+      true,
+      true
+    ]
+  },
+  {
+    "id": "chal-273",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-966",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-555",
+    "prediction": "8*74",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-567",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-229",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-356",
+    "prediction": "10*8",
+    "grade": [
+      true,
+      true
+    ]
+  },
+  {
+    "id": "chal-277",
+    "prediction": "145-72",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-225",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-796",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-628",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-341",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-43",
+    "prediction": "177*46",
+    "grade": [
+      true,
+      true
+    ]
+  },
+  {
+    "id": "chal-76",
+    "prediction": "41*53",
+    "grade": [
+      true,
+      true
+    ]
+  },
+  {
+    "id": "chal-26",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-885",
+    "prediction": "2/6",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-928",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-743",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-699",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-540",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-69",
+    "prediction": "2*11",
+    "grade": [
+      true,
+      true
+    ]
+  },
+  {
+    "id": "chal-587",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-75",
+    "prediction": "218+351",
+    "grade": [
+      true,
+      true
+    ]
+  },
+  {
+    "id": "chal-185",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-681",
+    "prediction": "87+18",
+    "grade": [
+      true,
+      true
+    ]
+  },
+  {
+    "id": "chal-588",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-977",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-608",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-216",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-687",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-301",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-349",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-561",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-859",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-421",
+    "prediction": "11-12",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-101",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-607",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-666",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-253",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-443",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-906",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-952",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-266",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-192",
+    "prediction": "20/2",
+    "grade": [
+      true,
+      true
+    ]
+  },
+  {
+    "id": "chal-822",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-768",
+    "prediction": "15-5",
+    "grade": [
+      true,
+      true
+    ]
+  },
+  {
+    "id": "chal-931",
+    "prediction": "44*25",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-14",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-877",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-285",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-953",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-27",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-652",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-727",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-724",
+    "prediction": "33*11",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-890",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-576",
+    "prediction": "12/3",
+    "grade": [
+      true,
+      true
+    ]
+  },
+  {
+    "id": "chal-134",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-596",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-91",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-237",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-315",
+    "prediction": "2/16",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-946",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-221",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-13",
+    "prediction": "458+692",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-930",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-937",
+    "prediction": "1216*16",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-495",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-591",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-962",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-632",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-909",
+    "prediction": "20+10",
+    "grade": [
+      true,
+      true
+    ]
+  },
+  {
+    "id": "chal-654",
+    "prediction": "8-6",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-639",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-489",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-310",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-633",
+    "prediction": "12*3",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-104",
+    "prediction": "14*11",
+    "grade": [
+      true,
+      true
+    ]
+  },
+  {
+    "id": "chal-756",
+    "prediction": "42*2",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-80",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-309",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-23",
+    "prediction": "18+180",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-976",
+    "prediction": "20+14",
+    "grade": [
+      true,
+      true
+    ]
+  },
+  {
+    "id": "chal-709",
+    "prediction": "",
+    "grade": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "chal-830",
+    "prediction": "17-16",
+    "grade": [
+      true,
+      true
+    ]
+  }
+]

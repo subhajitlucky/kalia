@@ -1,0 +1,336 @@
+{
+  "arm": "wide",
+  "config": {
+    "model": {
+      "vocab_size": 32000,
+      "n_layer": 24,
+      "n_head": 10,
+      "n_kv_head": 2,
+      "ffn_hidden": 2304,
+      "n_embd": 640,
+      "context_len": 2048,
+      "dropout": 0.0,
+      "qk_norm": false,
+      "logit_softcap": 0.0
+    },
+    "train": {
+      "optimizer": "adamw",
+      "micro_batch_size": 1,
+      "grad_accum_steps": 16,
+      "max_steps": 100,
+      "learning_rate": 0.0006,
+      "min_lr_ratio": 0.1,
+      "warmup_steps": 10,
+      "weight_decay": 0.1,
+      "beta1": 0.9,
+      "beta2": 0.95,
+      "grad_clip": 1.0,
+      "eval_interval": 50,
+      "eval_steps": 20,
+      "sample_interval": 0,
+      "sample_tokens": 40,
+      "checkpoint_interval_minutes": 30,
+      "log_interval": 10,
+      "seed": 1338,
+      "doc_mask": false
+    }
+  },
+  "gpu": "Tesla T4",
+  "parameters": 150272640,
+  "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "train_tokens_available": 2466703,
+  "val_tokens_available": 256175,
+  "train_windows_sha256": "7c2396d378134145e94e50491a5ce16ab79b8bbd5dfc4e282f1a9a06d58b53b1",
+  "validation": {
+    "50": [
+      6.974370002746582,
+      6.378312110900879,
+      7.032179832458496,
+      6.97078800201416,
+      6.919042587280273,
+      6.945778846740723,
+      7.1374287605285645,
+      6.76569938659668,
+      7.027946949005127,
+      6.934864044189453,
+      6.930562973022461,
+      6.76747989654541,
+      6.841001033782959,
+      6.809061050415039,
+      6.785929203033447,
+      6.8937835693359375,
+      6.556277751922607,
+      6.590436935424805,
+      6.788241386413574,
+      6.791167259216309
+    ],
+    "100": [
+      6.610895156860352,
+      6.124899864196777,
+      6.748322010040283,
+      6.702269554138184,
+      6.656363010406494,
+      6.663891792297363,
+      6.865325450897217,
+      6.485171794891357,
+      6.767131805419922,
+      6.622035980224609,
+      6.647825241088867,
+      6.400216579437256,
+      6.489274024963379,
+      6.582977294921875,
+      6.498774528503418,
+      6.598325729370117,
+      6.293045997619629,
+      6.336148262023926,
+      6.499342918395996,
+      6.481690406799316
+    ]
+  },
+  "tokens": 3276800,
+  "train_seconds": 406.176825191,
+  "skipped_updates": 0,
+  "peak_allocated_bytes": 5376272896,
+  "equations": [
+    {
+      "id": "chal-152",
+      "predicted": "@-@ be a first , and the first a first a be a be a be a be a be a be a be a be a be a be",
+      "expected": "( ( 544.0 * 10 ) * 32.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-486",
+      "predicted": "@-@ be the first @-@ be the first @-@ be a first , and the first , and the first , and the first , and",
+      "expected": "( 65.0 * 6.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-196",
+      "predicted": "@-@ be the first , and the first , and the first , and the first , and the first , and the first , and the first , and",
+      "expected": "( 4.0 * 7.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-798",
+      "predicted": "@-@ be a first , and the first , and the first , and the first , and the first , and the first , and the first , and",
+      "expected": "( 14.0 / 2.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-18",
+      "predicted": ".",
+      "expected": "( 732.0 + 682.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-123",
+      "predicted": "@-@ be the first , and the first , and the first , and the first , and the first , and the first , and the first , and",
+      "expected": "( 8.0 - 4.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-50",
+      "predicted": ".",
+      "expected": "( 415.0 - 149.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-300",
+      "predicted": "@-@ be a first , and the first , and the first , and the first , and the first , and the first , and the first , and",
+      "expected": "( ( 25.0 + 18.0 ) + 2.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-297",
+      "predicted": ".",
+      "expected": "( 12.0 / 6.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-780",
+      "predicted": "@-@ be the first , and the first , and the first , and the first , and the first , and the first , and the first , and",
+      "expected": "( 22.0 * 46.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-326",
+      "predicted": "@-@ be a first , and the first , and the first , and the first , and the first , and the first , and the first , and",
+      "expected": "( 38.0 / 2.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-586",
+      "predicted": ".",
+      "expected": "( 14.0 + 16.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-566",
+      "predicted": "@-@ be a first first , and the first , and the first , and the first , and the first , and the first , and the first ,",
+      "expected": "( 28.0 / 14.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-167",
+      "predicted": "@-@ be the first , and the first , and the first , and the first , and the first , and the first , and the first , and",
+      "expected": "( ( 14.0 * 6.0 ) + 11.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-387",
+      "predicted": "@-@ be the first , and the first , and the first , and the first , and the first , and the first , and the first , and",
+      "expected": "( 26.0 * 2.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-392",
+      "predicted": ".",
+      "expected": "( 19.0 + 18.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-410",
+      "predicted": "@-@ be a first , and the first , and the first , and the first , and the first , and the first , and the first , and",
+      "expected": "( 154.0 + 301.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-218",
+      "predicted": ".",
+      "expected": "( ( 8.0 + 10.0 ) * 4.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-415",
+      "predicted": "@-@ be a first first first first first , and the first , and the first , and the first , and the first the first , and the first",
+      "expected": "( 28.0 - 11.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-268",
+      "predicted": "@-@ be the first , and the first , and the first , and the first , and the first , and the first , and the first , and",
+      "expected": "( 12.0 + 17.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-350",
+      "predicted": ".",
+      "expected": "( 3.0 + 10.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-447",
+      "predicted": ".",
+      "expected": "( 10.0 / 2.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-71",
+      "predicted": "@-@ be a first , and the first , and the first , and the first , and the first , and the first , and the first , and",
+      "expected": "( ( 1357.0 * 223.0 ) * 73.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-61",
+      "predicted": "@-@ be the first , and the first , and the first , and the first , and the first , and the first , and the first , and",
+      "expected": "( ( 12.0 - 15.0 ) + 14.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-640",
+      "predicted": ".",
+      "expected": "( 11.0 - 8.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-425",
+      "predicted": ".",
+      "expected": "( ( 51.0 - 8.0 ) * 130.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-593",
+      "predicted": ".",
+      "expected": "( 42.0 / 3.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-380",
+      "predicted": ".",
+      "expected": "( 5.0 - 2.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-402",
+      "predicted": ".",
+      "expected": "( 8.0 - 5.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-901",
+      "predicted": "@-@ be a first , and the first , and the first , and the first , and the first , and the first , and the first , and",
+      "expected": "( 20.0 - 17.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-423",
+      "predicted": "@-@ be a first , and the first , and the first , and the first , and the first , and the first , and the first , and",
+      "expected": "( 4950.0 / 495.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-790",
+      "predicted": ".",
+      "expected": "( 42.0 - 31.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-590",
+      "predicted": ".",
+      "expected": "( 6.0 + 7.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-856",
+      "predicted": ".",
+      "expected": "( 14.0 / 7.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-869",
+      "predicted": "@-@ be a first , and the first , and the first , and the first , and the first , and the first , and the first , and",
+      "expected": "( 12.0 - 9.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-611",
+      "predicted": "@-@ be a first , and the first , and the first , and the first , and the first , and the first , and the first , and",
+      "expected": "( ( 10.0 + 18.0 ) * 11.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-391",
+      "predicted": "@-@ be a first first first first , and the first , and the first , and the first , and the first , and the first , and the",
+      "expected": "( ( 2.0 + 9.0 ) - 5.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-111",
+      "predicted": "@-@ be a first , and the first , and the first , and the first , and the first , and the first , and the first , and",
+      "expected": "( 52.0 / 26.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-477",
+      "predicted": ".",
+      "expected": "( 178.0 / 2.0 )",
+      "exact": false
+    },
+    {
+      "id": "chal-932",
+      "predicted": "@-@ be the first , and the first , and the first first , and the first , and the first , and the first , and the first ,",
+      "expected": "( 53.0 * 57.0 )",
+      "exact": false
+    }
+  ]
+}

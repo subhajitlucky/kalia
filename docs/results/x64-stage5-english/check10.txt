@@ -1,0 +1,81 @@
+variance 8591665660753011473
+A discrete variable X has values (-12, -10, -9, 11, 16, 17) with probabilities proportional to (5, 15, 9, 5, 1, 14), respectively. Find its variance.
+
+1. The weights sum to 49. Divide each by this sum to obtain probabilities.
+2. The weighted sum of values is 18, giving E[X] = 18/49.
+3. The weighted sum of squared values is 7856. Hence E[X²] = 7856/49.
+4. Expanding the squared deviation gives Var(X) = E[X²] − E[X]² = 7856/49 − (18/49)² = 384620/2401.
+
+sampling 5950475256752195080
+An urn contains 30 red and 43 blue balls. Draw 5 uniformly without replacement. What is the probability of exactly 2 red balls?
+
+1. Ignore the order of the draws. All subsets of size 5 from 73 balls are equally likely, so there are 15020334 outcomes.
+2. Choose 2 of the 30 red balls in 435 ways and 3 of the 43 blue balls in 12341 ways.
+3. Each red selection pairs with every blue selection. This gives 5368335 favorable subsets.
+4. Dividing by the total gives 5368335/15020334, which equals 255635/715254.
+
+conditional_moment 1084718391718696443
+A Bernoulli success probability p has a Beta(24, 23) prior. Given 8 successes in 26 conditionally independent trials, find the posterior probability that all of the next 5 trials succeed under the same model.
+
+1. The likelihood is proportional to p^8(1 − p)^18. Adding successes and failures to the two shape parameters gives a Beta(32, 41) posterior.
+2. Conditional on p, the required probability is p^5. Integrate this power against the posterior density.
+3. The extra power increases the first shape by 5. The integral equals B(37, 41) / B(32, 41), where B is the beta function.
+4. Cancel factorials to obtain the product of 5 successive integers starting at 32 divided by the corresponding product starting at 73. This is 45239040/2370937800 = 4896/256595.
+
+matrix_power 1939009204385145851
+Compute the power A^4 of the matrix with rows (18, -1) and (0, 16).
+
+1. Upper triangular matrices stay upper triangular under multiplication. The diagonal entries become (18)^4 = 104976 and (16)^4 = 65536.
+2. Let u(k) be the upper right entry of A^k. Multiplying by A on the right gives u(k+1) = (-1)(18)^k + (16)u(k), with u(1) = -1.
+3. Unrolling gives -1 times a geometric sum. Since 18 and 16 differ, that sum is [(18)^4 − (16)^4]/[18 − (16)] = 19720.
+4. The resulting rows are (104976, -19720) and (0, 65536).
+
+linear_ode 3386814704832533118
+Solve y′ + (19)y = 4x^4 + 16x^3 + 19x^2 + 15x + 19 with y(0) = -6.
+
+1. Try a polynomial Q of degree 4 for a particular solution. Its leading coefficient is (4)/(19) = 4/19.
+2. If p(j) and q(j) denote coefficients of degree j on the right and in Q, match powers from high to low using q(j) = [p(j) − (j+1)q(j+1)]/(19).
+3. This gives Q(x) = (4/19)x^4 + (288/361)x^3 + (5995/6859)x^2 + (90895/130321)x + 2385204/2476099. Its derivative is (16/19)x^3 + (864/361)x^2 + (11990/6859)x + 90895/130321, so adding (19)Q recovers the forcing polynomial.
+4. The homogeneous solution is C exp(-19x). At zero we need C = -6 − (2385204/2476099) = -17241798/2476099.
+5. Thus y(x) = Q(x) + (-17241798/2476099) exp(-19x).
+
+crt 2280997760581846404
+Find the least nonnegative integer x with remainders 41 modulo 72 and 78 modulo 85.
+
+1. The first condition gives x = 41 + 72t for some integer t.
+2. Substituting in the second condition gives 72t ≡ 37 modulo 85.
+3. The moduli are coprime. Because 72 × 13 = 936 leaves remainder 1 modulo 85, we get t ≡ 56 modulo 85.
+4. Choose t = 56. Then x = 4073, which lies between 0 and 6119. All other solutions differ from it by multiples of 6120.
+
+linear_system 2255287755721061840
+Solve 18x - 13y = 2 and 6x - 8y = -14 over the rationals.
+
+1. The determinant is (18)(-8) - (-13)(6) = -66. It is nonzero, so there is a unique solution.
+2. Multiply the first equation by -8 and subtract -13 times the second. The y terms cancel and -66x = -198.
+3. Multiply the second equation by 18 and subtract 6 times the first. This gives -66y = -264.
+4. Dividing both equations by -66 yields (x, y) = (3, 4).
+
+taylor 1030901301695597923
+Find the coefficient of h^4 in P(4 + h) for P(x) = -2x^6 - 2x^5 + x^4 - 11x^3 - 16x^2 + 2x - 7.
+
+1. Only terms of degree at least 4 can supply 4 factors of h. Apply the binomial theorem to each of them.
+2. Degree 4 contributes (1) × 1 × 1 = 1.
+3. Degree 5 contributes (-2) × 5 × (4)^1 = -40.
+4. Degree 6 contributes (-2) × 15 × (4)^2 = -480.
+5. The contributions sum to -519. As a check, the derivative of order 4 at 4 is -12456, which gives the same coefficient after division by 24.
+
+recurrence 8617925244950746262
+Given u(0) = -3, u(1) = 181 and u(k+2) = -13u(k+1) + 48u(k) for k ≥ 0, find u(13).
+
+1. The characteristic polynomial is x^2 + 13x - 48. Its distinct roots are -16 and 3.
+2. Write u(k) = C(-16)^k + D(3)^k. The initial values give C + D = -3 and (-16)C + (3)D = 181.
+3. Subtract 3 times the first equation from the second. This gives -19C = 190, so C = -10 and D = 7.
+4. Evaluating the two terms gives u(13) = 45035996273704960 + (11160261) = 45035996284865221.
+
+projection 2512733230535178472
+Find the closest point to u = (-19, -2, 12) on the line spanned by v = (-12, -9, -19) in Euclidean space.
+
+1. Write a point on the line as t v. At the minimum the error u − t v is perpendicular to v.
+2. The inner products are u · v = 18 and v · v = 586. The latter is positive, so the squared distance is strictly convex in t.
+3. Solving (u − t v) · v = 0 gives t = 9/293. The closest point is (-108/293, -81/293, -171/293).
+4. The residual (-5459/293, -505/293, 3687/293) has dot product zero with v, as required.

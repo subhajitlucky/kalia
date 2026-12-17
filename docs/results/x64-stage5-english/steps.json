@@ -1,0 +1,16 @@
+{
+  "records": 939,
+  "tokens": 231738,
+  "parent": "beaf8d2d21a0f97329e643df51bf6321ce7b2f2f2b6ca2b13c1bbd672c94b5fd",
+  "steps": 4377,
+  "seed": 5422,
+  "files": {
+    "NOTICE.txt": "ce6ae1e64a329b1ee5fa655f6cdb8da975fd6336b30d3aff71bb12c6eb850561",
+    "LICENSE": "6a1ee543e5282cd9061881edf462e6fdab181f328da71fc2c9a6950a80e94d01",
+    "train.bin": "e7647d60b1dc845c12121c885755ef1a0a1d5ab9cb37f46bfc6f1f7b6667813d",
+    "train.jsonl": "868208db9ba0cd8529bc9ec6ecbe06e6f45e980149f7c67df96c8b534d2b3433"
+  },
+  "dtype": "<u2",
+  "tokenizer": "gpt2",
+  "eos": 50256
+}

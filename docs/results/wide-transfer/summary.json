@@ -1,0 +1,90 @@
+{
+  "base": {
+    "correct": 205,
+    "accuracy": 0.9579439252336449,
+    "delta": 0.0,
+    "interval": [
+      0.0,
+      0.0
+    ],
+    "nll": 6.177571064957949,
+    "wiki": 3.0828274726867675,
+    "categories": {
+      "brainstorming": [
+        31,
+        36
+      ],
+      "classification": [
+        43,
+        43
+      ],
+      "general_qa": [
+        45,
+        45
+      ],
+      "open_qa": [
+        86,
+        90
+      ]
+    }
+  },
+  "full": {
+    "correct": 213,
+    "accuracy": 0.9953271028037384,
+    "delta": 0.037383177570093455,
+    "interval": [
+      0.014018691588785047,
+      0.06542056074766354
+    ],
+    "nll": 3.9082111330576694,
+    "wiki": 3.3306442975997923,
+    "categories": {
+      "brainstorming": [
+        35,
+        36
+      ],
+      "classification": [
+        43,
+        43
+      ],
+      "general_qa": [
+        45,
+        45
+      ],
+      "open_qa": [
+        90,
+        90
+      ]
+    }
+  },
+  "half": {
+    "correct": 211,
+    "accuracy": 0.985981308411215,
+    "delta": 0.028037383177570093,
+    "interval": [
+      0.004672897196261682,
+      0.056074766355140186
+    ],
+    "nll": 4.365712381925468,
+    "wiki": 3.1205156087875365,
+    "categories": {
+      "brainstorming": [
+        35,
+        36
+      ],
+      "classification": [
+        43,
+        43
+      ],
+      "general_qa": [
+        45,
+        45
+      ],
+      "open_qa": [
+        88,
+        90
+      ]
+    }
+  },
+  "advance": false
+}

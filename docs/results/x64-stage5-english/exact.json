@@ -1,0 +1,150 @@
+{
+  "stats": {
+    "dev": {
+      "records": 800,
+      "tokens": 159178,
+      "steps": 3200,
+      "families": {
+        "least_squares": {
+          "records": 400,
+          "attempts": 400,
+          "tokens": 71910
+        },
+        "residue": {
+          "records": 400,
+          "attempts": 400,
+          "tokens": 87268
+        }
+      }
+    },
+    "train": {
+      "records": 176000,
+      "tokens": 34573117,
+      "steps": 821614,
+      "families": {
+        "definite_integral": {
+          "records": 8000,
+          "attempts": 10835,
+          "tokens": 1450854
+        },
+        "exponential_integral": {
+          "records": 8000,
+          "attempts": 13817,
+          "tokens": 3000658
+        },
+        "taylor": {
+          "records": 8000,
+          "attempts": 14052,
+          "tokens": 1300728
+        },
+        "polynomial_division": {
+          "records": 8000,
+          "attempts": 10813,
+          "tokens": 1981940
+        },
+        "interpolation": {
+          "records": 8000,
+          "attempts": 8003,
+          "tokens": 2116314
+        },
+        "linear_system": {
+          "records": 8000,
+          "attempts": 8034,
+          "tokens": 1145580
+        },
+        "projection": {
+          "records": 8000,
+          "attempts": 8000,
+          "tokens": 1559667
+        },
+        "matrix_power": {
+          "records": 8000,
+          "attempts": 8300,
+          "tokens": 1548598
+        },
+        "recurrence": {
+          "records": 8000,
+          "attempts": 8244,
+          "tokens": 1494983
+        },
+        "congruence": {
+          "records": 8000,
+          "attempts": 24784,
+          "tokens": 1009463
+        },
+        "crt": {
+          "records": 8000,
+          "attempts": 12926,
+          "tokens": 1019677
+        },
+        "modular_power": {
+          "records": 8000,
+          "attempts": 8000,
+          "tokens": 1620292
+        },
+        "sampling": {
+          "records": 8000,
+          "attempts": 8501,
+          "tokens": 1092833
+        },
+        "bayes": {
+          "records": 8000,
+          "attempts": 8035,
+          "tokens": 1435558
+        },
+        "variance": {
+          "records": 8000,
+          "attempts": 8000,
+          "tokens": 1164106
+        },
+        "series": {
+          "records": 8000,
+          "attempts": 9882,
+          "tokens": 1241810
+        },
+        "markov": {
+          "records": 8000,
+          "attempts": 9219,
+          "tokens": 1784513
+        },
+        "constrained_minimum": {
+          "records": 8000,
+          "attempts": 8002,
+          "tokens": 1458421
+        },
+        "rank_one": {
+          "records": 8000,
+          "attempts": 8000,
+          "tokens": 1518731
+        },
+        "linear_ode": {
+          "records": 8000,
+          "attempts": 10751,
+          "tokens": 2474244
+        },
+        "conditional_moment": {
+          "records": 8000,
+          "attempts": 8035,
+          "tokens": 1483291
+        },
+        "complex_series": {
+          "records": 8000,
+          "attempts": 8687,
+          "tokens": 1670856
+        }
+      }
+    }
+  },
+  "source": "8f417379508adcf7c146af59ad15b0ee850b9c9520d14726a6c3cb918c6d9a8d",
+  "dtype": "<u2",
+  "eos": 50256,
+  "tokenizer": "gpt2",
+  "files": {
+    "dev.bin": "f946f07f08f915950315ad1f74ce4b4fb946a0a3f3a63346071106de87b0af97",
+    "README.txt": "35ba79491f5d07094b0c68f5a11078298a82a545d75567e2ee694abf4622025b",
+    "train.bin": "d3d4d6317159be488a80c6b6fa7348ba79c520b8681dae26aeba2faec9bed3f9",
+    "pilot.jsonl": "eabf0c8e939885676aa87f6d3dc826f60f28d46e6996f00279dea3e8a8a3f791",
+    "dev.jsonl": "e1d192158f7a700ca2919a4d81c418f36b2254abfafd3c8f8eca40af76d2a979",
+    "train.jsonl": "fb53078700424d9693f365f6ad668affa4319f74968607b3581fbcbae692a14b"
+  }
+}

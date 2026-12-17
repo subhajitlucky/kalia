@@ -1,0 +1,18 @@
+[{"stream_name":"stdout","time":176.965403301,"data":"epoch 1 {'correct': 64, 'pairs': 1, 'total_pairs': 64}\n"}
+,{"stream_name":"stdout","time":182.202444334,"data":"epoch 2 {'correct': 66, 'pairs': 3, 'total_pairs': 64}\n"}
+,{"stream_name":"stdout","time":187.454699936,"data":"epoch 3 {'correct': 70, 'pairs': 7, 'total_pairs': 64}\n"}
+,{"stream_name":"stdout","time":192.864168941,"data":"epoch 4 {'correct': 78, 'pairs': 22, 'total_pairs': 64}\n"}
+,{"stream_name":"stdout","time":198.136884923,"data":"epoch 5 {'correct': 83, 'pairs': 31, 'total_pairs': 64}\n"}
+,{"stream_name":"stdout","time":203.545378449,"data":"epoch 6 {'correct': 90, 'pairs': 34, 'total_pairs': 64}\n"}
+,{"stream_name":"stdout","time":208.749701379,"data":"epoch 7 {'correct': 93, 'pairs': 37, 'total_pairs': 64}\n"}
+,{"stream_name":"stdout","time":214.020840414,"data":"epoch 8 {'correct': 92, 'pairs': 37, 'total_pairs': 64}\n"}
+,{"stream_name":"stdout","time":219.260271051,"data":"epoch 9 {'correct': 99, 'pairs': 37, 'total_pairs': 64}\n"}
+,{"stream_name":"stdout","time":224.558345727,"data":"epoch 10 {'correct': 103, 'pairs': 41, 'total_pairs': 64}\n"}
+,{"stream_name":"stdout","time":227.823204192,"data":"{'base_sha': 'b9f6dff3c3cbce534cfb54f8c3fc04b41aadd08914471d1841934f681a03ecf5', 'test_sha': '38555c78a66b4dd835bc3d24dc78eba2a2d17f9e5ba471c6c04f54471729dd7b', 'dataset_sha': '798e93b224fb40984ae7222e02060b91e2b5e6c26ceccd5c21f39549c1bf0ac6', 'best_epoch': 10, 'trainable': 1048576, 'dev_history': [{'correct': 64, 'pairs': 1, 'total_pairs': 64}, {'correct': 66, 'pairs': 3, 'total_pairs': 64}, {'correct': 70, 'pairs': 7, 'total_pairs': 64}, {'correct': 78, 'pairs': 22, 'total_pairs': 64}, {'correct': 83, 'pairs': 31, 'total_pairs': 64}, {'correct': 90, 'pairs': 34, 'total_pairs': 64}, {'correct': 93, 'pairs': 37, 'total_pairs': 64}, {'correct': 92, 'pairs': 37, 'total_pairs': 64}, {'correct': 99, 'pairs': 37, 'total_pairs': 64}, {'correct': 103, 'pairs': 41, 'total_pairs': 64}], 'train': {'correct': 996, 'pairs': 484, 'total_pairs': 512}, 'test_frozen': {'correct': 128, 'pairs': 0, 'total_pairs': 128}, 'test_trained': {'correct': 189, 'pairs': 64, 'total_pairs': 128}, 'test_rules': {'correct': 256, 'pairs': 128, 'total_pairs': 128}}\n"}
+,{"stream_name":"stderr","time":231.842048161,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":231.842089332,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":232.217361548,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":232.217392289,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":233.33091994,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":234.676879387,"data":"[NbConvertApp] Writing 412454 bytes to __results__.html\n"}
+]

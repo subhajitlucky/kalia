@@ -1,0 +1,15 @@
+{
+  "records": 17,
+  "tokens": 5646,
+  "parent": "a5f5126f77a6fc4f9e6d32d49af97d97e31c7e7052e939fa6a78da1a53b4a090",
+  "steps": 0,
+  "seed": 5422,
+  "files": {
+    "NOTICE.txt": "ae520babaf4de4c78e8d2564d10c2d28ba62f2828e419c868f5123e8f768ee53",
+    "train.bin": "582bc530c1c067f338c37ae59ef3c9d20d18d65afb23c2a1bf7242a15fba59ce",
+    "train.jsonl": "751fc68f7322c62a9e7f5b0049dd315278628d3f3f839547f8040bde08c7ee8e"
+  },
+  "dtype": "<u2",
+  "tokenizer": "gpt2",
+  "eos": 50256
+}

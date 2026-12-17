@@ -2123,3 +2123,61 @@ return unreviewed status rather than a pass. The EOS-stopped N4 evaluator
 writes a distinct v3 artifact; it does not rewrite the registered v2 result.
 X65 training and evaluation now verify their registered data and checkpoint
 hashes before use.
+
+### 2026-12-09 — 150M scratch geometry
+
+Select the 24-layer, width-640 candidate for a second-seed comparison. At equal training tokens it beat the 32-layer, width-512 candidate by 0.0937 held-out nats/token. Both scored 0/40 on raw exact-equation generation. The existing base remains the release reference. [Matched pilot and raw outputs](results/150m-wide-deep/README.md)
+
+### 2026-12-12 — Wide transfer
+
+Preserve the [WikiText parent](results/wide-wiki103/result.json). [Private supervised update and interpolation](results/wide-transfer/README.md) improved held-out answer matching but the primary blend exceeded the language-loss budget (+0.0377 vs +0.03 allowed). A 205/214 starting score left insufficient headroom for the registered five-point improvement. Stop scale-up, retain both endpoints and replace the saturated matching test for future decisions. [Model review](research/2026-12-12-kalia-review.md).
+
+### 2026-12-12 — New pretraining data gates
+
+Reject kalia-wide-edu-2013/1 (67,109,038 tokens, superseded before training) and kalia-wide-edu5-2013/1 (97,967 tokens, only seven validation hosts and unsatisfactory depth in sample). No GPU use. See [manifests and budget](results/wide-research/LEDGER.md) and [amended comparison](preregistrations/2026-12-12-wide-pair.md). Prefer source-verifiable research and textbook material.
+
+### 2026-12-12 — One active merged Wide model
+
+[Private merge v1](https://www.kaggle.com/code/subhajitlucky/kalia-wide-merge-pair/versions/1) selected a global 25% SFT update from the original Wide base. Answer NLL 6.1776 → 5.1169, correct pairs 205 → 209 of 214, academic NLL 6.6263 → 6.1512 on the first 128 research abstracts, WikiText NLL 3.0828 → 3.0899. Development selection only. The selective upper-block version had worse answer NLL (5.5823) but smaller WikiText regression. The 75/25 checkpoint is the single active research model. The seven other historical snapshots are not independent training targets. [Active weights](results/wide-research/active.json) · [per-item losses](results/wide-research/merge.json).
+
+Academic input passed the pilot sample check. 15,805 pre-2022 CC BY 4.0 arXiv titles and abstracts provide 4,194,379 training tokens. Private Kaggle source kalia-wide-academic-v1/1 carries attribution.json with authors, links and dates. Normalized whitespace, title plus abstract, K-Tok packing. These are preprints with varying editorial standards. The 40 sampled excerpts were technical, with occasional typos and TeX. They cannot establish factual accuracy or authorize blind scaling. No GPU job used either rejected FineWeb candidate.
+
+### 2026-12-12 — Step 2 foundation comparison
+
+Retain original X64 as provisional reference. The three-way CPU evaluation supersedes the early Wide-only designation. Neither merge passed. All three hit a floor on strict short-answer generation, so a longer independent test is needed before committing to training. [Protocol, measurements and limitations](../KALIA_PLAN.md)
+
+### 2026-12-12 — Step 3 X64 recurrence and memory
+
+Retain the optional 512-scalar middle loop for research. It reduced academic loss by 0.0666 and 0.0696 nats/token in two disjoint screens, adding 39–40% CPU forward time. WikiText met the retention guard. The tested hashed bigram module worsened both domains and stays disabled. The frozen X64 tensor comparison passed. No inference about generated reasoning or GPU latency. [Protocol and outcome](../KALIA_PLAN.md) · [Verified scores](results/x64-stage3/summary.json).
+
+### 2026-12-13 — Step 4 X64 learning rate
+
+Use AdamW 1e-5 as the first candidate for a short continuation from original X64. Both seeds passed both WikiText checks. Keep 5e-6 as the lower-drift alternative. No generated-answer improvement established. Audit new data and verify resumability before scaling. [Decision](../KALIA_PLAN.md) · [Scores](results/x64-stage4/confirm-summary.json).
+
+## 2026-12-14 · X64 Phase 1 CPU baseline
+
+[Private suite and audit](results/x64-phase1/README.md). Submission 1 failed during imports, 2 stopped at the graph overlap guard, 3 completed in 399.5 script seconds. Independent audit v1 confirmed all keys and ranking. Four-way 636/2,500, chance 625, proximity heuristic 698. Greedy integer prefix 11/2,500. English loss 4.50713 over 48,000 targets. Keep the model frozen. Check prompt sensitivity before spending on adaptation, compare a plain pilot before architecture experiments, and retain the 0.03 English guard. No GPU, training or release.
+
+## 2026-12-14 · X64 Phase 1B prompt study
+
+[Results and audit](results/x64-phase1b/README.md). Private Kaggle CPU, no training. Answer cue 2/400 correct integer starts, identical count to raw. Matched demonstrations improve formatting, with only 10/256 correct. Strong list-position and number preferences. Verbal copy reaches 77/100 with two demonstrations while the best multiplication format ties the trivial baseline. Keep recurrence disabled and compare an elementary curriculum with the unchanged pilot before any architectural commitment.
+
+## 2026-12-16 · X64 Phase 1C curriculum
+
+[Build manifest](results/x64-phase1c/curriculum.json). Private Kaggle CPU, no model access or training. The latest Kaggle build (version 3) produced 1,600,000 training records and 165,999,470 content tokens, plus 4,000 development records and 401,405 tokens, in 309.43 s, superseding the version 2 snapshot in `version2.json`. The build replayed every record and checked hashes and token boundaries against 2,865 excluded input tuples and 51,377,691 prior overlap windows. Sample reviews passed 40/40 for all eight streams: A/C, B/H, D/E and F/G. The independent Kaggle CPU audit completed on 17 December in 153.03 s and passed: 40 file hashes, all 1,604,000 records replayed, independent answer rules, token round-trips, counts and 1,604,000 unique question hashes matched the manifest. [Plan](../KALIA_PLAN.md) · [Audit](results/x64-phase1c/audit.json)
+
+## 2026-12-17 · Phase 2 GPU pilot prepared
+
+[Kernel metadata](results/x64-phase2/kernel.json) · packaging script `tools/package_phase2.sh` compiles and packages `tools/phase2_gpu.py` for private Kaggle GPU. Prepared comparison: plain pilot V2 versus a 25%-procedural-replacement mixture using Phase 1C streams, 201 steps per arm, with English-loss and foundation-loss rollback guards plus checkpoint reload verification. Packages against the version 3 manifest after the Phase 1C review and audit cleared. Protocol and decision rule frozen in the plan before launch. [Plan](../KALIA_PLAN.md)
+
+## 2026-12-17 · Phase 2 GPU pilot result
+
+[Results and limitations](results/x64-phase2/README.md) · [Training manifest](results/x64-phase2/training.json). Private Kaggle T4 kernel version 2 completed in 1,470.15 script seconds; version 1 failed in the post-rollback checkpoint verifier and its partial plain 1e-5 result is preserved in `v1-failure.json`. Original X64 remained frozen. Both 1e-5 arms crossed the +0.03 English-loss guard and rolled back (plain 0.04295, curriculum 0.03864). The 5e-6 retention fallback completed both arms: plain English +0.01340, dev loss 2.96805; curriculum English +0.02483, dev loss 2.54422. Curriculum was 0.42383 nats/token below plain and better on 8/8 streams, meeting the frozen rule. Promote the curriculum mixture at 5e-6 to a later fresh-confirmation comparison; no 1e-5 candidate qualifies. Probe rank/top-1 was 631/49 for curriculum vs 645/24 plain and 636/11 original, descriptive only. Do not extend to a long run or bulk pretraining without fresh prompts, seeds and independent confirmation. [Plan](../KALIA_PLAN.md)
+
+## 2026-12-17 · Phase 3 fresh confirmation set
+
+[Protocol](../preregistrations/2026-12-17-x64-phase3-confirmation.md) · [Manifest and results](results/x64-phase3/README.md) · [Audit](results/x64-phase3/audit.json). Private Kaggle CPU build version 4 completed in 59.4 s and independent audit version 3 passed in 14.56 s; no model loaded or GPU used. Two fresh draws generated 384 prompts / 192 pairs (48 prompts / 24 pairs per stream A–H, all 46 methods) with new seeds, exact question-hash disjointness from all 1,604,000 Phase 1C train/dev records and token-window exclusion against 43,245,110 prior references. The set includes 500 fresh 96-token WikiText-103 test passages (48,000 targets), 40 review samples per stream and a frozen 50,396-window exclusion index. Baselines: copy-first 14/384, copy-last 12/384, global majority 4/384; copy-last pair flip 172/192, both-correct 4/192. Frozen rule promotes curriculum only if both arms satisfy the English guard, one accuracy/likelihood route clears its paired threshold, ≥6/8 stream guard passes, and shortcut/sensitivity guards pass. Same eight template families as training; not out-of-template transfer. Next: implement scoring and run the bounded GPU confirmation comparison; training remains paused.
+
+## 2026-12-17 · Phase 3 confirmation run result
+
+[Report](results/x64-phase3/report.json) · [Results and limitations](results/x64-phase3/README.md) · [Frozen protocol](../preregistrations/2026-12-17-x64-phase3-confirmation.md). Private Kaggle T4 kernel `subhajitlucky/kalia-x64-confirmation-gpu` version 1 completed in 1,045.99 script seconds; original X64 frozen. Both 5e-6 arms completed 201 steps with reload verification and stayed within the +0.03 English guard: plain English +0.01346, mixed dev 2.96806; curriculum English +0.02395, mixed dev 2.54423. Fresh confirmation exact answers: X64 1/384, plain 0/384, curriculum 17/384 (4.43%); answer NLL 6.7121, 6.4558, 5.4901. Paired bootstrap accuracy difference curriculum minus plain was +4.43 points (95% interval 2.34–7.03), below the 5-point bar; only 4/8 streams were strictly better. Answer NLL improved by 0.9657 nats/token (95% interval 0.8917–1.0415; 8/8 streams) and curriculum exceeded the 15/384 best shortcut, but the pair-flip sensitivity guard failed: 78.1% vs plain 93.8% (15.6-point drop >5 allowed), with 88 empty responses and 42 identical-output pairs vs 0 empty and 12 identical for plain. Frozen decision promote = false. Retain original X64 as frozen baseline and stop; no longer continuation, architecture change, bulk training or release. [Plan](../KALIA_PLAN.md)

@@ -1,0 +1,1202 @@
+[
+  {
+    "id": "chal-643",
+    "q": "The school has 304 grades and each grade has 75 students How many students were there in total?",
+    "eq": "( 304.0 * 75.0 )",
+    "answer": 22800.0
+  },
+  {
+    "id": "chal-674",
+    "q": "The Ferris wheel in paradise park has 18 seats. Each seat can hold 15 people. If 10 seats are broken How many people can ride the Ferris wheel at the same time?",
+    "eq": "( ( 18.0 - 10.0 ) * 15.0 )",
+    "answer": 120.0
+  },
+  {
+    "id": "chal-584",
+    "q": "Dan has $ 5. He bought a chocolate for $ 3 and a candy bar for $ 7. How much money did he spend to buy candy bar than he did to buy chocolate?",
+    "eq": "( 7.0 - 3.0 )",
+    "answer": 4.0
+  },
+  {
+    "id": "chal-342",
+    "q": "Dan has $ 3. For a total of $ 4 he bought 2 candy bar each one costing the same amount of money. How much did each candy bar cost?",
+    "eq": "( 4.0 / 2.0 )",
+    "answer": 2.0
+  },
+  {
+    "id": "chal-440",
+    "q": "Every day Ryan spends 7 hours on learning english and some more hours on learning chinese. If he spends 2 hours more on learning english than on learning chinese How many hours does he spend on learning chinese?",
+    "eq": "( 7.0 - 2.0 )",
+    "answer": 5.0
+  },
+  {
+    "id": "chal-406",
+    "q": "Haley grew 13 trees in her backyard. After a typhoon 6 died. How many more trees survived the typhoon than those that died?",
+    "eq": "( ( 13.0 - 6.0 ) - 6.0 )",
+    "answer": 1.0
+  },
+  {
+    "id": "chal-35",
+    "q": "Jack received 6 emails in the morning, 3 emails in the afternoon and some more in the evening. If he received a total of 10 emails in the day How many emails did Jack receive in the afternoon?",
+    "eq": "( 10.0 - ( 6.0 + 3.0 ) )",
+    "answer": 1.0
+  },
+  {
+    "id": "chal-272",
+    "q": "Paige was helping her mom plant flowers and together they planted 45 seeds in 9 flowerbeds. If they put same number of seeds in each flower bed How many seeds did they plant in each flowerbed?",
+    "eq": "( 45.0 / 9.0 )",
+    "answer": 5.0
+  },
+  {
+    "id": "chal-989",
+    "q": "Melissa scored 109 points in each game. She also got 82 bonus points in each game. How many points did she score in 79 games?",
+    "eq": "( ( 109.0 + 82.0 ) * 79.0 )",
+    "answer": 15089.0
+  },
+  {
+    "id": "chal-886",
+    "q": "Julia played tag with 5 kids on monday. She played tag with some more kids on tuesday. If she played with a total of 15 kids How many kids did she play with on tuesday?",
+    "eq": "( 15.0 - 5.0 )",
+    "answer": 10.0
+  },
+  {
+    "id": "chal-108",
+    "q": "There are 141 pots. Each pot has 71 flowers and 91 sticks in it. How many flowers are there in all?",
+    "eq": "( 141.0 * 71.0 )",
+    "answer": 10011.0
+  },
+  {
+    "id": "chal-987",
+    "q": "Adam has 3 more apples than jackie. Adam has 9 apples. How many apples does Jackie have?",
+    "eq": "( 9.0 - 3.0 )",
+    "answer": 6.0
+  },
+  {
+    "id": "chal-949",
+    "q": "Luke gained 146 points in each round of a game. If he played 157 rounds of a trivia game How many points did he score in the game?",
+    "eq": "( 157.0 * 146.0 )",
+    "answer": 22922.0
+  },
+  {
+    "id": "chal-488",
+    "q": "Debby bought 153 water bottles when they were on sale. She drank the same number of bottles each day. If the bottles lasted for 17 days How many bottles did she drink each day?",
+    "eq": "( 153.0 / 17.0 )",
+    "answer": 9.0
+  },
+  {
+    "id": "chal-77",
+    "q": "Rachel had to complete 2 pages of reading homework and 4 pages of math homework. How many more pages of math homework than reading homework did she have?",
+    "eq": "( 4.0 - 2.0 )",
+    "answer": 2.0
+  },
+  {
+    "id": "chal-564",
+    "q": "Jesse's room is 12 feet long and 11 feet wide. How much longer is her room than it is wide?",
+    "eq": "( 12.0 - 11.0 )",
+    "answer": 1.0
+  },
+  {
+    "id": "chal-199",
+    "q": "The Ferris wheel in paradise park has 2 small seats and 23 large seats. Each small seat can hold 14 people and large seat can hold 54 people. How many people can ride the Ferris wheel on small seats?",
+    "eq": "( 2.0 * 14.0 )",
+    "answer": 28.0
+  },
+  {
+    "id": "chal-281",
+    "q": "Jessie currently weighs 9 kilograms. After she started to go jogging everyday she lost 62 kilograms in the first week and 140 kilograms in the second week. How much did she weigh before starting to jog?",
+    "eq": "( ( 9.0 + 62.0 ) + 140.0 )",
+    "answer": 211.0
+  },
+  {
+    "id": "chal-385",
+    "q": "The ring toss game at the carnival made 120 dollars in the first 20 days and 66 dollars in the remaining 16 days. How much did they make per day in the first 20 days at the carnival?",
+    "eq": "( 120.0 / 20.0 )",
+    "answer": 6.0
+  },
+  {
+    "id": "chal-328",
+    "q": "Luke played a trivia game and gained 3 points in each round of a game. If he scored 78 points in the trivia game How many rounds did he play?",
+    "eq": "( 78.0 / 3.0 )",
+    "answer": 26.0
+  },
+  {
+    "id": "chal-394",
+    "q": "If you had 4 bags with equal number of cookies and 36 cookies in total How many cookies does each bag have?",
+    "eq": "( 36.0 / 4.0 )",
+    "answer": 9.0
+  },
+  {
+    "id": "chal-879",
+    "q": "An industrial machine can make 6 shirts a minute. It worked for 5 minutes yesterday and for 12 minutes today. How many shirts did machine make today?",
+    "eq": "( 6.0 * 12.0 )",
+    "answer": 72.0
+  },
+  {
+    "id": "chal-377",
+    "q": "Baker made 8 cakes. He bought 139 new cakes and sold 145 cakes. How many more cakes did baker sell than those he bought?",
+    "eq": "( 145.0 - 139.0 )",
+    "answer": 6.0
+  },
+  {
+    "id": "chal-660",
+    "q": "Allan brought 6 balloons and Jake brought 2 balloons to the park. Jake then bought 3 more balloons at the park. How many more balloons did Allan have than Jake in the park?",
+    "eq": "( 6.0 - ( 2.0 + 3.0 ) )",
+    "answer": 1.0
+  },
+  {
+    "id": "chal-63",
+    "q": "He also had 26 aquariums for saltwater animals. The aquarium had 52 saltwater animals in total and every aquarium had the same number of animals. How many saltwater animals does each aquarium have?",
+    "eq": "( 52.0 / 26.0 )",
+    "answer": 2.0
+  },
+  {
+    "id": "chal-487",
+    "q": "The Ferris wheel in paradise park has 6 seats. Each seat can hold 14 people. If there are 16 people on the wheel right now How many more people can join the wheel?",
+    "eq": "( ( 6.0 * 14.0 ) - 16.0 )",
+    "answer": 68.0
+  },
+  {
+    "id": "chal-895",
+    "q": "Debby bought some water bottles when they were on sale. She drank 109 bottles a day. If the bottles lasted for 74 days How many bottles had she bought?",
+    "eq": "( 109.0 * 74.0 )",
+    "answer": 8066.0
+  },
+  {
+    "id": "chal-671",
+    "q": "Julia played tag with 7 kids on monday and 13 kids on tuesday. She played cards wtih 20 kids on wednesday. How many kids did she play tag with altogether?",
+    "eq": "( 7.0 + 13.0 )",
+    "answer": 20.0
+  },
+  {
+    "id": "chal-733",
+    "q": "There are 270 students in a school. If the school has 5 students in each grades and each grade has the same number of students How many grades are there in total?",
+    "eq": "( 270.0 / 5.0 )",
+    "answer": 54.0
+  },
+  {
+    "id": "chal-451",
+    "q": "He then went to see the oranges being harvested. He found out that they harvested 54 sacks of oranges. How many days did it take to harvest them if they harvested 18 sacks of oranges per day?",
+    "eq": "( 54.0 / 18.0 )",
+    "answer": 3.0
+  },
+  {
+    "id": "chal-278",
+    "q": "Jesse needs a carpet of size 10 square feet to cover her room. If her room is 2 feet wide What is the length of her room?",
+    "eq": "( 10.0 / 2.0 )",
+    "answer": 5.0
+  },
+  {
+    "id": "chal-151",
+    "q": "After resting they decided to go for a swim. The depth of the water is 2 times Dean's height. Dean is 8 feet shorter than Ron. If Ron stands at 14 feet How deep was the water?",
+    "eq": "( ( 14.0 - 8.0 ) * 2.0 )",
+    "answer": 12.0
+  },
+  {
+    "id": "chal-442",
+    "q": "Paul got a box of some crayons for his birthday. During the school year he gave 52 crayons to his friends while he lost 535 crayons. If he only had 492 crayons left How many crayons had been lost or given away?",
+    "eq": "( 52.0 + 535.0 )",
+    "answer": 587.0
+  },
+  {
+    "id": "chal-662",
+    "q": "The Razorback t-shirt shop sells each t-shirt for $ 201 dollars. During the Arkansas and Texas tech game they increased the prices by $ 217 per t-shirt and sold 14 t-shirts. How much money did they make from selling the t-shirts?",
+    "eq": "( ( 201.0 + 217.0 ) * 14.0 )",
+    "answer": 5852.0
+  },
+  {
+    "id": "chal-929",
+    "q": "They decided to hold the party in their backyard. They have 10 sets of tables and each set has 6 chairs. If there are 11 people sitting on chairs How many chairs are left unoccupied?",
+    "eq": "( ( 10.0 * 6.0 ) - 11.0 )",
+    "answer": 49.0
+  },
+  {
+    "id": "chal-525",
+    "q": "A waiter had 3 customers. After some more arrived he had 8 customers. How many new customers arrived?",
+    "eq": "( 8.0 - 3.0 )",
+    "answer": 5.0
+  },
+  {
+    "id": "chal-403",
+    "q": "The ring toss game at the carnival made the same amount of money each day. In total in 30 days they earned 420 dollars. Together with game they earned 22 dollars. How much did ring toss game make per day?",
+    "eq": "( 420.0 / 30.0 )",
+    "answer": 14.0
+  },
+  {
+    "id": "chal-725",
+    "q": "He then went to see the oranges being harvested. He found out that they harvest 66 sacks per day and that each sack containes 25 oranges. How many oranges will they have after 87 days of harvest?",
+    "eq": "( ( 66.0 * 87.0 ) * 25.0 )",
+    "answer": 143550.0
+  },
+  {
+    "id": "chal-153",
+    "q": "Paige was helping her mom plant flowers and together they planted some seeds. They put 10 seeds in each flower bed. If there are 45 flowerbeds How many seeds did they plant?",
+    "eq": "( 10.0 * 45.0 )",
+    "answer": 450.0
+  },
+  {
+    "id": "chal-215",
+    "q": "White t - shirts can be purchased in packages. If mom buys 66 white t - shirts where each package has 3 white t - shirts. How many packages will she have?",
+    "eq": "( 66.0 / 3.0 )",
+    "answer": 22.0
+  },
+  {
+    "id": "chal-52",
+    "q": "You have read 8 books from the ' crazy silly school ' series. If there are a total of 14 different books in the ' crazy silly school ' series How many more do you still have to read?",
+    "eq": "( 14.0 - 8.0 )",
+    "answer": 6.0
+  },
+  {
+    "id": "chal-594",
+    "q": "During the Arkansas and Texas tech game the Razorback t-shirt shop made $ 215 by selling 5 t-shirts. What is the cost of each t-shirt?",
+    "eq": "( 215.0 / 5.0 )",
+    "answer": 43.0
+  },
+  {
+    "id": "chal-323",
+    "q": "3 birds and 4 storks were sitting on the fence. 6 more storks came to join them. How many birds and storks are sitting on the fence?",
+    "eq": "( ( 3.0 + 4.0 ) + 6.0 )",
+    "answer": 13.0
+  },
+  {
+    "id": "chal-398",
+    "q": "At the arcade Dave had won 13 tickets. If he used 8 to buy some toys and 18 more to buy some clothes How many more tickets did Dave use to buy clothes than he did to buy toys?",
+    "eq": "( 18.0 - 8.0 )",
+    "answer": 10.0
+  },
+  {
+    "id": "chal-428",
+    "q": "There were 10 roses in the vase. Jessica cut 8 more roses from her flower garden and put them in the vase. How many roses are there in the vase now?",
+    "eq": "( 10.0 + 8.0 )",
+    "answer": 18.0
+  },
+  {
+    "id": "chal-331",
+    "q": "At the zoo, a cage had snakes and alligators. The total number of animals in the cage was 79. If 24 snakes and 51 alligators were hiding How many animals were not hiding in all?",
+    "eq": "( ( 79.0 - 24.0 ) - 51.0 )",
+    "answer": 4.0
+  },
+  {
+    "id": "chal-811",
+    "q": "Mary is baking a cake. The recipe calls for 6 cups of flour and 13 cups of sugar. She already put in some cups of flour. If she still needs 8 more cups of flour than sugar How many more cups of flour does she need to add?",
+    "eq": "( 13.0 + 8.0 )",
+    "answer": 21.0
+  },
+  {
+    "id": "chal-144",
+    "q": "Paige was helping her mom plant flowers and they put 10 seeds in each flower bed. If they planted 60 seeds altogther How many flower beds did they have?",
+    "eq": "( 60.0 / 10.0 )",
+    "answer": 6.0
+  },
+  {
+    "id": "chal-503",
+    "q": "Each Ferris wheel in paradise park has 19 seats. Each seat in a Ferris wheel can hold 15 people. How many people can ride 20 Ferris wheels at the same time?",
+    "eq": "( ( 19.0 * 15.0 ) * 20.0 )",
+    "answer": 5700.0
+  },
+  {
+    "id": "chal-511",
+    "q": "Shirley sold 10 boxes of trefoils. How many boxes are in each case if she needs to deliver 5 cases of boxes?",
+    "eq": "( 10.0 / 5.0 )",
+    "answer": 2.0
+  },
+  {
+    "id": "chal-337",
+    "q": "In a school there are 34 girls and 841 boys. How many more boys than girls does the school have?",
+    "eq": "( 841.0 - 34.0 )",
+    "answer": 807.0
+  },
+  {
+    "id": "chal-449",
+    "q": "Being his favorite, he saved checking on the grapevines for his last stop. He was told by 235 of the pickers that they fill 100 drums of raspberries per day and 221 drums of grapes per day. How many drums of grapes would be filled in 77 days?",
+    "eq": "( 221.0 * 77.0 )",
+    "answer": 17017.0
+  },
+  {
+    "id": "chal-303",
+    "q": "Jake has 13 more apples and 17 fewer peaches than Steven. Steven has 8 peaches and 12 apples. How many apples does Jake have?",
+    "eq": "( 13.0 + 12.0 )",
+    "answer": 25.0
+  },
+  {
+    "id": "chal-458",
+    "q": "Matthew had 8 crackers to give to friends. If Matthew gave 2 crackers to each his friends How many friends did he give crackers to?",
+    "eq": "( 8.0 / 2.0 )",
+    "answer": 4.0
+  },
+  {
+    "id": "chal-728",
+    "q": "There were 13 roses in the vase. Jessica cut some more roses from her flower garden which had a total of 12 roses. There are now 21 roses in the vase. How many roses are left in the garden?",
+    "eq": "( 12.0 - ( 21.0 - 13.0 ) )",
+    "answer": 4.0
+  },
+  {
+    "id": "chal-156",
+    "q": "Carol was sending out birthday invitations to 10 friends. If each package of invitations she bought had 2 invitations in it How many packs does she need so that no friend gets left out?",
+    "eq": "( 10.0 / 2.0 )",
+    "answer": 5.0
+  },
+  {
+    "id": "chal-117",
+    "q": "Each pot has 40 flowers in it. There are 400 flowers in total. How many pots are there in all?",
+    "eq": "( 400.0 / 40.0 )",
+    "answer": 10.0
+  },
+  {
+    "id": "chal-158",
+    "q": "The grasshopper, the frog and the mouse had a jumping contest. The grasshopper jumped 14 inches. The mouse jumped 16 inches lesser than the frog who jumped 37 inches farther than the grasshopper. How much farther did the mouse jump than the grasshopper?",
+    "eq": "( 37.0 - 16.0 )",
+    "answer": 21.0
+  },
+  {
+    "id": "chal-920",
+    "q": "4 people can ride the Ferris wheel in paradise park at the same time. If each seat on the Ferris wheel can hold 2 people How many seats does the Ferris wheel have?",
+    "eq": "( 4.0 / 2.0 )",
+    "answer": 2.0
+  },
+  {
+    "id": "chal-631",
+    "q": "Paco had 8 sweet cookies and 6 salty cookies. He ate 20 sweet cookies and 34 salty cookies. How many more salty cookies than sweet cookies did he eat?",
+    "eq": "( 34.0 - 20.0 )",
+    "answer": 14.0
+  },
+  {
+    "id": "chal-388",
+    "q": "Melissa scored a total of 21 points playing some games. Is she scored 7 points in each game. How many games did she play?",
+    "eq": "( 21.0 / 7.0 )",
+    "answer": 3.0
+  },
+  {
+    "id": "chal-550",
+    "q": "Tiffany was collecting cans for recycling. On monday she had 3 bags of cans. The next day she found 7 more bags of cans and 44 bags of bottles. How many bags of cans did she have altogether?",
+    "eq": "( 3.0 + 7.0 )",
+    "answer": 10.0
+  },
+  {
+    "id": "chal-115",
+    "q": "Faye was placing her pencils into rows with 22 pencils in each row. She had 6 packs of pencils each one having 14 pencils. How many pencils does she have?",
+    "eq": "( 6.0 * 14.0 )",
+    "answer": 84.0
+  },
+  {
+    "id": "chal-347",
+    "q": "The Razorback shop makes $ 192 dollars off each t-shirt and $ 34 off each jersey. During the Arkansas and Texas tech game they sold 157 t-shirts and 19 jerseys. How much more does a t-shirt cost than a jersey?",
+    "eq": "( 192.0 - 34.0 )",
+    "answer": 158.0
+  },
+  {
+    "id": "chal-212",
+    "q": "Shirley sold 25 cases of boxes of trefoils. How many boxes of trefoils does she need to deliver if each case has 14 boxes?",
+    "eq": "( 25.0 * 14.0 )",
+    "answer": 350.0
+  },
+  {
+    "id": "chal-370",
+    "q": "Edward spent $ 17. Then he received $ 10 from his friend. Now he has $ 7. How much did Edward have before he spent his money?",
+    "eq": "( ( 17.0 - 10.0 ) + 7.0 )",
+    "answer": 14.0
+  },
+  {
+    "id": "chal-228",
+    "q": "Matthew had 14 crackers and 21 cakes. If Matthew gave equal numbers of crackers and cakes to his 7 friends How many crackers and cakes did each person eat?",
+    "eq": "( ( 14.0 + 21.0 ) / 7.0 )",
+    "answer": 5.0
+  },
+  {
+    "id": "chal-110",
+    "q": "A chef had 58 apples. After making some pies, he had used 35. How many apples remained?",
+    "eq": "( 58.0 - 35.0 )",
+    "answer": 23.0
+  },
+  {
+    "id": "chal-583",
+    "q": "Rachel had to complete 8 pages of math homework. If she had to complete 3 more pages of math homework than reading homework How many pages did she have to complete in all?",
+    "eq": "( ( 8.0 + 8.0 ) - 3.0 )",
+    "answer": 13.0
+  },
+  {
+    "id": "chal-476",
+    "q": "There are 10 peaches distributed equally in some baskets. If each basket has 4 red peaches and 6 green peaches How many baskets of peaches are there?",
+    "eq": "( 10.0 / ( 4.0 + 6.0 ) )",
+    "answer": 1.0
+  },
+  {
+    "id": "chal-739",
+    "q": "Brenda's mother made cookies for 5. She prepared 22 cookies but had to throw away 17 cookies. If each of them had the same number of cookies How many did each of them have?",
+    "eq": "( ( 22.0 - 17.0 ) / 5.0 )",
+    "answer": 1.0
+  },
+  {
+    "id": "chal-354",
+    "q": "He then went to see the oranges being harvested. He found out that they harvest 66 sacks per day. How many oranges do they harvest per day if each sack contains 28 oranges?",
+    "eq": "( 66.0 * 28.0 )",
+    "answer": 1848.0
+  },
+  {
+    "id": "chal-85",
+    "q": "Emily is making bead necklaces for her friends where each necklace takes 5 beads. She made 4 necklaces. How many beads did Emily have?",
+    "eq": "( 4.0 * 5.0 )",
+    "answer": 20.0
+  },
+  {
+    "id": "chal-761",
+    "q": "Each basket of peaches has 19 red peaches and 4 green peaches. If there are 15 such baskets How many peaches are in the baskets altogether?",
+    "eq": "( ( 19.0 + 4.0 ) * 15.0 )",
+    "answer": 345.0
+  },
+  {
+    "id": "chal-860",
+    "q": "Faye was placing her pencils and crayons into 7 rows with 36 pencils and 30 crayons in each row. How many crayons does she have?",
+    "eq": "( 7.0 * 30.0 )",
+    "answer": 210.0
+  },
+  {
+    "id": "chal-280",
+    "q": "Rebecca wants to split a collection of eggs into groups of 6. Rebecca has 18 eggs 72 bananas and 66 marbles. How many groups will be created?",
+    "eq": "( 18.0 / 6.0 )",
+    "answer": 3.0
+  },
+  {
+    "id": "chal-924",
+    "q": "Jesse has 18 square feet of carpet. If her room is 4 feet long and 20 feet wide How much more carpet does she need to cover the whole floor?",
+    "eq": "( ( 4.0 * 20.0 ) - 18.0 )",
+    "answer": 62.0
+  },
+  {
+    "id": "chal-991",
+    "q": "After resting they decided to go for a swim. The depth of the water is 9 times Dean's height. If Ron is 15 feet tall and Dean is 6 feet shorter than Ron How deep was the water?",
+    "eq": "( ( 15.0 - 6.0 ) * 9.0 )",
+    "answer": 81.0
+  },
+  {
+    "id": "chal-747",
+    "q": "Mary is baking a cake. The recipe calls for 11 cups of sugar 6 cups of flour and 9 cups of salt. She already put in 12 cups of flour. How many more cups of sugar than cups of salt does she need to add now?",
+    "eq": "( 11.0 - 9.0 )",
+    "answer": 2.0
+  },
+  {
+    "id": "chal-305",
+    "q": "Last week Fred had 86 dollars and Jason had 5 dollars. Fred washed cars over the weekend and now has 9 dollars and Jason did not work. How much money do they have together now?",
+    "eq": "( 5.0 + 9.0 )",
+    "answer": 14.0
+  },
+  {
+    "id": "chal-820",
+    "q": "For 19 weeks of harvest Lewis earns a total of $ 133. How much money does he earn each week?",
+    "eq": "( 133.0 / 19.0 )",
+    "answer": 7.0
+  },
+  {
+    "id": "chal-985",
+    "q": "Lewis earns $ 28 every week during the 1091 weeks of harvest. He also earns $ 939 per week for working overtime. If he works overtime every week How much money does he earn during harvest season?",
+    "eq": "( ( 28.0 + 939.0 ) * 1091.0 )",
+    "answer": 1054997.0
+  },
+  {
+    "id": "chal-287",
+    "q": "Paul got a box of 589 crayons for his birthday. During the school year he gave 571 crayons to his friends while he lost 161 crayons. How many more crayons did he give to his friends than those he lost?",
+    "eq": "( 571.0 - 161.0 )",
+    "answer": 410.0
+  },
+  {
+    "id": "chal-143",
+    "q": "7 red peaches, 15 yellow peaches and 8 green peaches are in the basket. How many peaches are in the basket?",
+    "eq": "( ( 7.0 + 15.0 ) + 8.0 )",
+    "answer": 30.0
+  },
+  {
+    "id": "chal-246",
+    "q": "They decided to hold the party in their backyard. They have 12 sets of tables and each set has 14 chairs. There are also 6 chairs extra. How many chairs do they have for the guests?",
+    "eq": "( ( 12.0 * 14.0 ) + 6.0 )",
+    "answer": 174.0
+  },
+  {
+    "id": "chal-589",
+    "q": "Paul got a box of some crayons for his birthday. By the end of the school year he only had 291 crayons left since he had either lost or given away 315 of them. How many crayons did he get for his birthday?",
+    "eq": "( 315.0 + 291.0 )",
+    "answer": 606.0
+  },
+  {
+    "id": "chal-472",
+    "q": "There are 896 skittles in Steven's skittles collection. Steven also has 517 erasers and 90 scales. If the skittles are organized into 8 groups How big is each group?",
+    "eq": "( 896.0 / 8.0 )",
+    "answer": 112.0
+  },
+  {
+    "id": "chal-863",
+    "q": "They decided to hold the party in their backyard. They have 2 sets of tables, each having the same number of chairs. If there are a total of 12 chairs in the backyard How many chairs are there for each table?",
+    "eq": "( 12.0 / 2.0 )",
+    "answer": 6.0
+  },
+  {
+    "id": "chal-854",
+    "q": "Faye was placing her pencils and crayons into 16 rows with 6 crayons and 21 pencils in each row. How many crayons does she have?",
+    "eq": "( 16.0 * 6.0 )",
+    "answer": 96.0
+  },
+  {
+    "id": "chal-998",
+    "q": "Paige was helping her mom plant flowers and together they planted 55 seeds. They put 15 seeds in each flower bed and only 60 seeds grew into flowers in each flower bed. How many flowers did they grow?",
+    "eq": "( 60.0 * ( 55.0 / 15.0 ) )",
+    "answer": 220.0
+  },
+  {
+    "id": "chal-456",
+    "q": "4 birds and 46 storks were sitting on the fence. 6 more birds came to join them. How many birds are sitting on the fence?",
+    "eq": "( 4.0 + 6.0 )",
+    "answer": 10.0
+  },
+  {
+    "id": "chal-502",
+    "q": "Faye had 35 packs of pencils each one having 4 pencils. She was placing her pencils into rows with 2 pencils in each row. How many rows could she make?",
+    "eq": "( 35.0 * ( 4.0 / 2.0 ) )",
+    "answer": 70.0
+  },
+  {
+    "id": "chal-306",
+    "q": "Jake has 12 fewer peaches and 79 more apples than Steven. Steven has 19 peaches and 14 apples. How many peaches does Jake have?",
+    "eq": "( 19.0 - 12.0 )",
+    "answer": 7.0
+  },
+  {
+    "id": "chal-899",
+    "q": "Jack received 5 emails in the morning, 8 emails in the afternoon and 72 emails in the evening. How many emails did Jack receive in the morning and afternoon?",
+    "eq": "( 5.0 + 8.0 )",
+    "answer": 13.0
+  },
+  {
+    "id": "chal-381",
+    "q": "Frank was reading through his favorite book. The book had 41 chapters, each with the same number of pages. It has a total of 450 pages. It took Frank 30 days to finish the book. How many pages did he read per day?",
+    "eq": "( 450.0 / 30.0 )",
+    "answer": 15.0
+  },
+  {
+    "id": "chal-446",
+    "q": "A book has 31 chapters. Each chapter is 61 pages long. How many pages does the book have altogether?",
+    "eq": "( 31.0 * 61.0 )",
+    "answer": 1891.0
+  },
+  {
+    "id": "chal-765",
+    "q": "If the cave is 919 feet deep and they need to travel 1307 feet How far is the end of the cave?",
+    "eq": "( 919.0 + 1307.0 )",
+    "answer": 2226.0
+  },
+  {
+    "id": "chal-213",
+    "q": "We ordered 17 pizzas. Each pizza has 4 slices. If there are 25 of us How many slices of pizza are there altogether?",
+    "eq": "( 17.0 * 4.0 )",
+    "answer": 68.0
+  },
+  {
+    "id": "chal-187",
+    "q": "Matthew had 15 crackers. If Matthew gave equal numbers of crackers to his 5 friends and still had 10 crackers left How many crackers did each friend eat?",
+    "eq": "( ( 15.0 - 10.0 ) / 5.0 )",
+    "answer": 1.0
+  },
+  {
+    "id": "chal-844",
+    "q": "He then went to see the oranges being harvested. He found out that the harvest will go on for 4 days. How many sacks do they harvest per day if they harvested a total of 56 sacks of oranges?",
+    "eq": "( 56.0 / 4.0 )",
+    "answer": 14.0
+  },
+  {
+    "id": "chal-872",
+    "q": "In Haley's class 11 are boys who love to play marbles. If Haley gives 9 marbles to each boy How many marbles did she have?",
+    "eq": "( 11.0 * 9.0 )",
+    "answer": 99.0
+  },
+  {
+    "id": "chal-62",
+    "q": "Emily is making bead necklaces for her 72 friends. She has 6 beads and each necklace takes 3 beads. How many necklaces can Emily make?",
+    "eq": "( 6.0 / 3.0 )",
+    "answer": 2.0
+  },
+  {
+    "id": "chal-182",
+    "q": "A grocery store had 54 bottles of diet soda, 83 bottles of regular soda and 12 apples. How many more bottles of regular soda than diet soda did they have?",
+    "eq": "( 83.0 - 54.0 )",
+    "answer": 29.0
+  },
+  {
+    "id": "chal-173",
+    "q": "Frank had some pieces of candy. If he put them into 26 bags with 33 pieces in each bag How many pieces of candy did he have?",
+    "eq": "( 26.0 * 33.0 )",
+    "answer": 858.0
+  },
+  {
+    "id": "chal-355",
+    "q": "At the arcade Dave had won some tickets. He used 12 tickets to buy some toys. If he still has 14 tickets left How many tickets did Dave win at the arcade?",
+    "eq": "( 12.0 + 14.0 )",
+    "answer": 26.0
+  },
+  {
+    "id": "chal-54",
+    "q": "Frank put 11 pieces of candy in each bag. If he had 22 pieces of candy How many bags would he have?",
+    "eq": "( 22.0 / 11.0 )",
+    "answer": 2.0
+  },
+  {
+    "id": "chal-783",
+    "q": "Rachel picked 6 ripe apples from her tree. Now the tree has 2 ripe apples and 4 unripe apples. How many apples did the tree have to begin with?",
+    "eq": "( ( 6.0 + 2.0 ) + 4.0 )",
+    "answer": 12.0
+  },
+  {
+    "id": "chal-657",
+    "q": "During summer break 907611 kids from Lawrence county stay home and the other 455682 kids go to camp. About how many kids are in Lawrence county?",
+    "eq": "( 455682.0 + 907611.0 )",
+    "answer": 1363293.0
+  },
+  {
+    "id": "chal-697",
+    "q": "Rebecca wants to split a collection of eggs into groups of 11. If each group has 2 eggs How many eggs does Rebecca have?",
+    "eq": "( 11.0 * 2.0 )",
+    "answer": 22.0
+  },
+  {
+    "id": "chal-864",
+    "q": "Debby bought 88 water bottles and 13 soda bottles when they were on sale. If she drank 4 water bottles and 87 soda bottles a day How many days would the water bottles last?",
+    "eq": "( 88.0 / 4.0 )",
+    "answer": 22.0
+  },
+  {
+    "id": "chal-824",
+    "q": "Matthew gave equal numbers of crackers to his 18 friends. If he had 36 crackers How many crackers did each person eat?",
+    "eq": "( 36.0 / 18.0 )",
+    "answer": 2.0
+  },
+  {
+    "id": "chal-653",
+    "q": "The school is planning a field trip. The school has 17 classrooms. There are 46 school buses and a total of 92 students in the school. If all buses are full How many seats are in each bus?",
+    "eq": "( 92.0 / 46.0 )",
+    "answer": 2.0
+  },
+  {
+    "id": "chal-366",
+    "q": "Zachary did 44 push-ups in gym class today. David did 58 more push-ups than zachary. How many push-ups did Zachary and David do altogether?",
+    "eq": "( ( 44.0 + 44.0 ) + 58.0 )",
+    "answer": 146.0
+  },
+  {
+    "id": "chal-803",
+    "q": "Allan brought 5 balloons to the park. If Jake brought 6 more balloons than the number of balloons that Allan brought How many balloons did Jake bring to the park?",
+    "eq": "( 5.0 + 6.0 )",
+    "answer": 11.0
+  },
+  {
+    "id": "chal-275",
+    "q": "Brenda's mother made cookies for 10 guests but 9 guests did not come. If she prepared 18 cookies and each guest had the same number of cookies How many did each of them have?",
+    "eq": "( 18.0 / ( 10.0 - 9.0 ) )",
+    "answer": 18.0
+  },
+  {
+    "id": "chal-925",
+    "q": "There are many different books in the ' crazy silly school ' series. If you have read 13 of the books and are yet to read 8 books How many books are there in the ' crazy silly school ' series?",
+    "eq": "( 13.0 + 8.0 )",
+    "answer": 21.0
+  },
+  {
+    "id": "chal-273",
+    "q": "A mailman has to give 4 pieces of junk mail to each house in each of the 81 blocks. If there are 12 houses in each block How many pieces of junk mail should he give in each block?",
+    "eq": "( 4.0 * 12.0 )",
+    "answer": 48.0
+  },
+  {
+    "id": "chal-966",
+    "q": "A chef had 40 apples and 54 peaches. After making some pies, he had 39 apples left. How many apples did he use?",
+    "eq": "( 40.0 - 39.0 )",
+    "answer": 1.0
+  },
+  {
+    "id": "chal-555",
+    "q": "For the walls of the house he would use 8 large planks of wood. If each plank of wood needs 74 pieces of nails to be secured How many planks does John need for the house wall?",
+    "eq": "8.0",
+    "answer": 8.0
+  },
+  {
+    "id": "chal-567",
+    "q": "Jerry had 2 action figures and 10 books on a shelf in his room. Later he added 4 more action figures to the shelf. How many more books than action figures were on his shelf?",
+    "eq": "( 10.0 - ( 2.0 + 4.0 ) )",
+    "answer": 4.0
+  },
+  {
+    "id": "chal-229",
+    "q": "Helen the hippo and her friends are preparing for thanksgiving at Helen's house. Helen baked 31 cookies yesterday 270 cookies this morning and 419 cookies the day before yesterday. How many cookies did Helen bake till last night?",
+    "eq": "( 31.0 + 419.0 )",
+    "answer": 450.0
+  },
+  {
+    "id": "chal-356",
+    "q": "Adam could fit 10 action figures on each shelf in his room. His room has could hold 8 action figures. How many total shelves did his room have?",
+    "eq": "( 8.0 * 10.0 )",
+    "answer": 80.0
+  },
+  {
+    "id": "chal-277",
+    "q": "Baker made some cakes. He sold 145 of them. If he still has 72 cakes left How many cakes did baker make?",
+    "eq": "( 145.0 + 72.0 )",
+    "answer": 217.0
+  },
+  {
+    "id": "chal-225",
+    "q": "Rebecca wants to split a collection of eggs into groups of 3. Rebecca has 99 bananas 9 eggs and 27 marbles. How many groups will be created?",
+    "eq": "( 9.0 / 3.0 )",
+    "answer": 3.0
+  },
+  {
+    "id": "chal-796",
+    "q": "Baker made 61 pastries and 167 cakes. If he sold 108 cakes and 44 pastries How many cakes would baker still have?",
+    "eq": "( 167.0 - 108.0 )",
+    "answer": 59.0
+  },
+  {
+    "id": "chal-628",
+    "q": "During summer break 34044 kids from Lawrence county go to camp and the other 134867 kids stay home. An additional 424944 kids from outside the county attended the camp. How many kids in total attended the camp?",
+    "eq": "( 34044.0 + 424944.0 )",
+    "answer": 458988.0
+  },
+  {
+    "id": "chal-341",
+    "q": "Jack received 3 emails in the afternoon, 5 emails in the morning and 16 emails in the evening. How many more emails did Jack receive in the morning than in the afternoon?",
+    "eq": "( 5.0 - 3.0 )",
+    "answer": 2.0
+  },
+  {
+    "id": "chal-43",
+    "q": "Luke played 177 rounds of a trivia game. If he gained 46 points in each round How many points did he score in the game?",
+    "eq": "( 177.0 * 46.0 )",
+    "answer": 8142.0
+  },
+  {
+    "id": "chal-76",
+    "q": "If each bag has 41 cookies and you had 53 bags of cookies How many cookies would you have?",
+    "eq": "( 53.0 * 41.0 )",
+    "answer": 2173.0
+  },
+  {
+    "id": "chal-26",
+    "q": "Danny collects bottle caps and wrappers. He found 65 wrappers and 5 bottle caps at the park. Now he has 31 bottle caps and 9 wrappers in his collection. How many more wrappers than bottle caps did danny find at the park?",
+    "eq": "( 65.0 - 5.0 )",
+    "answer": 60.0
+  },
+  {
+    "id": "chal-885",
+    "q": "Faye was placing some pencils equally into 2 rows. If she had 6 pencils How many pencils did she place in each row?",
+    "eq": "( 6.0 / 2.0 )",
+    "answer": 3.0
+  },
+  {
+    "id": "chal-928",
+    "q": "The grasshopper, the frog and the mouse had a jumping contest. The grasshopper jumped 21 inches. The grasshopper jumped 25 inches farther than the frog and the mouse jumped 16 inches lesser than the frog. How much farther did the grasshopper jump than the mouse?",
+    "eq": "( 25.0 + 16.0 )",
+    "answer": 41.0
+  },
+  {
+    "id": "chal-743",
+    "q": "Rachel picked 7 apples from her tree. Thereafter 2 new apples grew on the tree. Now the tree has 6 apples still on it. How many apples did the tree have to begin with?",
+    "eq": "( ( 6.0 - 2.0 ) + 7.0 )",
+    "answer": 11.0
+  },
+  {
+    "id": "chal-699",
+    "q": "Adam could fit 11 action figures on each shelf in his room. His room has 4 shelves and 40 cabinets. How many total action figures could his shelves hold?",
+    "eq": "( 11.0 * 4.0 )",
+    "answer": 44.0
+  },
+  {
+    "id": "chal-540",
+    "q": "He had 15 aquariums for saltwater animals and 62 aquariums for freshwater animals. Each aquarium has 19 animals in it. How many animals does he have in total?",
+    "eq": "( ( 15.0 + 62.0 ) * 19.0 )",
+    "answer": 1463.0
+  },
+  {
+    "id": "chal-69",
+    "q": "Matthew had some crackers. If Matthew gave 2 crackers to each of his 11 friends How many crackers did Matthew have?",
+    "eq": "( 11.0 * 2.0 )",
+    "answer": 22.0
+  },
+  {
+    "id": "chal-587",
+    "q": "21 children were riding on the bus. At the bus stop 10 children got off the bus while some more got on the bus. Then there were 16 children altogether on the bus. How many children got on the bus at the bus stop?",
+    "eq": "( ( 16.0 - 21.0 ) + 10.0 )",
+    "answer": 5.0
+  },
+  {
+    "id": "chal-75",
+    "q": "Because of the decision Sofia asked the students to suggest specific types of food. If 218 students suggested adding mashed potatoes as well as bacon while 351 suggested adding only bacon to the menu How many students suggested adding bacon?",
+    "eq": "( 218.0 + 351.0 )",
+    "answer": 569.0
+  },
+  {
+    "id": "chal-185",
+    "q": "Dave had 15 apps on his phone. He added 71 new apps. After deleting some he had 14 left. How many more apps did he delete than he added?",
+    "eq": "( 15.0 - 14.0 )",
+    "answer": 1.0
+  },
+  {
+    "id": "chal-681",
+    "q": "Summer is almost here and most animals are migrating back to cooler countries. There are 87 bird families living near a mountain. If 18 new bird families joined them How many bird families live near the mountain now?",
+    "eq": "( 87.0 + 18.0 )",
+    "answer": 105.0
+  },
+  {
+    "id": "chal-588",
+    "q": "Baker made 62 cakes. Then he made 149 more cakes. He sold 144 of them. How many cakes would baker still have?",
+    "eq": "( ( 62.0 - 144.0 ) + 149.0 )",
+    "answer": 67.0
+  },
+  {
+    "id": "chal-977",
+    "q": "Frank was reading through some books. Each book had 66 pages and it took Frank 12 days to finish each book. If he takes 492 days to finish all books How many books did he read?",
+    "eq": "( 492.0 / 12.0 )",
+    "answer": 41.0
+  },
+  {
+    "id": "chal-608",
+    "q": "Baker made 126 cakes and 48 pastries. If he sold 115 cakes and 81 pastries How many more cakes than pastries did baker make?",
+    "eq": "( 126.0 - 48.0 )",
+    "answer": 78.0
+  },
+  {
+    "id": "chal-216",
+    "q": "Mary is baking a cake. The recipe calls for 5 cups of flour and 14 cups of sugar. She already put in 10 cups of flour and 2 cups of sugar. How many more cups of sugar does she need to add?",
+    "eq": "( 14.0 - 2.0 )",
+    "answer": 12.0
+  },
+  {
+    "id": "chal-687",
+    "q": "The Razorback t-shirt shop makes $ 87 dollars off each t-shirt sold. During the Arkansas game and the Texas tech game they sold a total of 95 t-shirts. If they sold 47 t-shirts during the Arkansas game How much money did they make from selling the t-shirts?",
+    "eq": "( 87.0 * 95.0 )",
+    "answer": 8265.0
+  },
+  {
+    "id": "chal-301",
+    "q": "Next on his checklist is wax to stick the feathers together and colors to paint them. He needs a total of 49 g of colors to paint them. If the feathers require 288 g of wax and right now he just needs 260 g How many grams of wax does he already have?",
+    "eq": "( 288.0 - 260.0 )",
+    "answer": 28.0
+  },
+  {
+    "id": "chal-349",
+    "q": "Marco and his dad went strawberry picking. Together they collected strawberries that weighed 22 pounds. On the way back Marco ' dad found 30 more pounds of strawberries. Marco's strawberries now weighed 36 pounds. How much did his dad's strawberries weigh now?",
+    "eq": "( ( 22.0 - 36.0 ) + 30.0 )",
+    "answer": 16.0
+  },
+  {
+    "id": "chal-561",
+    "q": "Every day Ryan spends 6 hours on learning english 7 hours on learning chinese and 3 hours on learning spanish. How many hours does he spend on learning english, chinese and spanish in all?",
+    "eq": "( ( 6.0 + 7.0 ) + 3.0 )",
+    "answer": 16.0
+  },
+  {
+    "id": "chal-859",
+    "q": "Bryan took a look at his books and magazines. If he has 23 books and 61 magazines in each of his 29 bookshelves How many books and magazines does he have in total?",
+    "eq": "( ( 23.0 + 61.0 ) * 29.0 )",
+    "answer": 2436.0
+  },
+  {
+    "id": "chal-421",
+    "q": "Julia played tag with 11 kids on monday. She played tag with 12 kids on tuesday. How many more kids did she play with on tuesday than on monday?",
+    "eq": "( 12.0 - 11.0 )",
+    "answer": 1.0
+  },
+  {
+    "id": "chal-101",
+    "q": "Allan brought 3 balloons and Jake brought 5 balloons to the park. Allan then bought 2 more balloons at the park. How many balloons did Allan and Jake have in the park?",
+    "eq": "( ( 3.0 + 5.0 ) + 2.0 )",
+    "answer": 10.0
+  },
+  {
+    "id": "chal-607",
+    "q": "Every day Ryan spends 4 hours on learning english and 6 hours on learning chinese. If he learns for 86 days How many hours does he spend on learning english and chinese each day?",
+    "eq": "( 4.0 + 6.0 )",
+    "answer": 10.0
+  },
+  {
+    "id": "chal-666",
+    "q": "Dan has $ 4. He bought a candy bar for $ 7 and a chocolate for $ 6. How much money did he spend buying the candy bar and chocolate?",
+    "eq": "( 7.0 + 6.0 )",
+    "answer": 13.0
+  },
+  {
+    "id": "chal-253",
+    "q": "Jesse's rooms are 19 feet long and 18 feet wide. If she has 20 rooms in all How much carpet does she need to cover the floors of all rooms?",
+    "eq": "( ( 19.0 * 18.0 ) * 20.0 )",
+    "answer": 6840.0
+  },
+  {
+    "id": "chal-443",
+    "q": "Being his favorite, he saved checking on the grapevines for his last stop. He was told by 294 of the pickers that they fill 244 drums of grapes per day and 47 drums of raspberries per day. How many drums of grapes would be filled in 146 days?",
+    "eq": "( 244.0 * 146.0 )",
+    "answer": 35624.0
+  },
+  {
+    "id": "chal-906",
+    "q": "Jesse's room is 2 feet long and 12 feet wide. If each tile is of size 4 square feet How many tiles does she need to cover the whole floor?",
+    "eq": "( ( 2.0 * 12.0 ) / 4.0 )",
+    "answer": 6.0
+  },
+  {
+    "id": "chal-952",
+    "q": "Adam has 5 more apples than Jackie. Jackie has 89 oranges and 11 apples. How many apples does Adam have?",
+    "eq": "( 5.0 + 11.0 )",
+    "answer": 16.0
+  },
+  {
+    "id": "chal-266",
+    "q": "Robin has 43 packages of gum. There are 23 pieces in each package. Robin has 8 extra pieces of gum. How many pieces of gum does Robin have?",
+    "eq": "( ( 43.0 * 23.0 ) + 8.0 )",
+    "answer": 997.0
+  },
+  {
+    "id": "chal-192",
+    "q": "Haley has 20 marbles. In her class 2 boys love to play marbles. If she distributes her marbles equally How many will each of the boys receive?",
+    "eq": "( 20.0 / 2.0 )",
+    "answer": 10.0
+  },
+  {
+    "id": "chal-822",
+    "q": "Last week Fred had 33 dollars and Jason had 95 dollars. Over the weekend Fred delivered newspapers earning 16 dollars and washed cars earning 74 dollars. How much money did Fred earn over the weekend?",
+    "eq": "( 16.0 + 74.0 )",
+    "answer": 90.0
+  },
+  {
+    "id": "chal-768",
+    "q": "Paige raised 15 goldfish in the pond but stray cats loved eating them. 5 were eaten. How many goldfish remained?",
+    "eq": "( 15.0 - 5.0 )",
+    "answer": 10.0
+  },
+  {
+    "id": "chal-931",
+    "q": "He then went to see the oranges being harvested. He found out that they harvest 44 sacks of ripe oranges and 25 sacks of unripe oranges per day. How many more sacks of ripe oranges than unripe oranges are harvested per day?",
+    "eq": "( 44.0 - 25.0 )",
+    "answer": 19.0
+  },
+  {
+    "id": "chal-14",
+    "q": "After resting they decided to go for a swim. The depth of the water is 15 times Dean's height. Dean is 4 feet taller than Ron. If Ron stands at 13 feet How deep was the water?",
+    "eq": "( ( 4.0 + 13.0 ) * 15.0 )",
+    "answer": 255.0
+  },
+  {
+    "id": "chal-877",
+    "q": "Rebecca wants to split a collection of marbles into groups of 4. Rebecca has 10 eggs and 20 marbles. How many groups will be created?",
+    "eq": "( 20.0 / 4.0 )",
+    "answer": 5.0
+  },
+  {
+    "id": "chal-285",
+    "q": "Josh had 22 marbles in his collection. He found 13 marbles ones while he lost 5 marbles. How many marbles does he have now?",
+    "eq": "( ( 22.0 - 5.0 ) + 13.0 )",
+    "answer": 30.0
+  },
+  {
+    "id": "chal-953",
+    "q": "After eating a hearty meal they went to see the Buckingham palace. There, Rachel learned that 132 visitors came to the Buckingham palace that day. If 406 people visited the Buckingham palace within the past 327 days How many visitors visited the Buckingham palace on the previous day?",
+    "eq": "( 406.0 - 132.0 )",
+    "answer": 274.0
+  },
+  {
+    "id": "chal-27",
+    "q": "Because of the decision Sofia asked the students to suggest specific types of food from a total of 66 choices. If 450 students suggested adding mashed potatoes 38 suggested adding bacon to the menu and the rest did not participate How many students participated in the suggestion of new food items?",
+    "eq": "( 450.0 + 38.0 )",
+    "answer": 488.0
+  },
+  {
+    "id": "chal-652",
+    "q": "Mary is baking a cake. The recipe calls for 9 cups of flour and 11 cups of sugar. She already put in 4 cups of flour. How many more cups of sugar than cups of flour does she need to add now?",
+    "eq": "( 11.0 - ( 9.0 - 4.0 ) )",
+    "answer": 6.0
+  },
+  {
+    "id": "chal-727",
+    "q": "Helen the hippo and her friends are preparing for thanksgiving at Helen's house. Helen baked 90 chocolate chip cookies yesterday and 51 raisin cookies and 484 chocolate chip cookies this morning. How many chocolate chip cookies did Helen bake?",
+    "eq": "( 90.0 + 484.0 )",
+    "answer": 574.0
+  },
+  {
+    "id": "chal-724",
+    "q": "If you had 33 cookies and each bag has 11 cookies How many bags of cookies do you have?",
+    "eq": "( 33.0 / 11.0 )",
+    "answer": 3.0
+  },
+  {
+    "id": "chal-890",
+    "q": "After resting they decided to go for a swim. The depth of the water is 16 times Ron's height. Dean is 9 feet taller than Ron. If Ron stands at 13 feet How deep was the water?",
+    "eq": "( 13.0 * 16.0 )",
+    "answer": 208.0
+  },
+  {
+    "id": "chal-576",
+    "q": "Faye was placing 12 pencils equally into 3 rows. How many pencils did she place in each row?",
+    "eq": "( 12.0 / 3.0 )",
+    "answer": 4.0
+  },
+  {
+    "id": "chal-134",
+    "q": "There are 10 different books and 11 different movies in the ' crazy silly school ' series. If you read 13 of the books and watched 12 of the movies How many more books than movies have you read?",
+    "eq": "( 13.0 - 12.0 )",
+    "answer": 1.0
+  },
+  {
+    "id": "chal-596",
+    "q": "He then went to see the oranges being harvested. He found out that they harvest 76 sacks per day and discard 64 of them. How many oranges do they harvest per day if each sack contains 50 oranges?",
+    "eq": "( ( 76.0 - 64.0 ) * 50.0 )",
+    "answer": 600.0
+  },
+  {
+    "id": "chal-91",
+    "q": "Josh had 3 marbles in his collection. He found 6 marbles while he lost 5 marbles. How many more marbles did he find than those he lost?",
+    "eq": "( 6.0 - 5.0 )",
+    "answer": 1.0
+  },
+  {
+    "id": "chal-237",
+    "q": "Helen the hippo and her friends are preparing for thanksgiving at Helen's house. Helen baked 144 chocolate chip cookies and 397 raisin cookies yesterday. And she baked 85 raisin cookies and 403 chocolate chip cookies this morning. How many raisin cookies did Helen bake?",
+    "eq": "( 397.0 + 85.0 )",
+    "answer": 482.0
+  },
+  {
+    "id": "chal-315",
+    "q": "Frank put some pieces of candy equally into 2 bags. If he had 16 pieces of candy How many pieces of candy are in each bag?",
+    "eq": "( 16.0 / 2.0 )",
+    "answer": 8.0
+  },
+  {
+    "id": "chal-946",
+    "q": "Last week Fred had 78 dollars and Jason had 31 dollars. Jason delivered newspapers and now has 57 dollars. Fred washed cars over the weekend and now has 90 dollars. How much money did Jason earn by delivering newspapers?",
+    "eq": "( 57.0 - 31.0 )",
+    "answer": 26.0
+  },
+  {
+    "id": "chal-221",
+    "q": "Mary is baking a cake. The recipe calls for 12 cups of flour 5 cups of sugar and 49 cups of salt. She already put in 11 cups of flour. How many more cups of flour does she need to add?",
+    "eq": "( 12.0 - 11.0 )",
+    "answer": 1.0
+  },
+  {
+    "id": "chal-13",
+    "q": "In a school there are 458 more girls than boys. If there are 692 girls How many pupils are there in that school?",
+    "eq": "( ( 692.0 + 692.0 ) - 458.0 )",
+    "answer": 926.0
+  },
+  {
+    "id": "chal-930",
+    "q": "After eating a hearty meal they went to see the Buckingham palace. There, Rachel learned that 512 visitors came to the Buckingham palace that day. If there were 471 visitors the previous day and 808 visitors the day before that How many visited the Buckingham palace within the past 89 days?",
+    "eq": "( ( 512.0 + 471.0 ) + 808.0 )",
+    "answer": 1791.0
+  },
+  {
+    "id": "chal-937",
+    "q": "Lewis earns a total of $ 1216 during the harvest. If he earns $ 16 each week How many weeks did the harvest last?",
+    "eq": "( 1216.0 / 16.0 )",
+    "answer": 76.0
+  },
+  {
+    "id": "chal-495",
+    "q": "Zachary did 44 push-ups and 17 crunches in gym class today. David did 29 more push-ups but 13 less crunches than zachary. How many crunches did David do?",
+    "eq": "( 17.0 - 13.0 )",
+    "answer": 4.0
+  },
+  {
+    "id": "chal-591",
+    "q": "Lewis earns $ 403 every week during the 233 weeks of harvest. If he has to pay $ 49 rent every week How much money does he earn during harvest season?",
+    "eq": "( 403.0 * 233.0 )",
+    "answer": 93899.0
+  },
+  {
+    "id": "chal-962",
+    "q": "Being his favorite, he saved checking on the grapevines after 57 stops. He was told by 252 of the pickers that they fill 108 drums of grapes per day. How many drums of grapes would be filled in 58 days?",
+    "eq": "( 108.0 * 58.0 )",
+    "answer": 6264.0
+  },
+  {
+    "id": "chal-632",
+    "q": "A grocery store had 79 bottles of regular soda, 53 bottles of diet soda and 42 apples. How many more bottles of regular soda than diet soda did they have?",
+    "eq": "( 79.0 - 53.0 )",
+    "answer": 26.0
+  },
+  {
+    "id": "chal-909",
+    "q": "Robin cut off 20 inches of his hair. If his hair is now 10 inches long How long was his hair before he cut?",
+    "eq": "( 20.0 + 10.0 )",
+    "answer": 30.0
+  },
+  {
+    "id": "chal-654",
+    "q": "For Gwen's birthday she received some dollars. She spent 8 dollars and has 6 dollars left with her. How much money did Gwen receive for her birthday?",
+    "eq": "( 8.0 + 6.0 )",
+    "answer": 14.0
+  },
+  {
+    "id": "chal-639",
+    "q": "Jack received 4 emails and sent 2 letters in the morning. He then received 6 emails and sent 8 letters in the afternoon. How many emails did Jack send in the day?",
+    "eq": "( 2.0 + 8.0 )",
+    "answer": 10.0
+  },
+  {
+    "id": "chal-489",
+    "q": "Robin has 21 packages of gum and 45 packages of candy. There are 9 pieces in each package. How many pieces of candies does Robin have?",
+    "eq": "( 45.0 * 9.0 )",
+    "answer": 405.0
+  },
+  {
+    "id": "chal-310",
+    "q": "Tiffany was collecting cans for recycling. On monday she had 10 bags of cans. She found 3 bags of cans on the next day and 7 bags of cans the day after that. How many bags did she have altogether?",
+    "eq": "( ( 10.0 + 3.0 ) + 7.0 )",
+    "answer": 20.0
+  },
+  {
+    "id": "chal-633",
+    "q": "Carol was sending out birthday invitations to 12 friends. She bought 3 packs each one having the same number of invitations. How many invitations are in each pack?",
+    "eq": "( 12.0 / 3.0 )",
+    "answer": 4.0
+  },
+  {
+    "id": "chal-104",
+    "q": "Faye was placing her pencils into 14 rows with 11 pencils in each row. How many pencils does she have?",
+    "eq": "( 14.0 * 11.0 )",
+    "answer": 154.0
+  },
+  {
+    "id": "chal-756",
+    "q": "Bryan took a look at his books as well. If he has a total of 42 books and each bookshelf contains 2 books How many bookshelves does he have?",
+    "eq": "( 42.0 / 2.0 )",
+    "answer": 21.0
+  },
+  {
+    "id": "chal-80",
+    "q": "The Razorback shop makes $ 5 dollars off each jersey and $ 215 off each t-shirt. During the Arkansas and Texas tech game they sold 20 t-shirts and 64 jerseys. How much money did they make from selling the t-shirts?",
+    "eq": "( 215.0 * 20.0 )",
+    "answer": 4300.0
+  },
+  {
+    "id": "chal-309",
+    "q": "He also had 56 aquariums for saltwater animals and 10 aquariums for freshwater animals. Each aquarium has 39 animals in it. How many saltwater animals does Tyler have?",
+    "eq": "( 56.0 * 39.0 )",
+    "answer": 2184.0
+  },
+  {
+    "id": "chal-23",
+    "q": "The bananas in Philip's collection are organized into groups of size 18. If there are a total of 180 bananas in Philip's banana collection How many groups are there?",
+    "eq": "( 180.0 / 18.0 )",
+    "answer": 10.0
+  },
+  {
+    "id": "chal-976",
+    "q": "Winter is almost here and most animals are migrating to warmer countries. There are some bird families living near the mountain. 20 bird families flew away for winter while 14 bird families stayed behind. How many bird families were living near the mountain at the start?",
+    "eq": "( 20.0 + 14.0 )",
+    "answer": 34.0
+  },
+  {
+    "id": "chal-709",
+    "q": "Rachel has 52 apple trees. She picked 2 apples from 1 of her trees. Now the tree has 7 apples still on it. How many apples did the tree have to begin with?",
+    "eq": "( 2.0 + 7.0 )",
+    "answer": 9.0
+  },
+  {
+    "id": "chal-830",
+    "q": "17 red peaches and 16 green peaches are in the basket. How many more red peaches than green peaches are in the basket?",
+    "eq": "( 17.0 - 16.0 )",
+    "answer": 1.0
+  }
+]

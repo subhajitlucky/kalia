@@ -1,0 +1,8 @@
+[{"stream_name":"stdout","time":182.243189718,"data":"{'sha': 'b9f6dff3c3cbce534cfb54f8c3fc04b41aadd08914471d1841934f681a03ecf5', 'test_hash': '216e3bc2dad3207f709261856d8731c666cbf0d6e5d4b77977dd9b2060f51ba1', 'trainable': 24576, 'dev_history': [{'correct': 65, 'pairs': 1, 'total_pairs': 64}, {'correct': 61, 'pairs': 0, 'total_pairs': 64}, {'correct': 64, 'pairs': 1, 'total_pairs': 64}, {'correct': 65, 'pairs': 1, 'total_pairs': 64}, {'correct': 63, 'pairs': 1, 'total_pairs': 64}, {'correct': 63, 'pairs': 0, 'total_pairs': 64}, {'correct': 65, 'pairs': 1, 'total_pairs': 64}, {'correct': 65, 'pairs': 2, 'total_pairs': 64}], 'best_epoch': 8, 'frozen': {'correct': 121, 'pairs': 1, 'total_pairs': 120}, 'adapter': {'correct': 118, 'pairs': 0, 'total_pairs': 120}, 'rules': {'correct': 240, 'pairs': 120, 'total_pairs': 120}}\n"}
+,{"stream_name":"stderr","time":185.891266076,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":185.891297692,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":186.192266928,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":186.192297597,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":187.123695184,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":188.340742988,"data":"[NbConvertApp] Writing 402320 bytes to __results__.html\n"}
+]

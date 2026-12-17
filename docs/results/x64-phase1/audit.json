@@ -1,0 +1,111 @@
+{
+  "counts": {
+    "n": 2500,
+    "ranked": 636,
+    "miss_format": 2096,
+    "chose_nearest_last": 1029,
+    "nearest_last_correct": 698,
+    "gold_in_prompt": 304,
+    "chosen_in_prompt": 491,
+    "copy_last_correct": 42,
+    "miss_other_number": 294,
+    "copy_first_correct": 105,
+    "miss_copies_input_value": 99,
+    "greedy": 11
+  },
+  "domains": {
+    "math": {
+      "n": 500,
+      "ranked": 126,
+      "miss_format": 273,
+      "chose_nearest_last": 165,
+      "nearest_last_correct": 139,
+      "gold_in_prompt": 20,
+      "chosen_in_prompt": 29,
+      "copy_last_correct": 8,
+      "miss_other_number": 178,
+      "copy_first_correct": 13,
+      "miss_copies_input_value": 43,
+      "greedy": 6
+    },
+    "advanced": {
+      "n": 300,
+      "miss_format": 230,
+      "ranked": 77,
+      "nearest_last_correct": 75,
+      "chose_nearest_last": 119,
+      "chosen_in_prompt": 47,
+      "gold_in_prompt": 21,
+      "copy_last_correct": 2,
+      "copy_first_correct": 13,
+      "miss_copies_input_value": 53,
+      "miss_other_number": 17
+    },
+    "robotics": {
+      "n": 300,
+      "chose_nearest_last": 162,
+      "miss_format": 200,
+      "ranked": 74,
+      "nearest_last_correct": 83,
+      "chosen_in_prompt": 26,
+      "gold_in_prompt": 8,
+      "copy_last_correct": 6,
+      "miss_other_number": 95,
+      "greedy": 5,
+      "copy_first_correct": 2
+    },
+    "algorithms": {
+      "n": 300,
+      "miss_format": 300,
+      "gold_in_prompt": 139,
+      "nearest_last_correct": 81,
+      "ranked": 73,
+      "copy_first_correct": 25,
+      "chose_nearest_last": 132,
+      "chosen_in_prompt": 156,
+      "copy_last_correct": 5
+    },
+    "logic": {
+      "n": 300,
+      "chose_nearest_last": 108,
+      "miss_format": 300,
+      "ranked": 72,
+      "nearest_last_correct": 79,
+      "chosen_in_prompt": 41,
+      "gold_in_prompt": 21,
+      "copy_first_correct": 7
+    },
+    "science": {
+      "n": 300,
+      "nearest_last_correct": 75,
+      "miss_format": 300,
+      "ranked": 78,
+      "chose_nearest_last": 141,
+      "chosen_in_prompt": 31,
+      "gold_in_prompt": 10,
+      "copy_first_correct": 7,
+      "copy_last_correct": 2
+    },
+    "transfer": {
+      "n": 500,
+      "chose_nearest_last": 202,
+      "miss_format": 493,
+      "ranked": 136,
+      "nearest_last_correct": 166,
+      "chosen_in_prompt": 161,
+      "gold_in_prompt": 85,
+      "copy_first_correct": 38,
+      "copy_last_correct": 19,
+      "miss_copies_input_value": 3,
+      "miss_other_number": 4
+    }
+  },
+  "groups_by_correct": {
+    "1": 534,
+    "2": 45,
+    "0": 42,
+    "3": 4
+  },
+  "english_n": 500,
+  "base_report": "2788af89d9930cef0649ded9a774f7735c2782e2c87886e2bf8b5bcb8efc0701"
+}

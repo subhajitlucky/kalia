@@ -1,0 +1,270 @@
+{
+  "research": {
+    "records": 69314,
+    "sha256": "b5086d3697578b80599fd6309f3e6f863aa71be44a3748a6c16a6f16f01aed8f"
+  },
+  "sources": {
+    "cpython": {
+      "repo": "python/cpython",
+      "rev": "87b5fd9d9de11c68b9940d3a1dba902138129109",
+      "sha256": "91371d7df7586d56f644cf742bd1666dfe3a4a49eee9ccae742f2d6113909e9c",
+      "files": 485
+    },
+    "osbooks-chemistry-bundle": {
+      "repo": "openstax/osbooks-chemistry-bundle",
+      "rev": "75b8a4fe52c4a949c6500a5210d1b1e227b953c3",
+      "sha256": "d80e811570ad25311fafad7f2712c0695be20569d63435d78e3ba35191b5906e",
+      "files": 179
+    },
+    "osbooks-introduction-sociology": {
+      "repo": "openstax/osbooks-introduction-sociology",
+      "rev": "5a4d86fad6ed2e9471f0e22d57570c71d0d28dea",
+      "sha256": "e457868d33ab7b0f7050c3e72746672047c68abd17a4f6e606f6e526bd77a003",
+      "files": 98
+    },
+    "osbooks-psychology": {
+      "repo": "openstax/osbooks-psychology",
+      "rev": "1b9ed72e00eb77e8eddcd660aa12b484b7fd25b3",
+      "sha256": "64b0ff882bdb0b02bfdc80ca68a7f48956c40ef7e490e3442f36fcf1cbe33e13",
+      "files": 107
+    },
+    "osbooks-writing-guide": {
+      "repo": "openstax/osbooks-writing-guide",
+      "rev": "b12cd92923546b463b637276a2bb6605028a5092",
+      "sha256": "8eef9ff965b8cfb495633150bef94032a4a647e320eac735c6eeb607de9af97a",
+      "files": 202
+    }
+  },
+  "prior_windows": 49831727,
+  "candidates": {
+    "E": {
+      "suffix_array": 256,
+      "interval_schedule": 4000,
+      "dijkstra": 4000,
+      "inversions": 4000,
+      "lis": 4000,
+      "matrix_chain": 4000,
+      "matching": 4000,
+      "flow": 4000,
+      "mst": 4000,
+      "karatsuba": 4000
+    },
+    "F": {
+      "redundant_rates": 4000,
+      "arm_jacobian": 4000,
+      "kalman_position": 4000,
+      "minimum_jerk": 4000,
+      "finite_horizon_lqr": 4000,
+      "sampled_poles": 256,
+      "impedance_tuning": 4000,
+      "two_axis_inertia": 4000,
+      "spring_contact": 4000,
+      "virtual_work": 4000,
+      "wheel_twist": 4000,
+      "correlated_fusion": 4000
+    },
+    "G": {
+      "dihedral_orbits": 256,
+      "quadratic_field_trace": 4000,
+      "weak_dirichlet_point_sources": 4000,
+      "gaussian_precision": 4000,
+      "graded_monomial_quotient": 4000,
+      "fourier_derivative_energy": 4000,
+      "spectral_tree_sum": 4000,
+      "smith_invariants": 4000,
+      "optional_stopping": 4000,
+      "mobius_geodesic": 4000
+    },
+    "I": {
+      "transitivity": 1474,
+      "witnesses": 4000
+    }
+  },
+  "stats": {
+    "E-dev": {
+      "methods": {
+        "suffix_array": 253
+      },
+      "records": 253,
+      "tokens": 68972,
+      "steps": 1514
+    },
+    "F-dev": {
+      "methods": {
+        "sampled_poles": 256
+      },
+      "records": 256,
+      "tokens": 50493,
+      "steps": 1024
+    },
+    "G-dev": {
+      "methods": {
+        "dihedral_orbits": 256
+      },
+      "records": 256,
+      "tokens": 55578,
+      "steps": 1024
+    },
+    "I-dev": {
+      "methods": {},
+      "records": 0,
+      "tokens": 0,
+      "steps": 0
+    },
+    "R-dev": {
+      "methods": {
+        "physics": 18,
+        "computing": 19,
+        "mathematics": 19,
+        "systems": 24,
+        "robotics": 17
+      },
+      "records": 97,
+      "tokens": 21475,
+      "steps": 0
+    },
+    "H-dev": {
+      "methods": {
+        "cpython": 1,
+        "osbooks-chemistry-bundle": 4,
+        "osbooks-introduction-sociology": 15,
+        "osbooks-psychology": 5,
+        "osbooks-writing-guide": 19
+      },
+      "records": 44,
+      "tokens": 11110,
+      "steps": 0
+    },
+    "E-train": {
+      "methods": {
+        "interval_schedule": 3830,
+        "dijkstra": 4000,
+        "inversions": 3196,
+        "matrix_chain": 4000,
+        "lis": 1855,
+        "matching": 4000,
+        "flow": 4000,
+        "mst": 3991,
+        "karatsuba": 4000
+      },
+      "records": 32872,
+      "tokens": 9352828,
+      "steps": 186488
+    },
+    "F-train": {
+      "methods": {
+        "redundant_rates": 3999,
+        "arm_jacobian": 3952,
+        "kalman_position": 4000,
+        "minimum_jerk": 4000,
+        "finite_horizon_lqr": 4000,
+        "impedance_tuning": 4000,
+        "two_axis_inertia": 4000,
+        "spring_contact": 4000,
+        "virtual_work": 4000,
+        "wheel_twist": 4000,
+        "correlated_fusion": 4000
+      },
+      "records": 43951,
+      "tokens": 9181957,
+      "steps": 175804
+    },
+    "G-train": {
+      "methods": {
+        "quadratic_field_trace": 3998,
+        "weak_dirichlet_point_sources": 4000,
+        "gaussian_precision": 4000,
+        "graded_monomial_quotient": 4000,
+        "fourier_derivative_energy": 4000,
+        "spectral_tree_sum": 4000,
+        "smith_invariants": 4000,
+        "optional_stopping": 3929,
+        "mobius_geodesic": 4000
+      },
+      "records": 35927,
+      "tokens": 8349284,
+      "steps": 159706
+    },
+    "I-train": {
+      "methods": {
+        "transitivity": 1474,
+        "witnesses": 4000
+      },
+      "records": 5474,
+      "tokens": 918423,
+      "steps": 21896
+    },
+    "R-train": {
+      "methods": {
+        "computing": 3591,
+        "physics": 3427,
+        "mathematics": 2255,
+        "systems": 897,
+        "robotics": 1052
+      },
+      "records": 11222,
+      "tokens": 2620985,
+      "steps": 0
+    },
+    "H-train": {
+      "methods": {
+        "cpython": 9,
+        "osbooks-chemistry-bundle": 70,
+        "osbooks-introduction-sociology": 273,
+        "osbooks-psychology": 310,
+        "osbooks-writing-guide": 208
+      },
+      "records": 870,
+      "tokens": 260977,
+      "steps": 0
+    }
+  },
+  "reject": {
+    "E-overlap": 3131,
+    "R-overlap": 2636,
+    "H-overlap": 9,
+    "F-overlap": 49,
+    "G-overlap": 73,
+    "R-author": 259,
+    "R-repeated": 31,
+    "R-duplicate": 1,
+    "H-repeated": 10,
+    "H-duplicate": 9
+  },
+  "pilot": {
+    "records": 5071,
+    "tokens": 1212617
+  },
+  "files": {
+    "G-dev.jsonl": "66942fce23fd417112da491015f33e6b332fea4ee70ef981316a1b52a0d32e9a",
+    "H-train.jsonl": "0dc971de95147ae92ac16766a8e7cc642a1b4c04a8f6f61b6c0d3f91bf27055d",
+    "R-train.bin": "df0393757f16caada25ffcc9500ba8fb758ea82e439f0e4f556fe50f332e141f",
+    "H-train.bin": "687c5320d03759c3161357063971f009e1561aae3019593ee9005d061ed29e9d",
+    "I-dev.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "R-train.jsonl": "80ec3fb029034325052794e98a6210b92f90a6d15585f5d996a8ca3ebf70b0e3",
+    "cpython-LICENSE.txt": "d4a223f033419313218c9b8444167e91e87a5bebdb43fb8490df441df5220a8b",
+    "E-dev.bin": "fecbee0272222c716cd68fbba836e10057cf1bf5e65312da2af6bcc0a370cad3",
+    "I-dev.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "F-train.bin": "c7af41911c77c1326f09be47d84c8309f7f05f73f554454f975dd3847d840157",
+    "E-train.jsonl": "f53099b7ff0a9cdf35d59cccb8bd216df8431d6797a276ab2f9fd1bb67db91b0",
+    "H-dev.jsonl": "51f5dc377c23e1a8362d663474ecafc8a6335e5c798a90bd1372ddf2969a1ab9",
+    "F-dev.jsonl": "be6015235fe5492d68398f550c046b81f23c875fba48e9de0d699f8aae32a52c",
+    "R-dev.bin": "da1c3963ec00deb8ba366f85344c4646c4401debb2659c3e429abf558ad67fee",
+    "pilot.jsonl": "ceb0d0c2ebaa1302d0593925aa211c82c016237d6898d48ee63729d77eddc65d",
+    "R-dev.jsonl": "46550fb162086c8b62bdffd44a07b9799d36d19552456824e35de1e436e73ac9",
+    "G-dev.bin": "084069b597451fe2cacfe897d9832fe999b6ee731a66e1104d778ad78cf8d62f",
+    "G-train.jsonl": "7410fa824d1ffc4e9e65198d787524b58197ccd24e0046de8484f0f624992538",
+    "F-dev.bin": "fa012cc7e0142314a38c1f648f1fc6cb5dc7663ff9834a1d1f459f419645cb9e",
+    "osbooks-writing-guide-LICENSE.txt": "38a27c0f017da132e9a04ec8be91ead41cf8a55d85018c2de50c2b831dcfac38",
+    "osbooks-chemistry-bundle-LICENSE.txt": "0ff174546cbe3dd1287da231f9796618ac2f6e6595b2d11f567b2c9790f64868",
+    "E-dev.jsonl": "b219607ceda91d86fb845fadf1363b8d24efd6116c7b2ef952d2638082f20a31",
+    "I-train.jsonl": "adbde8c688f9ed7382eaca32a9d7669ef0d26491c660e15d75fe943455c8f89f",
+    "F-train.jsonl": "c8417d38e94cf4a0e6972d023c1f222d0a5a3a8467aefe3a0f44927240c531e2",
+    "osbooks-psychology-LICENSE.txt": "0ff174546cbe3dd1287da231f9796618ac2f6e6595b2d11f567b2c9790f64868",
+    "I-train.bin": "38024bc8a3b17739ced1960a3357e044ad50fe73131b181fbe7fd8d40b343636",
+    "E-train.bin": "bedc4a55e637562ce0a03062681b006c61e56b89cee55ebea281a50ef3419f51",
+    "G-train.bin": "c95219a1fd91ec7ac44483372ddf01d71b7f5f9d4666874cba0eea5a5caa6b94",
+    "H-dev.bin": "6208c123539aa57b84754d60d3dc64011b10193e412cb94aa18f9f3f971448de",
+    "osbooks-introduction-sociology-LICENSE.txt": "0ff174546cbe3dd1287da231f9796618ac2f6e6595b2d11f567b2c9790f64868"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "certificate": {
+    "axioms": [
+      "classical.choice",
+      "io_core",
+      "monad_io_environment_impl",
+      "monad_io_file_system_impl",
+      "monad_io_impl",
+      "monad_io_net_system_impl",
+      "monad_io_process_impl",
+      "monad_io_random_impl",
+      "monad_io_terminal_impl",
+      "propext",
+      "quot.sound"
+    ],
+    "driver_sha256": "59829c7ca7fad020b13911866d47732083a692297b84759e25f9290f43e49f99",
+    "excluded_axioms": [
+      "io_core",
+      "monad_io_environment_impl",
+      "monad_io_file_system_impl",
+      "monad_io_impl",
+      "monad_io_net_system_impl",
+      "monad_io_process_impl",
+      "monad_io_random_impl",
+      "monad_io_terminal_impl"
+    ],
+    "excluded_definitions": 119,
+    "export_sha256": "febc4675d1eacbabb84e05a5dd7e5855212b5b3f5097ff843d85ae97263d3937",
+    "exported_definitions": 166570,
+    "imports": 1589,
+    "inputs": {
+      "edge.xz": [
+        "https://oleanstorage.azureedge.net/mathlib/a24b49651609f10c8f7da60bf328c540d85d9252.tar.xz",
+        "e9ef7f4f43ea7558f208095a41701664051379bb91af23f38c9573fe2fe5f034"
+      ],
+      "lean.tgz": [
+        "https://github.com/leanprover-community/lean/releases/download/v3.33.0/lean-3.33.0-linux.tar.gz",
+        "81191529b68dc71e96c9f9a196d3ec75fe3e028c4fe35eb987fd85ebbe524a58"
+      ],
+      "mathlib.tgz": [
+        "https://codeload.github.com/leanprover-community/mathlib/tar.gz/a24b49651609f10c8f7da60bf328c540d85d9252",
+        "86aab3394528a9404529b1a3c24080241d29bcb11654fd090b1fdd57aa10ec3b"
+      ]
+    },
+    "positions": 74142,
+    "revision": "a24b49651609f10c8f7da60bf328c540d85d9252",
+    "trust": 0
+  },
+  "dtype": "<u2",
+  "eos": 50256,
+  "files": {
+    "LICENSE": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+    "NOTICE.txt": "d80d6188aafb05de2f89ce86c7b7b5670a17b014b2474818de876a1da1443ec2",
+    "dev.bin": "c3f32f0022bac5386fd25c99565a95f366cb447795579979312c16194dd99dba",
+    "dev.jsonl": "bf1d99556cb565fd50061fad968f5e320a9f1144635f6b45eefffb143608b273",
+    "train.bin": "c0905fb0a35657d5e1d5fa2abe91e246068b3466259eabd15710b779ff77be82",
+    "train.jsonl": "1fc658455b82c0c26b2e20e0feb1ddb6761a864d266a5c273a4a31f7ef64c37c"
+  },
+  "rejected": {
+    "near_copy": 473,
+    "no_unique_kernel_anchor": 727,
+    "prior_exclusion": 312,
+    "short_or_long": 36357,
+    "syntax_or_exclusion": 1591,
+    "unattributed_files": 38
+  },
+  "stats": {
+    "dev": {
+      "calc": 0,
+      "modules": 4,
+      "records": 30,
+      "tokens": 4963,
+      "topics": {
+        "combinatorics": 4963
+      }
+    },
+    "train": {
+      "calc": 675,
+      "modules": 1143,
+      "records": 14219,
+      "tokens": 2942886,
+      "topics": {
+        "algebra": 218231,
+        "algebraic_geometry": 10666,
+        "algebraic_topology": 5114,
+        "analysis": 325441,
+        "category_theory": 78973,
+        "combinatorics": 12584,
+        "computability": 47135,
+        "data": 613503,
+        "dynamics": 15589,
+        "field_theory": 64643,
+        "geometry": 69380,
+        "group_theory": 108231,
+        "linear_algebra": 163904,
+        "logic": 12810,
+        "measure_theory": 323027,
+        "model_theory": 525,
+        "number_theory": 89355,
+        "order": 127377,
+        "probability_theory": 3677,
+        "representation_theory": 298,
+        "ring_theory": 261070,
+        "set_theory": 72283,
+        "topology": 319070
+      }
+    }
+  },
+  "tokenizer": "gpt2"
+}

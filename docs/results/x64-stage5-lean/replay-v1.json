@@ -1,0 +1,398 @@
+[
+  {
+    "index": 1,
+    "name": "ennreal.tendsto.div",
+    "file": "topology/instances/ennreal.lean",
+    "line": 375,
+    "last": 378,
+    "sha256": "41127817e4293a2385de2fcbd213065b48b10b29362d03449cb3830f1bed1e6c",
+    "passed": true,
+    "output": "propext\nquot.sound\nclassical.choice\n"
+  },
+  {
+    "index": 2,
+    "name": "list.argmax_cons",
+    "file": "data/list/min_max.lean",
+    "line": 119,
+    "last": 139,
+    "sha256": "056240e340f4eb2a48841369711bff2a921b946eec9ccffa7d1461a74dd6349b",
+    "passed": true,
+    "output": "propext\n"
+  },
+  {
+    "index": 3,
+    "name": "submodule.mem_span_insert'",
+    "file": "linear_algebra/basic.lean",
+    "line": 1216,
+    "last": 1221,
+    "sha256": "538b9e71ed388b58e3adfa6cd113abbbf35adfe8066c337ecbcbe4876c2458c4",
+    "passed": true,
+    "output": "propext\nquot.sound\nclassical.choice\n"
+  },
+  {
+    "index": 4,
+    "name": "cauchy_seq_finset_of_norm_bounded",
+    "file": "analysis/normed_space/basic.lean",
+    "line": 1970,
+    "last": 1978,
+    "sha256": "083169144055ae3b1680d4b4997a15a86ce7e70f5fcf1508a6e38f086e11e7f7",
+    "passed": true,
+    "output": "quot.sound\npropext\nclassical.choice\n"
+  },
+  {
+    "index": 5,
+    "name": "matrix.is_unit_nonsing_inv_det_iff",
+    "file": "linear_algebra/matrix/nonsingular_inverse.lean",
+    "line": 387,
+    "last": 398,
+    "sha256": "3eb275869acb89bb0f78077a568cb3381a095a92421f27e168d07c615bc26dc5",
+    "passed": true,
+    "output": "quot.sound\npropext\nclassical.choice\n"
+  },
+  {
+    "index": 6,
+    "name": "measure_theory.measure.ae_le_iff_absolutely_continuous",
+    "file": "measure_theory/measure/measure_space.lean",
+    "line": 1278,
+    "last": 1280,
+    "sha256": "c8bbe8fb009012c8dc9d85a42bfd8f2ef9c5289fefb13e664390de6bb5131df9",
+    "passed": true,
+    "output": "quot.sound\npropext\nclassical.choice\n"
+  },
+  {
+    "index": 7,
+    "name": "nat.of_digits_lt_base_pow_length",
+    "file": "data/nat/digits.lean",
+    "line": 373,
+    "last": 378,
+    "sha256": "b91ccb66960b6b6e4b39972ef8468234c94c111bbfc5a1235c817308aca9148d",
+    "passed": true,
+    "output": "propext\nquot.sound\nclassical.choice\n"
+  },
+  {
+    "index": 8,
+    "name": "linear_independent.extend_subset",
+    "file": "linear_algebra/linear_independent.lean",
+    "line": 1189,
+    "last": 1191,
+    "sha256": "abfdf8f49c60202cd3086f8c8ff9a537c8ce91c42e8b906c960fd8e4ce4b582c",
+    "passed": true,
+    "output": "propext\nquot.sound\nclassical.choice\n"
+  },
+  {
+    "index": 9,
+    "name": "pgame.lt_iff_le_not_le",
+    "file": "set_theory/surreal/basic.lean",
+    "line": 93,
+    "last": 95,
+    "sha256": "0058a0e6ef0981b48d79ec97f83f520e694780eb13242818bc99264e607e922d",
+    "passed": true,
+    "output": "propext\nclassical.choice\nquot.sound\n"
+  },
+  {
+    "index": 10,
+    "name": "tangent_map_comp_at",
+    "file": "geometry/manifold/mfderiv.lean",
+    "line": 831,
+    "last": 838,
+    "sha256": "033141e5a20a56a013aba4f4cc8b90ee3ebf21e3312d68b04585dfd42efa9509",
+    "passed": true,
+    "output": "quot.sound\npropext\nclassical.choice\n"
+  },
+  {
+    "index": 11,
+    "name": "convex_on_iff_slope_mono_adjacent",
+    "file": "analysis/convex/slope.lean",
+    "line": 101,
+    "last": 105,
+    "sha256": "d74031ac977e4b630418dab36120e0a3c2a71b9aec9ae901fd11a5be969f3b96",
+    "passed": true,
+    "output": "propext\nquot.sound\nclassical.choice\n"
+  },
+  {
+    "index": 12,
+    "name": "list.perm.length_eq",
+    "file": "data/list/perm.lean",
+    "line": 113,
+    "last": 118,
+    "sha256": "8c8143e265a5268f5f8fb475f3ed7f72da289406787962a6bc962aed914afd21",
+    "passed": true,
+    "output": "propext\n"
+  },
+  {
+    "index": 13,
+    "name": "asymptotics.is_O_with.join'",
+    "file": "analysis/asymptotics/asymptotics.lean",
+    "line": 394,
+    "last": 397,
+    "sha256": "6677e9dcab452232171de10032130aad1f6e90d4910a46596c7afbbf82f4db26",
+    "passed": true,
+    "output": "propext\nquot.sound\nclassical.choice\n"
+  },
+  {
+    "index": 14,
+    "name": "norm_eq_infi_iff_inner_eq_zero",
+    "file": "analysis/inner_product_space/projection.lean",
+    "line": 327,
+    "last": 351,
+    "sha256": "af20bac9419b282fe679527017f4f6ccfed8a00db6a9d5073244184a043ed2ab",
+    "passed": true,
+    "output": "propext\nquot.sound\nclassical.choice\n"
+  },
+  {
+    "index": 15,
+    "name": "list.perm.erase",
+    "file": "data/list/perm.lean",
+    "line": 600,
+    "last": 607,
+    "sha256": "9a0f0b7da5d50f7dee4ed92ed5436db92bc77752144bee66960bd9a04a45eca9",
+    "passed": true,
+    "output": "propext\n"
+  },
+  {
+    "index": 16,
+    "name": "nat.prime_def_min_fac",
+    "file": "data/nat/prime.lean",
+    "line": 250,
+    "last": 254,
+    "sha256": "2d4aedb08617e183d70745dcdd5568c67a20a0ee538fb26c4866647d7d249ff3",
+    "passed": true,
+    "output": "propext\nquot.sound\nclassical.choice\n"
+  },
+  {
+    "index": 17,
+    "name": "pi_generate_from_eq_fintype",
+    "file": "topology/constructions.lean",
+    "line": 815,
+    "last": 833,
+    "sha256": "788ee7fd739a5810647af5cf45e66ee559776ddb962345b03f98aac0d8197a51",
+    "passed": true,
+    "output": "propext\nquot.sound\nclassical.choice\n"
+  },
+  {
+    "index": 18,
+    "name": "filter.tendsto.rpow_const",
+    "file": "analysis/special_functions/pow.lean",
+    "line": 822,
+    "last": 826,
+    "sha256": "0f4b48ac345cf0c88588f3c2c297c84bca786392ba00dfa48edbdf9e2928e4d0",
+    "passed": true,
+    "output": "quot.sound\npropext\nclassical.choice\n"
+  },
+  {
+    "index": 19,
+    "name": "measure_theory.integral_nonpos_of_ae",
+    "file": "measure_theory/integral/bochner.lean",
+    "line": 1031,
+    "last": 1036,
+    "sha256": "fb49891ca771d02ffe5b02529cdd2cb89fb7d17b907d90e52456c32baa31e04a",
+    "passed": true,
+    "output": "propext\nquot.sound\nclassical.choice\n"
+  },
+  {
+    "index": 20,
+    "name": "fin.pred_above_below",
+    "file": "data/fin.lean",
+    "line": 1330,
+    "last": 1335,
+    "sha256": "9628b92ddc1c3ab9cf2219e1c4cc5523a4caec13c47786cc6cd5c6f2f3a8fcf6",
+    "passed": true,
+    "output": "propext\n"
+  },
+  {
+    "index": 21,
+    "name": "list.is_prefix.filter",
+    "file": "data/list/basic.lean",
+    "line": 3848,
+    "last": 3854,
+    "sha256": "bd1c8d10acd78c69c32fa0abf4db415febb62cec8f8c950925984e08fbbfcdb1",
+    "passed": true,
+    "output": "propext\n"
+  },
+  {
+    "index": 22,
+    "name": "contract_left_assoc_coevaluation",
+    "file": "linear_algebra/coevaluation.lean",
+    "line": 59,
+    "last": 77,
+    "sha256": "f62c4881b10933c7e6e16696fea35922f0895fa57d99c01d91e891879583f201",
+    "passed": true,
+    "output": "classical.choice\nquot.sound\npropext\n"
+  },
+  {
+    "index": 23,
+    "name": "multilinear_map.bound_of_shell",
+    "file": "analysis/normed_space/multilinear.lean",
+    "line": 103,
+    "last": 113,
+    "sha256": "cb7eeea5289d390dabbe49da20dd9c8d4b010bc25acc30f585175d8ef7802acd",
+    "passed": true,
+    "output": "propext\nquot.sound\nclassical.choice\n"
+  },
+  {
+    "index": 24,
+    "name": "is_atom.Iic",
+    "file": "order/atoms.lean",
+    "line": 64,
+    "last": 65,
+    "sha256": "0862ff8d2abfbe62e05f42f8b2a8c5b9a296b1caa367a54435bf4e7573c070ed",
+    "passed": true,
+    "output": "no axioms\n"
+  },
+  {
+    "index": 25,
+    "name": "is_open_prod_iff",
+    "file": "topology/constructions.lean",
+    "line": 281,
+    "last": 288,
+    "sha256": "687f86e14e0ed6cf311ae5296e7f14da4d5b954d73e180be4215cba817031d02",
+    "passed": true,
+    "output": "propext\nquot.sound\nclassical.choice\n"
+  },
+  {
+    "index": 26,
+    "name": "nat_ceil_lt_add_one",
+    "file": "algebra/floor.lean",
+    "line": 391,
+    "last": 394,
+    "sha256": "911aa642ad47a4d7e03da5880fa30b8629746482a91080063485cf4a719479bb",
+    "passed": true,
+    "output": "propext\nclassical.choice\nquot.sound\n"
+  },
+  {
+    "index": 27,
+    "name": "Class.to_Set_of_Set",
+    "file": "set_theory/zfc.lean",
+    "line": 715,
+    "last": 716,
+    "sha256": "67b3edab333985e17844b9ae11dfb5088921680d8969bf18e4be94e242db9215",
+    "passed": true,
+    "output": "propext\nquot.sound\n"
+  },
+  {
+    "index": 28,
+    "name": "formal_multilinear_series.radius_eq_top_iff_summable_norm",
+    "file": "analysis/analytic/basic.lean",
+    "line": 240,
+    "last": 253,
+    "sha256": "a65bb5b2fc75a73dcb3d4e19393b6bb72c46f1e3edd783b0dff674fb0d3201c2",
+    "passed": true,
+    "output": "propext\nquot.sound\nclassical.choice\n"
+  },
+  {
+    "index": 29,
+    "name": "hahn_series.summable_family.hsum_smul",
+    "file": "ring_theory/hahn_series.lean",
+    "line": 1279,
+    "last": 1308,
+    "sha256": "7ea5f28bd125596eae21fedcb1186ada8866b64c77351afc3da04d56eb82603a",
+    "passed": true,
+    "output": "classical.choice\nquot.sound\npropext\n"
+  },
+  {
+    "index": 30,
+    "name": "measure_theory.outer_measure.exists_measurable_superset_forall_eq_trim",
+    "file": "measure_theory/measure/outer_measure.lean",
+    "line": 1287,
+    "last": 1296,
+    "sha256": "1df7b7896e8f3be746fbe1ac4cf1d4fa7676bae7304ff18c155b770a6e43855a",
+    "passed": true,
+    "output": "propext\nquot.sound\nclassical.choice\n"
+  },
+  {
+    "index": 31,
+    "name": "affine_independent.affine_span_eq_of_le_of_card_eq_finrank_add_one",
+    "file": "linear_algebra/affine_space/finite_dimensional.lean",
+    "line": 142,
+    "last": 150,
+    "sha256": "edaed6a914763d253fd1e0cea205e2a364d8e6e4ac49b7a88c1d8315cf4eda85",
+    "passed": true,
+    "output": "propext\nquot.sound\nclassical.choice\n"
+  },
+  {
+    "index": 32,
+    "name": "principal_seg.irrefl",
+    "file": "set_theory/ordinal.lean",
+    "line": 240,
+    "last": 246,
+    "sha256": "ed926414ae0b48f84d9beacf529c8e1bf559682115a192c6b4e55c0ecbc9e7d2",
+    "passed": true,
+    "output": "quot.sound\n"
+  },
+  {
+    "index": 33,
+    "name": "mv_polynomial.pderiv_X",
+    "file": "data/mv_polynomial/pderiv.lean",
+    "line": 96,
+    "last": 111,
+    "sha256": "3d36c52859e84391b45ca57e6e0febcb9852b564768723c1b4883937cbe7cbc2",
+    "passed": true,
+    "output": "propext\nquot.sound\nclassical.choice\n"
+  },
+  {
+    "index": 34,
+    "name": "pow_lt_pow_iff_of_lt_one",
+    "file": "algebra/group_power/lemmas.lean",
+    "line": 482,
+    "last": 487,
+    "sha256": "38656a87b7c6a9668d7b0a9f42270a9016c691578c2776826207ceb72e82ad78",
+    "passed": true,
+    "output": "propext\nclassical.choice\nquot.sound\n"
+  },
+  {
+    "index": 35,
+    "name": "zorn.zorn_superset",
+    "file": "order/zorn.lean",
+    "line": 378,
+    "last": 381,
+    "sha256": "71089ed800227f02131454c4ab95c38ce6d752b0eebc3af33aa113f596959a27",
+    "passed": true,
+    "output": "classical.choice\nquot.sound\npropext\n"
+  },
+  {
+    "index": 36,
+    "name": "ennreal.infi_mul_of_ne",
+    "file": "data/real/ennreal.lean",
+    "line": 1638,
+    "last": 1643,
+    "sha256": "4885a86385df1c39a31fa10a02027e9e5592141456df9b08b6a89e35b11ee832",
+    "passed": true,
+    "output": "propext\nquot.sound\nclassical.choice\n"
+  },
+  {
+    "index": 37,
+    "name": "measure_theory.measure.haar.index_pos",
+    "file": "measure_theory/measure/haar.lean",
+    "line": 161,
+    "last": 169,
+    "sha256": "c8e36e32b8dfa0aa6aa1b5881ce53677eb44d59ccff1790d18601ea6a664ab31",
+    "passed": true,
+    "output": "quot.sound\npropext\nclassical.choice\n"
+  },
+  {
+    "index": 38,
+    "name": "measure_theory.outer_measure.trim_eq_infi",
+    "file": "measure_theory/measure/outer_measure.lean",
+    "line": 1229,
+    "last": 1231,
+    "sha256": "102189d1df4bd3f5117914783e172686f94233e16f54bec9ef50676b0759991a",
+    "passed": true,
+    "output": "propext\nquot.sound\nclassical.choice\n"
+  },
+  {
+    "index": 39,
+    "name": "lie_module.is_trivial_iff_max_triv_eq_top",
+    "file": "algebra/lie/abelian.lean",
+    "line": 122,
+    "last": 130,
+    "sha256": "ed41745a1ef169aab4e9e6c0fa85ae70f6e169c8598217f010fff413859b8516",
+    "passed": true,
+    "output": "propext\nquot.sound\n"
+  },
+  {
+    "index": 40,
+    "name": "measure_theory.vector_measure.map_smul",
+    "passed": false,
+    "output": "line mismatch measure_theory.vector_measure.map_smul 644"
+  }
+]

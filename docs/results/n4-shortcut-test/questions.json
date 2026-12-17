@@ -1,0 +1,2002 @@
+[
+  {
+    "group": 0,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 0,
+    "n": 95,
+    "d": 2,
+    "q": "Omar has 2 more tokens than Ada. Ada has 95 tokens. How many tokens does Omar have?",
+    "plus": 1
+  },
+  {
+    "group": 0,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 0,
+    "n": 95,
+    "d": 2,
+    "q": "Omar, compared with Ada, has 2 more tokens. Ada has 95 tokens. How many tokens does Omar have?",
+    "plus": 1
+  },
+  {
+    "group": 0,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 0,
+    "n": 95,
+    "d": 2,
+    "q": "Ada has 2 more tokens than Omar. Ada has 95 tokens. How many tokens does Omar have?",
+    "plus": 0
+  },
+  {
+    "group": 0,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 0,
+    "n": 95,
+    "d": 2,
+    "q": "Ada, compared with Omar, has 2 more tokens. Ada has 95 tokens. How many tokens does Omar have?",
+    "plus": 0
+  },
+  {
+    "group": 1,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 1,
+    "n": 40,
+    "d": 8,
+    "q": "Kai has 40 tokens. Nia collected 8 more tokens than Kai. How many tokens does Nia have?",
+    "plus": 1
+  },
+  {
+    "group": 1,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 1,
+    "n": 40,
+    "d": 8,
+    "q": "Kai has 40 tokens. Nia, relative to Kai, collected 8 more tokens. How many tokens does Nia have?",
+    "plus": 1
+  },
+  {
+    "group": 1,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 1,
+    "n": 40,
+    "d": 8,
+    "q": "Kai has 40 tokens. Kai collected 8 more tokens than Nia. How many tokens does Nia have?",
+    "plus": 0
+  },
+  {
+    "group": 1,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 1,
+    "n": 40,
+    "d": 8,
+    "q": "Kai has 40 tokens. Kai, relative to Nia, collected 8 more tokens. How many tokens does Nia have?",
+    "plus": 0
+  },
+  {
+    "group": 2,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 2,
+    "n": 111,
+    "d": 7,
+    "q": "Kai finished with 7 more tokens than Nia. Nia has 111 tokens. How many tokens does Kai have?",
+    "plus": 1
+  },
+  {
+    "group": 2,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 2,
+    "n": 111,
+    "d": 7,
+    "q": "Kai, when measured against Nia, finished with 7 more tokens. Nia has 111 tokens. How many tokens does Kai have?",
+    "plus": 1
+  },
+  {
+    "group": 2,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 2,
+    "n": 111,
+    "d": 7,
+    "q": "Nia finished with 7 more tokens than Kai. Nia has 111 tokens. How many tokens does Kai have?",
+    "plus": 0
+  },
+  {
+    "group": 2,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 2,
+    "n": 111,
+    "d": 7,
+    "q": "Nia, when measured against Kai, finished with 7 more tokens. Nia has 111 tokens. How many tokens does Kai have?",
+    "plus": 0
+  },
+  {
+    "group": 3,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 3,
+    "n": 85,
+    "d": 18,
+    "q": "Maya has 85 tokens. Leo received 18 more tokens than Maya. How many tokens does Leo have?",
+    "plus": 1
+  },
+  {
+    "group": 3,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 3,
+    "n": 85,
+    "d": 18,
+    "q": "Maya has 85 tokens. Leo, in comparison with Maya, received 18 more tokens. How many tokens does Leo have?",
+    "plus": 1
+  },
+  {
+    "group": 3,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 3,
+    "n": 85,
+    "d": 18,
+    "q": "Maya has 85 tokens. Maya received 18 more tokens than Leo. How many tokens does Leo have?",
+    "plus": 0
+  },
+  {
+    "group": 3,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 3,
+    "n": 85,
+    "d": 18,
+    "q": "Maya has 85 tokens. Maya, in comparison with Leo, received 18 more tokens. How many tokens does Leo have?",
+    "plus": 0
+  },
+  {
+    "group": 4,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 4,
+    "n": 42,
+    "d": 17,
+    "q": "Ada counted 17 more tokens than Leo. Leo has 42 tokens. How many tokens does Ada have?",
+    "plus": 1
+  },
+  {
+    "group": 4,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 4,
+    "n": 42,
+    "d": 17,
+    "q": "Ada, when compared to Leo, counted 17 more tokens. Leo has 42 tokens. How many tokens does Ada have?",
+    "plus": 1
+  },
+  {
+    "group": 4,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 4,
+    "n": 42,
+    "d": 17,
+    "q": "Leo counted 17 more tokens than Ada. Leo has 42 tokens. How many tokens does Ada have?",
+    "plus": 0
+  },
+  {
+    "group": 4,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 4,
+    "n": 42,
+    "d": 17,
+    "q": "Leo, when compared to Ada, counted 17 more tokens. Leo has 42 tokens. How many tokens does Ada have?",
+    "plus": 0
+  },
+  {
+    "group": 5,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 0,
+    "n": 85,
+    "d": 19,
+    "q": "Omar has 85 tokens. Leo has 19 fewer tokens than Omar. How many tokens does Leo have?",
+    "plus": 0
+  },
+  {
+    "group": 5,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 0,
+    "n": 85,
+    "d": 19,
+    "q": "Omar has 85 tokens. Leo, compared with Omar, has 19 fewer tokens. How many tokens does Leo have?",
+    "plus": 0
+  },
+  {
+    "group": 5,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 0,
+    "n": 85,
+    "d": 19,
+    "q": "Omar has 85 tokens. Omar has 19 fewer tokens than Leo. How many tokens does Leo have?",
+    "plus": 1
+  },
+  {
+    "group": 5,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 0,
+    "n": 85,
+    "d": 19,
+    "q": "Omar has 85 tokens. Omar, compared with Leo, has 19 fewer tokens. How many tokens does Leo have?",
+    "plus": 1
+  },
+  {
+    "group": 6,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 1,
+    "n": 93,
+    "d": 7,
+    "q": "Leo collected 7 fewer tokens than Ada. Ada has 93 tokens. How many tokens does Leo have?",
+    "plus": 0
+  },
+  {
+    "group": 6,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 1,
+    "n": 93,
+    "d": 7,
+    "q": "Leo, relative to Ada, collected 7 fewer tokens. Ada has 93 tokens. How many tokens does Leo have?",
+    "plus": 0
+  },
+  {
+    "group": 6,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 1,
+    "n": 93,
+    "d": 7,
+    "q": "Ada collected 7 fewer tokens than Leo. Ada has 93 tokens. How many tokens does Leo have?",
+    "plus": 1
+  },
+  {
+    "group": 6,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 1,
+    "n": 93,
+    "d": 7,
+    "q": "Ada, relative to Leo, collected 7 fewer tokens. Ada has 93 tokens. How many tokens does Leo have?",
+    "plus": 1
+  },
+  {
+    "group": 7,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 2,
+    "n": 99,
+    "d": 19,
+    "q": "Omar has 99 tokens. Nia finished with 19 fewer tokens than Omar. How many tokens does Nia have?",
+    "plus": 0
+  },
+  {
+    "group": 7,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 2,
+    "n": 99,
+    "d": 19,
+    "q": "Omar has 99 tokens. Nia, when measured against Omar, finished with 19 fewer tokens. How many tokens does Nia have?",
+    "plus": 0
+  },
+  {
+    "group": 7,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 2,
+    "n": 99,
+    "d": 19,
+    "q": "Omar has 99 tokens. Omar finished with 19 fewer tokens than Nia. How many tokens does Nia have?",
+    "plus": 1
+  },
+  {
+    "group": 7,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 2,
+    "n": 99,
+    "d": 19,
+    "q": "Omar has 99 tokens. Omar, when measured against Nia, finished with 19 fewer tokens. How many tokens does Nia have?",
+    "plus": 1
+  },
+  {
+    "group": 8,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 3,
+    "n": 104,
+    "d": 14,
+    "q": "Maya received 14 fewer tokens than Omar. Omar has 104 tokens. How many tokens does Maya have?",
+    "plus": 0
+  },
+  {
+    "group": 8,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 3,
+    "n": 104,
+    "d": 14,
+    "q": "Maya, in comparison with Omar, received 14 fewer tokens. Omar has 104 tokens. How many tokens does Maya have?",
+    "plus": 0
+  },
+  {
+    "group": 8,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 3,
+    "n": 104,
+    "d": 14,
+    "q": "Omar received 14 fewer tokens than Maya. Omar has 104 tokens. How many tokens does Maya have?",
+    "plus": 1
+  },
+  {
+    "group": 8,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 3,
+    "n": 104,
+    "d": 14,
+    "q": "Omar, in comparison with Maya, received 14 fewer tokens. Omar has 104 tokens. How many tokens does Maya have?",
+    "plus": 1
+  },
+  {
+    "group": 9,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 4,
+    "n": 35,
+    "d": 8,
+    "q": "Leo has 35 tokens. Ada counted 8 fewer tokens than Leo. How many tokens does Ada have?",
+    "plus": 0
+  },
+  {
+    "group": 9,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 4,
+    "n": 35,
+    "d": 8,
+    "q": "Leo has 35 tokens. Ada, when compared to Leo, counted 8 fewer tokens. How many tokens does Ada have?",
+    "plus": 0
+  },
+  {
+    "group": 9,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 4,
+    "n": 35,
+    "d": 8,
+    "q": "Leo has 35 tokens. Leo counted 8 fewer tokens than Ada. How many tokens does Ada have?",
+    "plus": 1
+  },
+  {
+    "group": 9,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 4,
+    "n": 35,
+    "d": 8,
+    "q": "Leo has 35 tokens. Leo, when compared to Ada, counted 8 fewer tokens. How many tokens does Ada have?",
+    "plus": 1
+  },
+  {
+    "group": 10,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 0,
+    "n": 85,
+    "d": 5,
+    "q": "Maya has 5 more tokens than Nia. Nia has 85 tokens. How many tokens does Maya have?",
+    "plus": 1
+  },
+  {
+    "group": 10,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 0,
+    "n": 85,
+    "d": 5,
+    "q": "Maya, compared with Nia, has 5 more tokens. Nia has 85 tokens. How many tokens does Maya have?",
+    "plus": 1
+  },
+  {
+    "group": 10,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 0,
+    "n": 85,
+    "d": 5,
+    "q": "Nia has 5 more tokens than Maya. Nia has 85 tokens. How many tokens does Maya have?",
+    "plus": 0
+  },
+  {
+    "group": 10,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 0,
+    "n": 85,
+    "d": 5,
+    "q": "Nia, compared with Maya, has 5 more tokens. Nia has 85 tokens. How many tokens does Maya have?",
+    "plus": 0
+  },
+  {
+    "group": 11,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 1,
+    "n": 96,
+    "d": 19,
+    "q": "Kai has 96 tokens. Omar collected 19 more tokens than Kai. How many tokens does Omar have?",
+    "plus": 1
+  },
+  {
+    "group": 11,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 1,
+    "n": 96,
+    "d": 19,
+    "q": "Kai has 96 tokens. Omar, relative to Kai, collected 19 more tokens. How many tokens does Omar have?",
+    "plus": 1
+  },
+  {
+    "group": 11,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 1,
+    "n": 96,
+    "d": 19,
+    "q": "Kai has 96 tokens. Kai collected 19 more tokens than Omar. How many tokens does Omar have?",
+    "plus": 0
+  },
+  {
+    "group": 11,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 1,
+    "n": 96,
+    "d": 19,
+    "q": "Kai has 96 tokens. Kai, relative to Omar, collected 19 more tokens. How many tokens does Omar have?",
+    "plus": 0
+  },
+  {
+    "group": 12,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 2,
+    "n": 65,
+    "d": 14,
+    "q": "Omar finished with 14 more tokens than Maya. Maya has 65 tokens. How many tokens does Omar have?",
+    "plus": 1
+  },
+  {
+    "group": 12,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 2,
+    "n": 65,
+    "d": 14,
+    "q": "Omar, when measured against Maya, finished with 14 more tokens. Maya has 65 tokens. How many tokens does Omar have?",
+    "plus": 1
+  },
+  {
+    "group": 12,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 2,
+    "n": 65,
+    "d": 14,
+    "q": "Maya finished with 14 more tokens than Omar. Maya has 65 tokens. How many tokens does Omar have?",
+    "plus": 0
+  },
+  {
+    "group": 12,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 2,
+    "n": 65,
+    "d": 14,
+    "q": "Maya, when measured against Omar, finished with 14 more tokens. Maya has 65 tokens. How many tokens does Omar have?",
+    "plus": 0
+  },
+  {
+    "group": 13,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 3,
+    "n": 74,
+    "d": 9,
+    "q": "Kai has 74 tokens. Leo received 9 more tokens than Kai. How many tokens does Leo have?",
+    "plus": 1
+  },
+  {
+    "group": 13,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 3,
+    "n": 74,
+    "d": 9,
+    "q": "Kai has 74 tokens. Leo, in comparison with Kai, received 9 more tokens. How many tokens does Leo have?",
+    "plus": 1
+  },
+  {
+    "group": 13,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 3,
+    "n": 74,
+    "d": 9,
+    "q": "Kai has 74 tokens. Kai received 9 more tokens than Leo. How many tokens does Leo have?",
+    "plus": 0
+  },
+  {
+    "group": 13,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 3,
+    "n": 74,
+    "d": 9,
+    "q": "Kai has 74 tokens. Kai, in comparison with Leo, received 9 more tokens. How many tokens does Leo have?",
+    "plus": 0
+  },
+  {
+    "group": 14,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 4,
+    "n": 113,
+    "d": 18,
+    "q": "Ada counted 18 more tokens than Kai. Kai has 113 tokens. How many tokens does Ada have?",
+    "plus": 1
+  },
+  {
+    "group": 14,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 4,
+    "n": 113,
+    "d": 18,
+    "q": "Ada, when compared to Kai, counted 18 more tokens. Kai has 113 tokens. How many tokens does Ada have?",
+    "plus": 1
+  },
+  {
+    "group": 14,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 4,
+    "n": 113,
+    "d": 18,
+    "q": "Kai counted 18 more tokens than Ada. Kai has 113 tokens. How many tokens does Ada have?",
+    "plus": 0
+  },
+  {
+    "group": 14,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 4,
+    "n": 113,
+    "d": 18,
+    "q": "Kai, when compared to Ada, counted 18 more tokens. Kai has 113 tokens. How many tokens does Ada have?",
+    "plus": 0
+  },
+  {
+    "group": 15,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 0,
+    "n": 105,
+    "d": 13,
+    "q": "Ada has 105 tokens. Nia has 13 fewer tokens than Ada. How many tokens does Nia have?",
+    "plus": 0
+  },
+  {
+    "group": 15,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 0,
+    "n": 105,
+    "d": 13,
+    "q": "Ada has 105 tokens. Nia, compared with Ada, has 13 fewer tokens. How many tokens does Nia have?",
+    "plus": 0
+  },
+  {
+    "group": 15,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 0,
+    "n": 105,
+    "d": 13,
+    "q": "Ada has 105 tokens. Ada has 13 fewer tokens than Nia. How many tokens does Nia have?",
+    "plus": 1
+  },
+  {
+    "group": 15,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 0,
+    "n": 105,
+    "d": 13,
+    "q": "Ada has 105 tokens. Ada, compared with Nia, has 13 fewer tokens. How many tokens does Nia have?",
+    "plus": 1
+  },
+  {
+    "group": 16,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 1,
+    "n": 36,
+    "d": 2,
+    "q": "Nia collected 2 fewer tokens than Kai. Kai has 36 tokens. How many tokens does Nia have?",
+    "plus": 0
+  },
+  {
+    "group": 16,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 1,
+    "n": 36,
+    "d": 2,
+    "q": "Nia, relative to Kai, collected 2 fewer tokens. Kai has 36 tokens. How many tokens does Nia have?",
+    "plus": 0
+  },
+  {
+    "group": 16,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 1,
+    "n": 36,
+    "d": 2,
+    "q": "Kai collected 2 fewer tokens than Nia. Kai has 36 tokens. How many tokens does Nia have?",
+    "plus": 1
+  },
+  {
+    "group": 16,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 1,
+    "n": 36,
+    "d": 2,
+    "q": "Kai, relative to Nia, collected 2 fewer tokens. Kai has 36 tokens. How many tokens does Nia have?",
+    "plus": 1
+  },
+  {
+    "group": 17,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 2,
+    "n": 138,
+    "d": 3,
+    "q": "Maya has 138 tokens. Kai finished with 3 fewer tokens than Maya. How many tokens does Kai have?",
+    "plus": 0
+  },
+  {
+    "group": 17,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 2,
+    "n": 138,
+    "d": 3,
+    "q": "Maya has 138 tokens. Kai, when measured against Maya, finished with 3 fewer tokens. How many tokens does Kai have?",
+    "plus": 0
+  },
+  {
+    "group": 17,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 2,
+    "n": 138,
+    "d": 3,
+    "q": "Maya has 138 tokens. Maya finished with 3 fewer tokens than Kai. How many tokens does Kai have?",
+    "plus": 1
+  },
+  {
+    "group": 17,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 2,
+    "n": 138,
+    "d": 3,
+    "q": "Maya has 138 tokens. Maya, when measured against Kai, finished with 3 fewer tokens. How many tokens does Kai have?",
+    "plus": 1
+  },
+  {
+    "group": 18,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 3,
+    "n": 102,
+    "d": 19,
+    "q": "Maya received 19 fewer tokens than Kai. Kai has 102 tokens. How many tokens does Maya have?",
+    "plus": 0
+  },
+  {
+    "group": 18,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 3,
+    "n": 102,
+    "d": 19,
+    "q": "Maya, in comparison with Kai, received 19 fewer tokens. Kai has 102 tokens. How many tokens does Maya have?",
+    "plus": 0
+  },
+  {
+    "group": 18,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 3,
+    "n": 102,
+    "d": 19,
+    "q": "Kai received 19 fewer tokens than Maya. Kai has 102 tokens. How many tokens does Maya have?",
+    "plus": 1
+  },
+  {
+    "group": 18,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 3,
+    "n": 102,
+    "d": 19,
+    "q": "Kai, in comparison with Maya, received 19 fewer tokens. Kai has 102 tokens. How many tokens does Maya have?",
+    "plus": 1
+  },
+  {
+    "group": 19,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 4,
+    "n": 59,
+    "d": 12,
+    "q": "Kai has 59 tokens. Maya counted 12 fewer tokens than Kai. How many tokens does Maya have?",
+    "plus": 0
+  },
+  {
+    "group": 19,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 4,
+    "n": 59,
+    "d": 12,
+    "q": "Kai has 59 tokens. Maya, when compared to Kai, counted 12 fewer tokens. How many tokens does Maya have?",
+    "plus": 0
+  },
+  {
+    "group": 19,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 4,
+    "n": 59,
+    "d": 12,
+    "q": "Kai has 59 tokens. Kai counted 12 fewer tokens than Maya. How many tokens does Maya have?",
+    "plus": 1
+  },
+  {
+    "group": 19,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 4,
+    "n": 59,
+    "d": 12,
+    "q": "Kai has 59 tokens. Kai, when compared to Maya, counted 12 fewer tokens. How many tokens does Maya have?",
+    "plus": 1
+  },
+  {
+    "group": 20,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 0,
+    "n": 119,
+    "d": 12,
+    "q": "Omar has 12 more tokens than Maya. Maya has 119 tokens. How many tokens does Omar have?",
+    "plus": 1
+  },
+  {
+    "group": 20,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 0,
+    "n": 119,
+    "d": 12,
+    "q": "Omar, compared with Maya, has 12 more tokens. Maya has 119 tokens. How many tokens does Omar have?",
+    "plus": 1
+  },
+  {
+    "group": 20,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 0,
+    "n": 119,
+    "d": 12,
+    "q": "Maya has 12 more tokens than Omar. Maya has 119 tokens. How many tokens does Omar have?",
+    "plus": 0
+  },
+  {
+    "group": 20,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 0,
+    "n": 119,
+    "d": 12,
+    "q": "Maya, compared with Omar, has 12 more tokens. Maya has 119 tokens. How many tokens does Omar have?",
+    "plus": 0
+  },
+  {
+    "group": 21,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 1,
+    "n": 60,
+    "d": 6,
+    "q": "Ada has 60 tokens. Kai collected 6 more tokens than Ada. How many tokens does Kai have?",
+    "plus": 1
+  },
+  {
+    "group": 21,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 1,
+    "n": 60,
+    "d": 6,
+    "q": "Ada has 60 tokens. Kai, relative to Ada, collected 6 more tokens. How many tokens does Kai have?",
+    "plus": 1
+  },
+  {
+    "group": 21,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 1,
+    "n": 60,
+    "d": 6,
+    "q": "Ada has 60 tokens. Ada collected 6 more tokens than Kai. How many tokens does Kai have?",
+    "plus": 0
+  },
+  {
+    "group": 21,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 1,
+    "n": 60,
+    "d": 6,
+    "q": "Ada has 60 tokens. Ada, relative to Kai, collected 6 more tokens. How many tokens does Kai have?",
+    "plus": 0
+  },
+  {
+    "group": 22,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 2,
+    "n": 37,
+    "d": 4,
+    "q": "Kai finished with 4 more tokens than Maya. Maya has 37 tokens. How many tokens does Kai have?",
+    "plus": 1
+  },
+  {
+    "group": 22,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 2,
+    "n": 37,
+    "d": 4,
+    "q": "Kai, when measured against Maya, finished with 4 more tokens. Maya has 37 tokens. How many tokens does Kai have?",
+    "plus": 1
+  },
+  {
+    "group": 22,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 2,
+    "n": 37,
+    "d": 4,
+    "q": "Maya finished with 4 more tokens than Kai. Maya has 37 tokens. How many tokens does Kai have?",
+    "plus": 0
+  },
+  {
+    "group": 22,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 2,
+    "n": 37,
+    "d": 4,
+    "q": "Maya, when measured against Kai, finished with 4 more tokens. Maya has 37 tokens. How many tokens does Kai have?",
+    "plus": 0
+  },
+  {
+    "group": 23,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 3,
+    "n": 73,
+    "d": 17,
+    "q": "Omar has 73 tokens. Ada received 17 more tokens than Omar. How many tokens does Ada have?",
+    "plus": 1
+  },
+  {
+    "group": 23,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 3,
+    "n": 73,
+    "d": 17,
+    "q": "Omar has 73 tokens. Ada, in comparison with Omar, received 17 more tokens. How many tokens does Ada have?",
+    "plus": 1
+  },
+  {
+    "group": 23,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 3,
+    "n": 73,
+    "d": 17,
+    "q": "Omar has 73 tokens. Omar received 17 more tokens than Ada. How many tokens does Ada have?",
+    "plus": 0
+  },
+  {
+    "group": 23,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 3,
+    "n": 73,
+    "d": 17,
+    "q": "Omar has 73 tokens. Omar, in comparison with Ada, received 17 more tokens. How many tokens does Ada have?",
+    "plus": 0
+  },
+  {
+    "group": 24,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 4,
+    "n": 86,
+    "d": 14,
+    "q": "Leo counted 14 more tokens than Kai. Kai has 86 tokens. How many tokens does Leo have?",
+    "plus": 1
+  },
+  {
+    "group": 24,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 4,
+    "n": 86,
+    "d": 14,
+    "q": "Leo, when compared to Kai, counted 14 more tokens. Kai has 86 tokens. How many tokens does Leo have?",
+    "plus": 1
+  },
+  {
+    "group": 24,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 4,
+    "n": 86,
+    "d": 14,
+    "q": "Kai counted 14 more tokens than Leo. Kai has 86 tokens. How many tokens does Leo have?",
+    "plus": 0
+  },
+  {
+    "group": 24,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 4,
+    "n": 86,
+    "d": 14,
+    "q": "Kai, when compared to Leo, counted 14 more tokens. Kai has 86 tokens. How many tokens does Leo have?",
+    "plus": 0
+  },
+  {
+    "group": 25,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 0,
+    "n": 59,
+    "d": 18,
+    "q": "Kai has 59 tokens. Maya has 18 fewer tokens than Kai. How many tokens does Maya have?",
+    "plus": 0
+  },
+  {
+    "group": 25,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 0,
+    "n": 59,
+    "d": 18,
+    "q": "Kai has 59 tokens. Maya, compared with Kai, has 18 fewer tokens. How many tokens does Maya have?",
+    "plus": 0
+  },
+  {
+    "group": 25,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 0,
+    "n": 59,
+    "d": 18,
+    "q": "Kai has 59 tokens. Kai has 18 fewer tokens than Maya. How many tokens does Maya have?",
+    "plus": 1
+  },
+  {
+    "group": 25,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 0,
+    "n": 59,
+    "d": 18,
+    "q": "Kai has 59 tokens. Kai, compared with Maya, has 18 fewer tokens. How many tokens does Maya have?",
+    "plus": 1
+  },
+  {
+    "group": 26,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 1,
+    "n": 126,
+    "d": 12,
+    "q": "Omar collected 12 fewer tokens than Leo. Leo has 126 tokens. How many tokens does Omar have?",
+    "plus": 0
+  },
+  {
+    "group": 26,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 1,
+    "n": 126,
+    "d": 12,
+    "q": "Omar, relative to Leo, collected 12 fewer tokens. Leo has 126 tokens. How many tokens does Omar have?",
+    "plus": 0
+  },
+  {
+    "group": 26,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 1,
+    "n": 126,
+    "d": 12,
+    "q": "Leo collected 12 fewer tokens than Omar. Leo has 126 tokens. How many tokens does Omar have?",
+    "plus": 1
+  },
+  {
+    "group": 26,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 1,
+    "n": 126,
+    "d": 12,
+    "q": "Leo, relative to Omar, collected 12 fewer tokens. Leo has 126 tokens. How many tokens does Omar have?",
+    "plus": 1
+  },
+  {
+    "group": 27,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 2,
+    "n": 126,
+    "d": 13,
+    "q": "Maya has 126 tokens. Nia finished with 13 fewer tokens than Maya. How many tokens does Nia have?",
+    "plus": 0
+  },
+  {
+    "group": 27,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 2,
+    "n": 126,
+    "d": 13,
+    "q": "Maya has 126 tokens. Nia, when measured against Maya, finished with 13 fewer tokens. How many tokens does Nia have?",
+    "plus": 0
+  },
+  {
+    "group": 27,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 2,
+    "n": 126,
+    "d": 13,
+    "q": "Maya has 126 tokens. Maya finished with 13 fewer tokens than Nia. How many tokens does Nia have?",
+    "plus": 1
+  },
+  {
+    "group": 27,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 2,
+    "n": 126,
+    "d": 13,
+    "q": "Maya has 126 tokens. Maya, when measured against Nia, finished with 13 fewer tokens. How many tokens does Nia have?",
+    "plus": 1
+  },
+  {
+    "group": 28,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 3,
+    "n": 58,
+    "d": 9,
+    "q": "Nia received 9 fewer tokens than Leo. Leo has 58 tokens. How many tokens does Nia have?",
+    "plus": 0
+  },
+  {
+    "group": 28,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 3,
+    "n": 58,
+    "d": 9,
+    "q": "Nia, in comparison with Leo, received 9 fewer tokens. Leo has 58 tokens. How many tokens does Nia have?",
+    "plus": 0
+  },
+  {
+    "group": 28,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 3,
+    "n": 58,
+    "d": 9,
+    "q": "Leo received 9 fewer tokens than Nia. Leo has 58 tokens. How many tokens does Nia have?",
+    "plus": 1
+  },
+  {
+    "group": 28,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 3,
+    "n": 58,
+    "d": 9,
+    "q": "Leo, in comparison with Nia, received 9 fewer tokens. Leo has 58 tokens. How many tokens does Nia have?",
+    "plus": 1
+  },
+  {
+    "group": 29,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 4,
+    "n": 93,
+    "d": 7,
+    "q": "Kai has 93 tokens. Leo counted 7 fewer tokens than Kai. How many tokens does Leo have?",
+    "plus": 0
+  },
+  {
+    "group": 29,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 4,
+    "n": 93,
+    "d": 7,
+    "q": "Kai has 93 tokens. Leo, when compared to Kai, counted 7 fewer tokens. How many tokens does Leo have?",
+    "plus": 0
+  },
+  {
+    "group": 29,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 4,
+    "n": 93,
+    "d": 7,
+    "q": "Kai has 93 tokens. Kai counted 7 fewer tokens than Leo. How many tokens does Leo have?",
+    "plus": 1
+  },
+  {
+    "group": 29,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 4,
+    "n": 93,
+    "d": 7,
+    "q": "Kai has 93 tokens. Kai, when compared to Leo, counted 7 fewer tokens. How many tokens does Leo have?",
+    "plus": 1
+  },
+  {
+    "group": 30,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 0,
+    "n": 90,
+    "d": 2,
+    "q": "Leo has 2 more tokens than Ada. Ada has 90 tokens. How many tokens does Leo have?",
+    "plus": 1
+  },
+  {
+    "group": 30,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 0,
+    "n": 90,
+    "d": 2,
+    "q": "Leo, compared with Ada, has 2 more tokens. Ada has 90 tokens. How many tokens does Leo have?",
+    "plus": 1
+  },
+  {
+    "group": 30,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 0,
+    "n": 90,
+    "d": 2,
+    "q": "Ada has 2 more tokens than Leo. Ada has 90 tokens. How many tokens does Leo have?",
+    "plus": 0
+  },
+  {
+    "group": 30,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 0,
+    "n": 90,
+    "d": 2,
+    "q": "Ada, compared with Leo, has 2 more tokens. Ada has 90 tokens. How many tokens does Leo have?",
+    "plus": 0
+  },
+  {
+    "group": 31,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 1,
+    "n": 29,
+    "d": 12,
+    "q": "Leo has 29 tokens. Ada collected 12 more tokens than Leo. How many tokens does Ada have?",
+    "plus": 1
+  },
+  {
+    "group": 31,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 1,
+    "n": 29,
+    "d": 12,
+    "q": "Leo has 29 tokens. Ada, relative to Leo, collected 12 more tokens. How many tokens does Ada have?",
+    "plus": 1
+  },
+  {
+    "group": 31,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 1,
+    "n": 29,
+    "d": 12,
+    "q": "Leo has 29 tokens. Leo collected 12 more tokens than Ada. How many tokens does Ada have?",
+    "plus": 0
+  },
+  {
+    "group": 31,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 1,
+    "n": 29,
+    "d": 12,
+    "q": "Leo has 29 tokens. Leo, relative to Ada, collected 12 more tokens. How many tokens does Ada have?",
+    "plus": 0
+  },
+  {
+    "group": 32,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 2,
+    "n": 33,
+    "d": 2,
+    "q": "Omar finished with 2 more tokens than Leo. Leo has 33 tokens. How many tokens does Omar have?",
+    "plus": 1
+  },
+  {
+    "group": 32,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 2,
+    "n": 33,
+    "d": 2,
+    "q": "Omar, when measured against Leo, finished with 2 more tokens. Leo has 33 tokens. How many tokens does Omar have?",
+    "plus": 1
+  },
+  {
+    "group": 32,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 2,
+    "n": 33,
+    "d": 2,
+    "q": "Leo finished with 2 more tokens than Omar. Leo has 33 tokens. How many tokens does Omar have?",
+    "plus": 0
+  },
+  {
+    "group": 32,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 2,
+    "n": 33,
+    "d": 2,
+    "q": "Leo, when measured against Omar, finished with 2 more tokens. Leo has 33 tokens. How many tokens does Omar have?",
+    "plus": 0
+  },
+  {
+    "group": 33,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 3,
+    "n": 80,
+    "d": 16,
+    "q": "Omar has 80 tokens. Nia received 16 more tokens than Omar. How many tokens does Nia have?",
+    "plus": 1
+  },
+  {
+    "group": 33,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 3,
+    "n": 80,
+    "d": 16,
+    "q": "Omar has 80 tokens. Nia, in comparison with Omar, received 16 more tokens. How many tokens does Nia have?",
+    "plus": 1
+  },
+  {
+    "group": 33,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 3,
+    "n": 80,
+    "d": 16,
+    "q": "Omar has 80 tokens. Omar received 16 more tokens than Nia. How many tokens does Nia have?",
+    "plus": 0
+  },
+  {
+    "group": 33,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 3,
+    "n": 80,
+    "d": 16,
+    "q": "Omar has 80 tokens. Omar, in comparison with Nia, received 16 more tokens. How many tokens does Nia have?",
+    "plus": 0
+  },
+  {
+    "group": 34,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 4,
+    "n": 32,
+    "d": 12,
+    "q": "Ada counted 12 more tokens than Leo. Leo has 32 tokens. How many tokens does Ada have?",
+    "plus": 1
+  },
+  {
+    "group": 34,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 4,
+    "n": 32,
+    "d": 12,
+    "q": "Ada, when compared to Leo, counted 12 more tokens. Leo has 32 tokens. How many tokens does Ada have?",
+    "plus": 1
+  },
+  {
+    "group": 34,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 4,
+    "n": 32,
+    "d": 12,
+    "q": "Leo counted 12 more tokens than Ada. Leo has 32 tokens. How many tokens does Ada have?",
+    "plus": 0
+  },
+  {
+    "group": 34,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 4,
+    "n": 32,
+    "d": 12,
+    "q": "Leo, when compared to Ada, counted 12 more tokens. Leo has 32 tokens. How many tokens does Ada have?",
+    "plus": 0
+  },
+  {
+    "group": 35,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 0,
+    "n": 122,
+    "d": 9,
+    "q": "Nia has 122 tokens. Kai has 9 fewer tokens than Nia. How many tokens does Kai have?",
+    "plus": 0
+  },
+  {
+    "group": 35,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 0,
+    "n": 122,
+    "d": 9,
+    "q": "Nia has 122 tokens. Kai, compared with Nia, has 9 fewer tokens. How many tokens does Kai have?",
+    "plus": 0
+  },
+  {
+    "group": 35,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 0,
+    "n": 122,
+    "d": 9,
+    "q": "Nia has 122 tokens. Nia has 9 fewer tokens than Kai. How many tokens does Kai have?",
+    "plus": 1
+  },
+  {
+    "group": 35,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 0,
+    "n": 122,
+    "d": 9,
+    "q": "Nia has 122 tokens. Nia, compared with Kai, has 9 fewer tokens. How many tokens does Kai have?",
+    "plus": 1
+  },
+  {
+    "group": 36,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 1,
+    "n": 28,
+    "d": 15,
+    "q": "Omar collected 15 fewer tokens than Leo. Leo has 28 tokens. How many tokens does Omar have?",
+    "plus": 0
+  },
+  {
+    "group": 36,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 1,
+    "n": 28,
+    "d": 15,
+    "q": "Omar, relative to Leo, collected 15 fewer tokens. Leo has 28 tokens. How many tokens does Omar have?",
+    "plus": 0
+  },
+  {
+    "group": 36,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 1,
+    "n": 28,
+    "d": 15,
+    "q": "Leo collected 15 fewer tokens than Omar. Leo has 28 tokens. How many tokens does Omar have?",
+    "plus": 1
+  },
+  {
+    "group": 36,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 1,
+    "n": 28,
+    "d": 15,
+    "q": "Leo, relative to Omar, collected 15 fewer tokens. Leo has 28 tokens. How many tokens does Omar have?",
+    "plus": 1
+  },
+  {
+    "group": 37,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 2,
+    "n": 125,
+    "d": 19,
+    "q": "Kai has 125 tokens. Nia finished with 19 fewer tokens than Kai. How many tokens does Nia have?",
+    "plus": 0
+  },
+  {
+    "group": 37,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 2,
+    "n": 125,
+    "d": 19,
+    "q": "Kai has 125 tokens. Nia, when measured against Kai, finished with 19 fewer tokens. How many tokens does Nia have?",
+    "plus": 0
+  },
+  {
+    "group": 37,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 2,
+    "n": 125,
+    "d": 19,
+    "q": "Kai has 125 tokens. Kai finished with 19 fewer tokens than Nia. How many tokens does Nia have?",
+    "plus": 1
+  },
+  {
+    "group": 37,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 2,
+    "n": 125,
+    "d": 19,
+    "q": "Kai has 125 tokens. Kai, when measured against Nia, finished with 19 fewer tokens. How many tokens does Nia have?",
+    "plus": 1
+  },
+  {
+    "group": 38,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 3,
+    "n": 127,
+    "d": 16,
+    "q": "Nia received 16 fewer tokens than Ada. Ada has 127 tokens. How many tokens does Nia have?",
+    "plus": 0
+  },
+  {
+    "group": 38,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 3,
+    "n": 127,
+    "d": 16,
+    "q": "Nia, in comparison with Ada, received 16 fewer tokens. Ada has 127 tokens. How many tokens does Nia have?",
+    "plus": 0
+  },
+  {
+    "group": 38,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 3,
+    "n": 127,
+    "d": 16,
+    "q": "Ada received 16 fewer tokens than Nia. Ada has 127 tokens. How many tokens does Nia have?",
+    "plus": 1
+  },
+  {
+    "group": 38,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 3,
+    "n": 127,
+    "d": 16,
+    "q": "Ada, in comparison with Nia, received 16 fewer tokens. Ada has 127 tokens. How many tokens does Nia have?",
+    "plus": 1
+  },
+  {
+    "group": 39,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 4,
+    "n": 123,
+    "d": 16,
+    "q": "Maya has 123 tokens. Leo counted 16 fewer tokens than Maya. How many tokens does Leo have?",
+    "plus": 0
+  },
+  {
+    "group": 39,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 4,
+    "n": 123,
+    "d": 16,
+    "q": "Maya has 123 tokens. Leo, when compared to Maya, counted 16 fewer tokens. How many tokens does Leo have?",
+    "plus": 0
+  },
+  {
+    "group": 39,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 4,
+    "n": 123,
+    "d": 16,
+    "q": "Maya has 123 tokens. Maya counted 16 fewer tokens than Leo. How many tokens does Leo have?",
+    "plus": 1
+  },
+  {
+    "group": 39,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 4,
+    "n": 123,
+    "d": 16,
+    "q": "Maya has 123 tokens. Maya, when compared to Leo, counted 16 fewer tokens. How many tokens does Leo have?",
+    "plus": 1
+  },
+  {
+    "group": 40,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 0,
+    "n": 100,
+    "d": 17,
+    "q": "Nia has 17 more tokens than Leo. Leo has 100 tokens. How many tokens does Nia have?",
+    "plus": 1
+  },
+  {
+    "group": 40,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 0,
+    "n": 100,
+    "d": 17,
+    "q": "Nia, compared with Leo, has 17 more tokens. Leo has 100 tokens. How many tokens does Nia have?",
+    "plus": 1
+  },
+  {
+    "group": 40,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 0,
+    "n": 100,
+    "d": 17,
+    "q": "Leo has 17 more tokens than Nia. Leo has 100 tokens. How many tokens does Nia have?",
+    "plus": 0
+  },
+  {
+    "group": 40,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 0,
+    "n": 100,
+    "d": 17,
+    "q": "Leo, compared with Nia, has 17 more tokens. Leo has 100 tokens. How many tokens does Nia have?",
+    "plus": 0
+  },
+  {
+    "group": 41,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 1,
+    "n": 103,
+    "d": 18,
+    "q": "Ada has 103 tokens. Maya collected 18 more tokens than Ada. How many tokens does Maya have?",
+    "plus": 1
+  },
+  {
+    "group": 41,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 1,
+    "n": 103,
+    "d": 18,
+    "q": "Ada has 103 tokens. Maya, relative to Ada, collected 18 more tokens. How many tokens does Maya have?",
+    "plus": 1
+  },
+  {
+    "group": 41,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 1,
+    "n": 103,
+    "d": 18,
+    "q": "Ada has 103 tokens. Ada collected 18 more tokens than Maya. How many tokens does Maya have?",
+    "plus": 0
+  },
+  {
+    "group": 41,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 1,
+    "n": 103,
+    "d": 18,
+    "q": "Ada has 103 tokens. Ada, relative to Maya, collected 18 more tokens. How many tokens does Maya have?",
+    "plus": 0
+  },
+  {
+    "group": 42,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 2,
+    "n": 45,
+    "d": 8,
+    "q": "Nia finished with 8 more tokens than Leo. Leo has 45 tokens. How many tokens does Nia have?",
+    "plus": 1
+  },
+  {
+    "group": 42,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 2,
+    "n": 45,
+    "d": 8,
+    "q": "Nia, when measured against Leo, finished with 8 more tokens. Leo has 45 tokens. How many tokens does Nia have?",
+    "plus": 1
+  },
+  {
+    "group": 42,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 2,
+    "n": 45,
+    "d": 8,
+    "q": "Leo finished with 8 more tokens than Nia. Leo has 45 tokens. How many tokens does Nia have?",
+    "plus": 0
+  },
+  {
+    "group": 42,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 2,
+    "n": 45,
+    "d": 8,
+    "q": "Leo, when measured against Nia, finished with 8 more tokens. Leo has 45 tokens. How many tokens does Nia have?",
+    "plus": 0
+  },
+  {
+    "group": 43,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 3,
+    "n": 128,
+    "d": 10,
+    "q": "Ada has 128 tokens. Omar received 10 more tokens than Ada. How many tokens does Omar have?",
+    "plus": 1
+  },
+  {
+    "group": 43,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 3,
+    "n": 128,
+    "d": 10,
+    "q": "Ada has 128 tokens. Omar, in comparison with Ada, received 10 more tokens. How many tokens does Omar have?",
+    "plus": 1
+  },
+  {
+    "group": 43,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 3,
+    "n": 128,
+    "d": 10,
+    "q": "Ada has 128 tokens. Ada received 10 more tokens than Omar. How many tokens does Omar have?",
+    "plus": 0
+  },
+  {
+    "group": 43,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 3,
+    "n": 128,
+    "d": 10,
+    "q": "Ada has 128 tokens. Ada, in comparison with Omar, received 10 more tokens. How many tokens does Omar have?",
+    "plus": 0
+  },
+  {
+    "group": 44,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 4,
+    "n": 110,
+    "d": 13,
+    "q": "Kai counted 13 more tokens than Ada. Ada has 110 tokens. How many tokens does Kai have?",
+    "plus": 1
+  },
+  {
+    "group": 44,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 4,
+    "n": 110,
+    "d": 13,
+    "q": "Kai, when compared to Ada, counted 13 more tokens. Ada has 110 tokens. How many tokens does Kai have?",
+    "plus": 1
+  },
+  {
+    "group": 44,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 4,
+    "n": 110,
+    "d": 13,
+    "q": "Ada counted 13 more tokens than Kai. Ada has 110 tokens. How many tokens does Kai have?",
+    "plus": 0
+  },
+  {
+    "group": 44,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 4,
+    "n": 110,
+    "d": 13,
+    "q": "Ada, when compared to Kai, counted 13 more tokens. Ada has 110 tokens. How many tokens does Kai have?",
+    "plus": 0
+  },
+  {
+    "group": 45,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 0,
+    "n": 37,
+    "d": 16,
+    "q": "Kai has 37 tokens. Omar has 16 fewer tokens than Kai. How many tokens does Omar have?",
+    "plus": 0
+  },
+  {
+    "group": 45,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 0,
+    "n": 37,
+    "d": 16,
+    "q": "Kai has 37 tokens. Omar, compared with Kai, has 16 fewer tokens. How many tokens does Omar have?",
+    "plus": 0
+  },
+  {
+    "group": 45,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 0,
+    "n": 37,
+    "d": 16,
+    "q": "Kai has 37 tokens. Kai has 16 fewer tokens than Omar. How many tokens does Omar have?",
+    "plus": 1
+  },
+  {
+    "group": 45,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 0,
+    "n": 37,
+    "d": 16,
+    "q": "Kai has 37 tokens. Kai, compared with Omar, has 16 fewer tokens. How many tokens does Omar have?",
+    "plus": 1
+  },
+  {
+    "group": 46,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 1,
+    "n": 35,
+    "d": 3,
+    "q": "Kai collected 3 fewer tokens than Maya. Maya has 35 tokens. How many tokens does Kai have?",
+    "plus": 0
+  },
+  {
+    "group": 46,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 1,
+    "n": 35,
+    "d": 3,
+    "q": "Kai, relative to Maya, collected 3 fewer tokens. Maya has 35 tokens. How many tokens does Kai have?",
+    "plus": 0
+  },
+  {
+    "group": 46,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 1,
+    "n": 35,
+    "d": 3,
+    "q": "Maya collected 3 fewer tokens than Kai. Maya has 35 tokens. How many tokens does Kai have?",
+    "plus": 1
+  },
+  {
+    "group": 46,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 1,
+    "n": 35,
+    "d": 3,
+    "q": "Maya, relative to Kai, collected 3 fewer tokens. Maya has 35 tokens. How many tokens does Kai have?",
+    "plus": 1
+  },
+  {
+    "group": 47,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 2,
+    "n": 121,
+    "d": 17,
+    "q": "Kai has 121 tokens. Maya finished with 17 fewer tokens than Kai. How many tokens does Maya have?",
+    "plus": 0
+  },
+  {
+    "group": 47,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 2,
+    "n": 121,
+    "d": 17,
+    "q": "Kai has 121 tokens. Maya, when measured against Kai, finished with 17 fewer tokens. How many tokens does Maya have?",
+    "plus": 0
+  },
+  {
+    "group": 47,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 2,
+    "n": 121,
+    "d": 17,
+    "q": "Kai has 121 tokens. Kai finished with 17 fewer tokens than Maya. How many tokens does Maya have?",
+    "plus": 1
+  },
+  {
+    "group": 47,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 2,
+    "n": 121,
+    "d": 17,
+    "q": "Kai has 121 tokens. Kai, when measured against Maya, finished with 17 fewer tokens. How many tokens does Maya have?",
+    "plus": 1
+  },
+  {
+    "group": 48,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 3,
+    "n": 48,
+    "d": 3,
+    "q": "Omar received 3 fewer tokens than Maya. Maya has 48 tokens. How many tokens does Omar have?",
+    "plus": 0
+  },
+  {
+    "group": 48,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 3,
+    "n": 48,
+    "d": 3,
+    "q": "Omar, in comparison with Maya, received 3 fewer tokens. Maya has 48 tokens. How many tokens does Omar have?",
+    "plus": 0
+  },
+  {
+    "group": 48,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 3,
+    "n": 48,
+    "d": 3,
+    "q": "Maya received 3 fewer tokens than Omar. Maya has 48 tokens. How many tokens does Omar have?",
+    "plus": 1
+  },
+  {
+    "group": 48,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 3,
+    "n": 48,
+    "d": 3,
+    "q": "Maya, in comparison with Omar, received 3 fewer tokens. Maya has 48 tokens. How many tokens does Omar have?",
+    "plus": 1
+  },
+  {
+    "group": 49,
+    "reverse": false,
+    "wording": "ordinary",
+    "template": 4,
+    "n": 28,
+    "d": 12,
+    "q": "Omar has 28 tokens. Kai counted 12 fewer tokens than Omar. How many tokens does Kai have?",
+    "plus": 0
+  },
+  {
+    "group": 49,
+    "reverse": false,
+    "wording": "interposed",
+    "template": 4,
+    "n": 28,
+    "d": 12,
+    "q": "Omar has 28 tokens. Kai, when compared to Omar, counted 12 fewer tokens. How many tokens does Kai have?",
+    "plus": 0
+  },
+  {
+    "group": 49,
+    "reverse": true,
+    "wording": "ordinary",
+    "template": 4,
+    "n": 28,
+    "d": 12,
+    "q": "Omar has 28 tokens. Omar counted 12 fewer tokens than Kai. How many tokens does Kai have?",
+    "plus": 1
+  },
+  {
+    "group": 49,
+    "reverse": true,
+    "wording": "interposed",
+    "template": 4,
+    "n": 28,
+    "d": 12,
+    "q": "Omar has 28 tokens. Omar, when compared to Kai, counted 12 fewer tokens. How many tokens does Kai have?",
+    "plus": 1
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "index": 40,
+    "name": "measure_theory.vector_measure.map_smul",
+    "file": "measure_theory/measure/vector_measure.lean",
+    "line": 637,
+    "last": 646,
+    "sha256": "f5e9077579a33bdd6417ca0183a8196da287a755663abdc0781bf21244fbb22a",
+    "passed": true,
+    "output": "classical.choice\nquot.sound\npropext\n"
+  }
+]

@@ -1,0 +1,33 @@
+# Scratch pilot. Supply train.bin and val.bin encoded with docs/results/ktok-v0/ktok_32k.json.
+# 100 optimizer steps for initial diagnostics; quality and hardware throughput are unmeasured.
+model:
+  vocab_size: 32000
+  n_layer: 24
+  n_head: 10
+  n_kv_head: 2
+  ffn_hidden: 2304
+  n_embd: 640
+  context_len: 2048
+  dropout: 0.0
+  qk_norm: false
+  logit_softcap: 0.0
+train:
+  optimizer: adamw
+  micro_batch_size: 1
+  grad_accum_steps: 16
+  max_steps: 100
+  learning_rate: 6.0e-4
+  min_lr_ratio: 0.1
+  warmup_steps: 10
+  weight_decay: 0.1
+  beta1: 0.9
+  beta2: 0.95
+  grad_clip: 1.0
+  eval_interval: 50
+  eval_steps: 20
+  sample_interval: 0
+  sample_tokens: 40
+  checkpoint_interval_minutes: 30
+  log_interval: 10
+  seed: 1338
+  doc_mask: false

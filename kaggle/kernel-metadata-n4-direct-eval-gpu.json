@@ -1,0 +1,20 @@
+{
+  "id": "subhajitlucky/kalia-n4-direct-eval-gpu",
+  "title": "KALIA N4 direct eval GPU",
+  "code_file": "kalia_n4_direct_eval_kernel.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "subhajitlucky/kalia-code-dev",
+    "subhajitlucky/kalia-hf-token"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "subhajitlucky/kalia-n4-smoke"
+  ],
+  "model_sources": []
+}

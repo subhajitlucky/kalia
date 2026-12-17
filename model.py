@@ -144,6 +144,9 @@ class GPTConfig:
     event_op_dim: int = 6
     """X40: intervention-vector width (five ops + a composition flag)."""
 
+    ffn_hidden: int | None = None
+    """Explicit width for the standard SwiGLU; None preserves the legacy sizing rule."""
+
 
 class RMSNorm(nn.Module):
     """Root-mean-square layer norm (no mean subtraction, no bias)."""
@@ -877,7 +880,9 @@ class Block(nn.Module):
         elif config.sutra_control:
             self.mlp = SwiGLU(config, hidden=config.sutra_control_hidden)
         else:
-            self.mlp = SwiGLU(config)
+            if config.ffn_hidden is not None and (config.ffn_hidden <= 0 or config.ffn_hidden % 64):
+                raise ValueError("ffn_hidden must be a positive multiple of 64")
+            self.mlp = SwiGLU(config, hidden=config.ffn_hidden)
         self.gated = GatedResidual(config.n_embd) if config.gated_residual else None
         # X19: the same branch structure with the gate removed. Mutually
         # exclusive with gated_residual so an arm cannot accidentally carry both.

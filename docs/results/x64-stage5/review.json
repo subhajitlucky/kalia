@@ -1,0 +1,19 @@
+{
+  "manifest": "75367e7e0e581622772525de8f166ba099ced1de5a92868145d9ab0b9b3ca3d0",
+  "scope": "First private textbook shard only. CPU audit. No model validation or full training approval.",
+  "method": "40 sampled excerpts per archive, short sentence and context inspection, expanded inspection for flagged items. Counts are conservative lower bounds for coherent substantive excerpts, not correctness ratings. Challenge prompts and brief context-dependent explanations get no benefit of the doubt.",
+  "substantive": {
+    "astronomy": 36,
+    "university-physics-bundle": 36,
+    "principles-economics-bundle": 36,
+    "introduction-philosophy": 36,
+    "statistics": 36
+  },
+  "quarantine": {
+    "m58600": "Reversed majority carriers in a p-type semiconductor",
+    "m58730": "Current density and charge density conflated",
+    "m64104": "Unreliable historical dating in economic growth narrative",
+    "m58458": "Context-dependent electrical safety claims"
+  },
+  "limitations": "Introductory university coverage. Some sections assume earlier definitions. Historical data and factual claims can age. No exhaustive fact check or guarantee of independence from legacy pretraining."
+}

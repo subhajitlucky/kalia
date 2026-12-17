@@ -1,0 +1,56 @@
+{
+  "context": 1024,
+  "dtype": "<u2",
+  "eos": 50256,
+  "files": {
+    "LICENSE": "6a1ee543e5282cd9061881edf462e6fdab181f328da71fc2c9a6950a80e94d01",
+    "dev.bin": "9a79fd6ac5fd4f2c02fbac10db90f554319550d9060156b9ac20870d56f485ed",
+    "dev.jsonl": "85dc254374ce6a7851252ca7fce18ac1655ee239f19e694597fbc1f1e538d385",
+    "train.bin": "4f4dd4c91ef7b342ba9258164ddf68cd1137c6d31e76ebe743f42ef23fc5f8ab",
+    "train.jsonl": "3e980ad4435f04795b507807cc66737ccd9b17b8a298d7cb2845aec8dfcc91d0"
+  },
+  "parent": "887eba6d7943b1885c9aaf86578f109546790ca849beacce5dcd4a9e526ca735",
+  "rejected": {
+    "exclusion_hit": 22,
+    "repeated_statement": 1161
+  },
+  "splits": {
+    "dev": {
+      "equality_steps": 3399,
+      "full": 757,
+      "inferences": 6214,
+      "records": 757,
+      "source_proofs": 757,
+      "tokens": 383257,
+      "topic_tokens": {
+        "graph-theory": 383257
+      }
+    },
+    "train": {
+      "equality_steps": 215432,
+      "full": 15705,
+      "inferences": 474550,
+      "partial": 55268,
+      "records": 70973,
+      "source_proofs": 23885,
+      "tokens": 42693528,
+      "topic_tokens": {
+        "algebra": 6048457,
+        "analysis": 2546341,
+        "categories": 1431640,
+        "functions": 5630467,
+        "geometry": 1519483,
+        "linear-algebra": 2102930,
+        "logic": 425833,
+        "number-theory": 2490253,
+        "numbers": 6715960,
+        "order": 398390,
+        "structures": 485305,
+        "tarski": 200952,
+        "topology": 6093786,
+        "zf": 5993726,
+        "zfc": 610005
+      }
+    }
+  }
+}

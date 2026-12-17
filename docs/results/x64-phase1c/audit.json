@@ -1,0 +1,340 @@
+{
+  "build_seconds": 309.433691008,
+  "excluded_inputs": 2865,
+  "files": 40,
+  "prior_windows": 51377691,
+  "seconds": 153.03470395800002,
+  "source": null,
+  "status": "passed",
+  "streams": {
+    "A": {
+      "dev": {
+        "methods": {
+          "join": 78,
+          "read": 78,
+          "recover": 96,
+          "repeat": 83,
+          "ungroup": 77,
+          "write": 88
+        },
+        "records": 500,
+        "steps": 192,
+        "styles": {
+          "0": 424,
+          "1": 29,
+          "2": 24,
+          "3": 23
+        },
+        "tokens": 12317
+      },
+      "train": {
+        "methods": {
+          "join": 16476,
+          "read": 16487,
+          "recover": 18747,
+          "repeat": 16305,
+          "ungroup": 15627,
+          "write": 16358
+        },
+        "records": 100000,
+        "steps": 37494,
+        "styles": {
+          "0": 85917,
+          "1": 4718,
+          "2": 4610,
+          "3": 4755
+        },
+        "tokens": 2474389
+      }
+    },
+    "B": {
+      "dev": {
+        "methods": {
+          "decimal_compare": 78,
+          "digit_exchange": 82,
+          "fraction_compare": 97,
+          "nearest_value": 83,
+          "round_multiple": 83,
+          "signed_rank": 77
+        },
+        "records": 500,
+        "steps": 1345,
+        "styles": {
+          "0": 142,
+          "1": 127,
+          "2": 110,
+          "3": 121
+        },
+        "tokens": 44074
+      },
+      "train": {
+        "methods": {
+          "decimal_compare": 16954,
+          "digit_exchange": 15181,
+          "fraction_compare": 17218,
+          "nearest_value": 17115,
+          "round_multiple": 16521,
+          "signed_rank": 17011
+        },
+        "records": 100000,
+        "steps": 266035,
+        "styles": {
+          "0": 24723,
+          "1": 25123,
+          "2": 24963,
+          "3": 25191
+        },
+        "tokens": 8790913
+      }
+    },
+    "C": {
+      "dev": {
+        "methods": {
+          "add": 85,
+          "divide": 83,
+          "multiply": 73,
+          "remainder_div": 94,
+          "subtract": 81,
+          "two_operations": 84
+        },
+        "records": 500,
+        "steps": 1925,
+        "styles": {
+          "0": 111,
+          "1": 118,
+          "2": 140,
+          "3": 131
+        },
+        "tokens": 43969
+      },
+      "train": {
+        "methods": {
+          "add": 74203,
+          "divide": 71011,
+          "multiply": 73539,
+          "remainder_div": 104469,
+          "subtract": 74726,
+          "two_operations": 102052
+        },
+        "records": 500000,
+        "steps": 2036963,
+        "styles": {
+          "0": 125466,
+          "1": 124640,
+          "2": 124836,
+          "3": 125058
+        },
+        "tokens": 46333930
+      }
+    },
+    "D": {
+      "dev": {
+        "methods": {
+          "decimal_difference": 82,
+          "decimal_product": 63,
+          "fraction_quotient": 90,
+          "fraction_sum": 81,
+          "reverse_discount": 95,
+          "successive_percent": 89
+        },
+        "records": 500,
+        "steps": 1581,
+        "styles": {
+          "0": 128,
+          "1": 119,
+          "2": 120,
+          "3": 133
+        },
+        "tokens": 44931
+      },
+      "train": {
+        "methods": {
+          "decimal_difference": 31770,
+          "decimal_product": 28465,
+          "fraction_quotient": 35001,
+          "fraction_sum": 34680,
+          "reverse_discount": 34911,
+          "successive_percent": 35173
+        },
+        "records": 200000,
+        "steps": 634680,
+        "styles": {
+          "0": 50079,
+          "1": 49863,
+          "2": 50244,
+          "3": 49814
+        },
+        "tokens": 17972801
+      }
+    },
+    "E": {
+      "dev": {
+        "methods": {
+          "absolute_linear": 65,
+          "clear_denominators": 77,
+          "distribute_linear": 95,
+          "linear_both_sides": 91,
+          "quadratic_factors": 88,
+          "system_elimination": 84
+        },
+        "records": 500,
+        "steps": 1577,
+        "styles": {
+          "0": 110,
+          "1": 137,
+          "2": 122,
+          "3": 131
+        },
+        "tokens": 47775
+      },
+      "train": {
+        "methods": {
+          "absolute_linear": 33879,
+          "clear_denominators": 33797,
+          "distribute_linear": 33662,
+          "linear_both_sides": 33468,
+          "quadratic_factors": 31579,
+          "system_elimination": 33615
+        },
+        "records": 200000,
+        "steps": 633797,
+        "styles": {
+          "0": 49890,
+          "1": 49798,
+          "2": 50084,
+          "3": 50228
+        },
+        "tokens": 19257962
+      }
+    },
+    "F": {
+      "dev": {
+        "methods": {
+          "cost_intersection": 100,
+          "row_equation": 96,
+          "rye_fraction": 94,
+          "ticket_mix": 77,
+          "two_speeds": 133
+        },
+        "records": 500,
+        "steps": 2000,
+        "styles": {
+          "0": 144,
+          "1": 117,
+          "2": 105,
+          "3": 134
+        },
+        "tokens": 69947
+      },
+      "train": {
+        "methods": {
+          "cost_intersection": 40248,
+          "row_equation": 39046,
+          "rye_fraction": 40229,
+          "ticket_mix": 40270,
+          "two_speeds": 40207
+        },
+        "records": 200000,
+        "steps": 800000,
+        "styles": {
+          "0": 50053,
+          "1": 49877,
+          "2": 50057,
+          "3": 50013
+        },
+        "tokens": 27755568
+      }
+    },
+    "G": {
+      "dev": {
+        "methods": {
+          "cart_order": 104,
+          "prerequisite_closure": 121,
+          "report_consistency": 42,
+          "room_exclusion": 98,
+          "tag_colors": 135
+        },
+        "records": 500,
+        "steps": 2053,
+        "styles": {
+          "0": 117,
+          "1": 117,
+          "2": 138,
+          "3": 128
+        },
+        "tokens": 78786
+      },
+      "train": {
+        "methods": {
+          "cart_order": 46073,
+          "prerequisite_closure": 46170,
+          "report_consistency": 15110,
+          "room_exclusion": 46005,
+          "tag_colors": 46642
+        },
+        "records": 200000,
+        "steps": 816128,
+        "styles": {
+          "0": 50147,
+          "1": 49829,
+          "2": 50145,
+          "3": 49879
+        },
+        "tokens": 31430741
+      }
+    },
+    "H": {
+      "dev": {
+        "methods": {
+          "cart_coupling": 86,
+          "conveyor_timing": 81,
+          "echo_range": 86,
+          "lift_efficiency": 69,
+          "screw_encoder": 94,
+          "stereo_depth": 84
+        },
+        "records": 500,
+        "steps": 1086,
+        "styles": {
+          "0": 128,
+          "1": 121,
+          "2": 115,
+          "3": 136
+        },
+        "tokens": 59606
+      },
+      "train": {
+        "methods": {
+          "cart_coupling": 16494,
+          "conveyor_timing": 16824,
+          "echo_range": 16425,
+          "lift_efficiency": 16731,
+          "screw_encoder": 16805,
+          "stereo_depth": 16721
+        },
+        "records": 100000,
+        "steps": 216425,
+        "styles": {
+          "0": 25145,
+          "1": 24806,
+          "2": 24920,
+          "3": 25129
+        },
+        "tokens": 11983166
+      }
+    }
+  },
+  "total": {
+    "dev": {
+      "records": 4000,
+      "steps": 11759,
+      "tokens": 401405
+    },
+    "train": {
+      "records": 1600000,
+      "steps": 5441522,
+      "tokens": 165999470
+    }
+  },
+  "unique_questions": 1604000
+}

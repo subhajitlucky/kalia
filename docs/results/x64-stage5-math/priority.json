@@ -1,0 +1,28 @@
+{
+  "counts": {
+    "full": 12008,
+    "proof_tokens": 20315535,
+    "records": 46947,
+    "steps": 398860,
+    "tokens": 29328724
+  },
+  "parent": "fc1cfcdcc2208276f1088338434b0d63c6c5d7ece85b3a54d6efba1fd33e7978",
+  "sha256": "f5c81d5b5146dc96fc8e33e6ffd806d64b51eae86557065dfc19c58f821fb771",
+  "topics": {
+    "algebra": 3726886,
+    "analysis": 1732777,
+    "categories": 707685,
+    "functions": 3752230,
+    "geometry": 704834,
+    "linear-algebra": 1087662,
+    "logic": 271219,
+    "number-theory": 1863993,
+    "numbers": 5244938,
+    "order": 305651,
+    "structures": 347748,
+    "tarski": 173835,
+    "topology": 4151508,
+    "zf": 4850950,
+    "zfc": 406808
+  }
+}

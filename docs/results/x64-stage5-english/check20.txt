@@ -1,0 +1,90 @@
+variance 5100013776753996254
+A discrete variable X has values (-8, -6, 6, 9, 20) with probabilities proportional to (10, 14, 10, 13, 15), respectively. Find its variance.
+
+1. The weights sum to 62. Divide each by this sum to obtain probabilities.
+2. The weighted sum of values is 313, giving E[X] = 313/62.
+3. The weighted sum of squared values is 8557. Hence E[X²] = 8557/62.
+4. Expanding the squared deviation gives Var(X) = E[X²] − E[X]² = 8557/62 − (313/62)² = 432565/3844.
+
+definite_integral 7699109622376464218
+Evaluate the definite integral of -7x^3 + 3x^2 - 9x + 19 from x = -5 to x = -4.
+
+1. Integrate term by term. Raise each exponent by one and divide the coefficient by the new exponent.
+2. Taking the integration constant to be zero gives F(x) = -(7/4)x^4 + x^3 - (9/2)x^2 + 19x.
+3. The endpoint values are F(-4) = -660 and F(-5) = -5705/4.
+4. Subtract the lower value from the upper one. The integral is -660 - (-5705/4) = 3065/4.
+
+crt 7851971707160664392
+Find the least nonnegative integer x with remainders 14 modulo 19 and 31 modulo 34.
+
+1. The first condition gives x = 14 + 19t for some integer t.
+2. Substituting in the second condition gives 19t ≡ 17 modulo 34.
+3. The moduli are coprime. Because 19 × 9 = 171 leaves remainder 1 modulo 34, we get t ≡ 17 modulo 34.
+4. Choose t = 17. Then x = 337, which lies between 0 and 645. All other solutions differ from it by multiples of 646.
+
+modular_power 4300625471183329021
+Compute the remainder of 27^249 upon division by 624 using repeated squaring.
+
+1. Write 249 as the sum 1 + 8 + 16 + 32 + 64 + 128. Compute the powers of two in the exponent by squaring and reducing after each step.
+2. Exponent 2: 27² = 729 = 1 × 624 + 105.
+3. Exponent 4: 105² = 11025 = 17 × 624 + 417.
+4. Exponent 8: 417² = 173889 = 278 × 624 + 417.
+5. Exponent 16: 417² = 173889 = 278 × 624 + 417.
+6. Exponent 32: 417² = 173889 = 278 × 624 + 417.
+7. Exponent 64: 417² = 173889 = 278 × 624 + 417.
+8. Exponent 128: 417² = 173889 = 278 × 624 + 417.
+9. Use only the selected residues. The product 27 × 417 × 417 × 417 × 417 × 417 has remainder 27 modulo 624.
+
+sampling 7421802126353995730
+An urn contains 32 red and 25 blue balls. Draw 7 uniformly without replacement. What is the probability of exactly 4 red balls?
+
+1. Ignore the order of the draws. All subsets of size 7 from 57 balls are equally likely, so there are 264385836 outcomes.
+2. Choose 4 of the 32 red balls in 35960 ways and 3 of the 25 blue balls in 2300 ways.
+3. Each red selection pairs with every blue selection. This gives 82708000 favorable subsets.
+4. Dividing by the total gives 82708000/264385836, which equals 20677000/66096459.
+
+recurrence 642585403648125870
+Given u(0) = 0, u(1) = 150 and u(k+2) = 8u(k+1) + 9u(k) for k ≥ 0, find u(8).
+
+1. The characteristic polynomial is x^2 - 8x - 9. Its distinct roots are 9 and -1.
+2. Write u(k) = C(9)^k + D(-1)^k. The initial values give C + D = 0 and (9)C + (-1)D = 150.
+3. Subtract -1 times the first equation from the second. This gives 10C = 150, so C = 15 and D = -15.
+4. Evaluating the two terms gives u(8) = 645700815 + (-15) = 645700800.
+
+series 72510164214355850
+Find the coefficient of x^10 in the formal power series of 1 / [(1 − (-5)x)(1 − (5)x)] at zero.
+
+1. Expand both factors as geometric series. The coefficients of degree j are (-5)^j and (5)^j respectively.
+2. For degree 10, pair degree j in the first series with degree 10 − j in the second, for j from 0 through 10.
+3. Multiply this convolution sum by -5 − (5). Adjacent terms cancel and only (-5)^11 − (5)^11 = -97656250 remains.
+4. Divide by -10 to obtain the coefficient 9765625.
+
+constrained_minimum 5954010580768971785
+Minimize 26x² + 27y² over real x and y subject to 18x + 7y = 8. Find the point and the minimum.
+
+1. The objective has a positive definite diagonal Hessian. A stationary point along the constraint is the unique minimizer.
+2. Equate half the gradient to a multiple h of the constraint normal. This gives 26x = (18)h and 27y = (7)h.
+3. Substituting into the constraint gives [(18)²/26 + (7)²/27]h = 8. The bracket equals 5011/351, hence h = 2808/5011.
+4. The point is (1944/5011, 728/5011). Multiplying the two stationarity equations by x and y and adding gives the minimum h × (8) = 22464/5011.
+
+polynomial_division 8300226709840038440
+Divide -19x^4 - 9x^3 + x^2 - 17x + 11 by x - 6. Find both quotient and remainder.
+
+1. The divisor is monic with root 6. Start the quotient with leading coefficient -19.
+2. For the coefficient of degree 2 in the quotient, combine -9 with (6) × (-19) to get -123.
+3. For the coefficient of degree 1 in the quotient, combine 1 with (6) × (-123) to get -737.
+4. For the coefficient of degree 0 in the quotient, combine -17 with (6) × (-737) to get -4439.
+5. The last update gives the remainder 11 + (6) × (-4439) = -26623.
+6. The quotient is -19x^3 - 123x^2 - 737x - 4439. Substitution of 6 into the original polynomial confirms the remainder -26623.
+
+modular_power 8187073125745108089
+Compute the remainder of 129^99 upon division by 413 using repeated squaring.
+
+1. Write 99 as the sum 1 + 2 + 32 + 64. Compute the powers of two in the exponent by squaring and reducing after each step.
+2. Exponent 2: 129² = 16641 = 40 × 413 + 121.
+3. Exponent 4: 121² = 14641 = 35 × 413 + 186.
+4. Exponent 8: 186² = 34596 = 83 × 413 + 317.
+5. Exponent 16: 317² = 100489 = 243 × 413 + 130.
+6. Exponent 32: 130² = 16900 = 40 × 413 + 380.
+7. Exponent 64: 380² = 144400 = 349 × 413 + 263.
+8. Use only the selected residues. The product 129 × 121 × 380 × 263 has remainder 97 modulo 413.

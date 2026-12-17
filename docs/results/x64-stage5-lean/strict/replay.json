@@ -1,0 +1,402 @@
+[
+  {
+    "index": 1,
+    "name": "inner_product_geometry.is_conformal_map.preserves_angle",
+    "file": "geometry/euclidean/basic.lean",
+    "line": 75,
+    "last": 91,
+    "sha256": "74f037d6db78aad160d2b08f37686b921eeacf1437bc05ad8034e868475d6c95",
+    "passed": true,
+    "output": "propext\nquot.sound\nclassical.choice\n"
+  },
+  {
+    "index": 2,
+    "name": "rat.div_num_denom",
+    "file": "data/rat/basic.lean",
+    "line": 531,
+    "last": 539,
+    "sha256": "0eb2f589ea12368511431115e72f3e7844b660778f560990b2ca97fbeca16855",
+    "passed": true,
+    "output": "propext\nquot.sound\nclassical.choice\n"
+  },
+  {
+    "index": 3,
+    "name": "real.cos_pi_div_six",
+    "file": "analysis/special_functions/trigonometric/basic.lean",
+    "line": 1523,
+    "last": 1535,
+    "sha256": "8990ec8d84e53ae212f971fd387c1aff5b2a86ce4a9f7558ce2db17f16c695a5",
+    "passed": true,
+    "output": "propext\nquot.sound\nclassical.choice\n"
+  },
+  {
+    "index": 4,
+    "name": "ennreal.limsup_liminf_le_liminf_limsup",
+    "file": "order/filter/ennreal.lean",
+    "line": 103,
+    "last": 111,
+    "sha256": "608025f9a75d6e3c1f80004776c6a12fdab298570538ef1b6881f4e11358e1bd",
+    "passed": true,
+    "output": "propext\nquot.sound\nclassical.choice\n"
+  },
+  {
+    "index": 5,
+    "name": "fin.nat_find_mem_find",
+    "file": "data/fin.lean",
+    "line": 2001,
+    "last": 2013,
+    "sha256": "6d7e3dc641970f6f12db732626292b323d831d1854e49e612fb22902b3c57a32",
+    "passed": true,
+    "output": "propext\nquot.sound\n"
+  },
+  {
+    "index": 6,
+    "name": "discrete_valuation_ring.associated_pow_irreducible",
+    "file": "ring_theory/discrete_valuation_ring.lean",
+    "line": 321,
+    "last": 339,
+    "sha256": "2dcb79648c930bc88439d3e25f33dfb2ca82d227d6b9e3be84cfda697c285a5a",
+    "passed": true,
+    "output": "propext\nclassical.choice\nquot.sound\n"
+  },
+  {
+    "index": 7,
+    "name": "pgame.winner_cases",
+    "file": "set_theory/game/winner.lean",
+    "line": 40,
+    "last": 51,
+    "sha256": "2f5072665777eb7db34ce87330360db0235abbfb5c718346fd1beca7e8246cb2",
+    "passed": true,
+    "output": "classical.choice\nquot.sound\npropext\n"
+  },
+  {
+    "index": 8,
+    "name": "seminorm.nonneg",
+    "file": "analysis/seminorm.lean",
+    "line": 210,
+    "last": 215,
+    "sha256": "99a21fc49f60c7d935b26dbed3f3bca535f76e2cc7c226af8a847fd1725b7f82",
+    "passed": true,
+    "output": "propext\nquot.sound\nclassical.choice\n"
+  },
+  {
+    "index": 9,
+    "name": "ideal.comap_is_maximal_of_surjective",
+    "file": "ring_theory/ideal/operations.lean",
+    "line": 1019,
+    "last": 1031,
+    "sha256": "18fead0427ae65b6ada8805809c26e527401b3a5e20f1d24760413bbaf33dd95",
+    "passed": true,
+    "output": "quot.sound\npropext\nclassical.choice\n"
+  },
+  {
+    "index": 10,
+    "name": "algebra.finite_presentation.iff_quotient_mv_polynomial'",
+    "file": "ring_theory/finiteness.lean",
+    "line": 331,
+    "last": 351,
+    "sha256": "2bc8a9b14b8ab698a8ba20694077b994eb6b25b84e32c94a15bb2f26df7d45e8",
+    "passed": true,
+    "output": "propext\nquot.sound\nclassical.choice\n"
+  },
+  {
+    "index": 11,
+    "name": "equiv.perm.is_cycle.support_congr",
+    "file": "group_theory/perm/cycles.lean",
+    "line": 433,
+    "last": 450,
+    "sha256": "5cb76e91937512b558379da52fd1e29ed14624084044d657b8a97fb076ef4a49",
+    "passed": true,
+    "output": "propext\nquot.sound\nclassical.choice\n"
+  },
+  {
+    "index": 12,
+    "name": "module.End.generalized_eigenvec_disjoint_range_ker",
+    "file": "linear_algebra/eigenspace.lean",
+    "line": 412,
+    "last": 428,
+    "sha256": "1559ca33dc66f28df3c78bfb23d26a6a682da2b39544ae036722092838c4da3d",
+    "passed": true,
+    "output": "classical.choice\nquot.sound\npropext\n"
+  },
+  {
+    "index": 13,
+    "name": "cardinal.cantor_function_injective",
+    "file": "data/real/cardinality.lean",
+    "line": 134,
+    "last": 148,
+    "sha256": "bb6f97af593c8dc245cf36c9606e46995ab1c00ba212af2bbf3edd9e8daa814a",
+    "passed": true,
+    "output": "propext\nquot.sound\nclassical.choice\n"
+  },
+  {
+    "index": 14,
+    "name": "category_theory.subobject.finset_sup_factors",
+    "file": "category_theory/subobject/lattice.lean",
+    "line": 479,
+    "last": 492,
+    "sha256": "23453cc8bb199b41def5e101b0d282acea5b3b0c47ded01c8a721fa4b2415321",
+    "passed": true,
+    "output": "propext\nquot.sound\nclassical.choice\n"
+  },
+  {
+    "index": 15,
+    "name": "continuous_on.piecewise'",
+    "file": "topology/continuous_on.lean",
+    "line": 912,
+    "last": 938,
+    "sha256": "444cd5abce6fe1d272905b0e93ff5c02a2ef44feb10259ac5c936a3f4abd1fd2",
+    "passed": true,
+    "output": "quot.sound\npropext\nclassical.choice\n"
+  },
+  {
+    "index": 16,
+    "name": "polynomial.tendsto_nhds_iff",
+    "file": "analysis/special_functions/polynomials.lean",
+    "line": 113,
+    "last": 127,
+    "sha256": "608042808b0c5f231be3dc6cf0a9835f4a12f3c7b88e621fbe476a71c3b971af",
+    "passed": true,
+    "output": "propext\nquot.sound\nclassical.choice\n"
+  },
+  {
+    "index": 17,
+    "name": "list.nodup_permutations",
+    "file": "data/list/perm.lean",
+    "line": 1283,
+    "last": 1323,
+    "sha256": "532b62b9f21581f85593b3d076ac8f885de2820e5236f9bf954198dcfa9fc512",
+    "passed": true,
+    "output": "propext\nquot.sound\nclassical.choice\n"
+  },
+  {
+    "index": 18,
+    "name": "set.is_pwo.prod",
+    "file": "order/well_founded_set.lean",
+    "line": 269,
+    "last": 291,
+    "sha256": "e42de2c25934be21472a3d4c9352e8b51dd2e844fd0e7d447cac0a3825511cf9",
+    "passed": true,
+    "output": "propext\nclassical.choice\nquot.sound\n"
+  },
+  {
+    "index": 19,
+    "name": "circle_deg1_lift.dist_map_zero_lt_of_semiconj",
+    "file": "dynamics/circle/rotation_number/translation_number.lean",
+    "line": 411,
+    "last": 417,
+    "sha256": "db4820facfecb196b343788ffc83fe20db88ee6bb289aad6d8919928ee836349",
+    "passed": true,
+    "output": "propext\nquot.sound\nclassical.choice\n"
+  },
+  {
+    "index": 20,
+    "name": "finite_dimensional.eq_top_of_finrank_eq",
+    "file": "linear_algebra/finite_dimensional.lean",
+    "line": 322,
+    "last": 344,
+    "sha256": "49f3f11f9db63bd68337793b1e5ffe774150e427693b555c386976d7d1420f02",
+    "passed": true,
+    "output": "propext\nquot.sound\nclassical.choice\n"
+  },
+  {
+    "index": 21,
+    "name": "card_derangements_fin_add_two",
+    "file": "combinatorics/derangements/finite.lean",
+    "line": 42,
+    "last": 59,
+    "sha256": "0f7a4172fdd59ad6df93f7dcacc49b22e69bb0217fd1d5a2e491b280236652fe",
+    "passed": true,
+    "output": "quot.sound\npropext\nclassical.choice\n"
+  },
+  {
+    "index": 22,
+    "name": "is_artinian_of_fg_of_artinian",
+    "file": "ring_theory/artinian.lean",
+    "line": 335,
+    "last": 363,
+    "sha256": "33304b11b257a4d3a2a8eb8cc6a4913c61dcab76a2a2bf29924579e3fc6ecbef",
+    "passed": true,
+    "output": "propext\nquot.sound\nclassical.choice\n"
+  },
+  {
+    "index": 23,
+    "name": "ideal.is_prime_ideal_prod_top",
+    "file": "ring_theory/ideal/prod.lean",
+    "line": 110,
+    "last": 120,
+    "sha256": "dbec44435dc7a3900bfc7ab438667a205750634b9db617aacf0bb2089c6dc1f2",
+    "passed": true,
+    "output": "propext\nclassical.choice\nquot.sound\n"
+  },
+  {
+    "index": 24,
+    "name": "free_group.red.cons_cons_iff",
+    "file": "group_theory/free_group.lean",
+    "line": 167,
+    "last": 184,
+    "sha256": "51fd4984606a684d2646412cde2851b5fa1a7ae3addd43429dd28f056e6557ea",
+    "passed": true,
+    "output": "propext\nquot.sound\n"
+  },
+  {
+    "index": 25,
+    "name": "metric.exists_dist_lt_of_Hausdorff_dist_lt",
+    "file": "topology/metric_space/hausdorff_distance.lean",
+    "line": 616,
+    "last": 626,
+    "sha256": "a5b644fd09a26cf5550401b27a4575d8ebb77c804f73bc2d07fa0217c0db2393",
+    "passed": true,
+    "output": "propext\nquot.sound\nclassical.choice\n"
+  },
+  {
+    "index": 26,
+    "name": "measure_theory.integral_trim_simple_func",
+    "file": "measure_theory/integral/bochner.lean",
+    "line": 1426,
+    "last": 1437,
+    "sha256": "7a657b7536c83fd05d80387c67bb9bcc4aad7f1f80c4be1e59fb7a6dbdc9b466",
+    "passed": true,
+    "output": "propext\nquot.sound\nclassical.choice\n"
+  },
+  {
+    "index": 27,
+    "name": "set.pi_eq_empty_iff",
+    "file": "data/set/basic.lean",
+    "line": 2463,
+    "last": 2471,
+    "sha256": "a134853b9a7b2082fea75885ee4e2c0cf5244fc7bb883bc7fbd6924af693539c",
+    "passed": true,
+    "output": "propext\nquot.sound\nclassical.choice\n"
+  },
+  {
+    "index": 28,
+    "name": "continuous_on_open_of_generate_from",
+    "file": "topology/continuous_on.lean",
+    "line": 851,
+    "last": 867,
+    "sha256": "1cf6b241933f40f7bb856a13a00f4a38e8e22de98043e4eba163bf646a5cd5a1",
+    "passed": true,
+    "output": "quot.sound\npropext\nclassical.choice\n"
+  },
+  {
+    "index": 29,
+    "name": "subring.mem_closure_iff",
+    "file": "ring_theory/subring.lean",
+    "line": 572,
+    "last": 597,
+    "sha256": "4253a7d1391dea6d62648639fa7820f8e9d6ce6e2844821cf0e45eef9019cb56",
+    "passed": true,
+    "output": "propext\nquot.sound\nclassical.choice\n"
+  },
+  {
+    "index": 30,
+    "name": "finite_field.card",
+    "file": "field_theory/finite/basic.lean",
+    "line": 140,
+    "last": 152,
+    "sha256": "6e83f1c015eebf791704b4858a7a11bf5c894ac5c7bde534344f9edd05f61b09",
+    "passed": true,
+    "output": "quot.sound\npropext\nclassical.choice\n"
+  },
+  {
+    "index": 31,
+    "name": "formal_multilinear_series.comp_coeff_one",
+    "file": "analysis/analytic/composition.lean",
+    "line": 304,
+    "last": 314,
+    "sha256": "e9a2b8064ddeb3e62838ed9f79198c5426e54e6d04d7881c9c9f7d8a5caa104c",
+    "passed": true,
+    "output": "propext\nquot.sound\nclassical.choice\n"
+  },
+  {
+    "index": 32,
+    "name": "witt_vector.is_poly₂.ext",
+    "file": "ring_theory/witt_vector/is_poly.lean",
+    "line": 565,
+    "last": 594,
+    "sha256": "da496979367d263339b602d0a388d049d9405fe32f9450ecf7dde247516f6d6b",
+    "passed": true,
+    "output": "propext\nclassical.choice\nquot.sound\n"
+  },
+  {
+    "index": 33,
+    "name": "wseq.exists_dropn_of_mem",
+    "file": "data/seq/wseq.lean",
+    "line": 739,
+    "last": 747,
+    "sha256": "a5c667b7cec6986a6244ec5779baef4de70584a7aca9236c36c6cd99f2d2885d",
+    "passed": true,
+    "output": "quot.sound\npropext\n"
+  },
+  {
+    "index": 34,
+    "name": "equiv.perm.list_cycles_perm_list_cycles",
+    "file": "group_theory/perm/cycles.lean",
+    "line": 824,
+    "last": 837,
+    "sha256": "f953e112b4bcbd315c73470e4abd57cf222fbfbfec67d03a1aaf2fc8146f00cf",
+    "passed": true,
+    "output": "propext\nquot.sound\nclassical.choice\n"
+  },
+  {
+    "index": 35,
+    "name": "list.is_prefix.filter_map",
+    "file": "data/list/basic.lean",
+    "line": 3831,
+    "last": 3842,
+    "sha256": "110caa89165b6ee66e397fd012ae720035bbda3418c12552534829ce75ed3884",
+    "passed": true,
+    "output": "propext\n"
+  },
+  {
+    "index": 36,
+    "name": "function.antiperiodic.nat_mul_eq_of_eq_zero",
+    "file": "algebra/periodic.lean",
+    "line": 311,
+    "last": 319,
+    "sha256": "85e567d78bca2538494a0037d95c4e4bb2da29c1ba615bab7758cc78e5924cf9",
+    "passed": true,
+    "output": "propext\nclassical.choice\nquot.sound\n"
+  },
+  {
+    "index": 37,
+    "name": "polynomial.content_eq_gcd_leading_coeff_content_erase_lead",
+    "file": "ring_theory/polynomial/content.lean",
+    "line": 176,
+    "last": 187,
+    "sha256": "7b2624e4a8c08284f1307c528ccae9498f4c9efc9399e1c7e886f2fede7672a0",
+    "passed": true,
+    "output": "propext\nquot.sound\nclassical.choice\n"
+  },
+  {
+    "index": 38,
+    "name": "matrix.pow_inv_comm'",
+    "file": "linear_algebra/matrix/fpow.lean",
+    "line": 54,
+    "last": 71,
+    "sha256": "7157568ba467483cfbe13c17776a261772eea311e0adccd9364627e7533433d8",
+    "passed": true,
+    "output": "propext\nquot.sound\nclassical.choice\n"
+  },
+  {
+    "index": 39,
+    "name": "semiconj_by.inv_right'",
+    "file": "algebra/group_with_zero/basic.lean",
+    "line": 963,
+    "last": 974,
+    "sha256": "16f0fca0d35ccc3e97f8c1223581f7bff13c55be97319d9c564cc3137a02a440",
+    "passed": true,
+    "output": "classical.choice\nquot.sound\npropext\n"
+  },
+  {
+    "index": 40,
+    "name": "cardinal.mul_eq_self",
+    "file": "set_theory/cardinal_ordinal.lean",
+    "line": 235,
+    "last": 281,
+    "sha256": "ed3a49d7c5718ba18f638bf8fa00b13b510ff769f22df71c25bfdf075b6d62f5",
+    "passed": true,
+    "output": "propext\nquot.sound\nclassical.choice\n"
+  }
+]

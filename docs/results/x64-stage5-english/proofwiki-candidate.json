@@ -1,0 +1,43 @@
+{
+  "context": 1024,
+  "dtype": "<u2",
+  "eos": 50256,
+  "files": {
+    "NOTICE.txt": "4fad1fffd74a6b19e91f2a0ce2b51a5de8f3b0aa117d7d742ec8f050750f88fb",
+    "dev.bin": "17c8affd8e1677d63b9e4fe26ae7aa77291e530f4451b30bac009df351709967",
+    "dev.jsonl": "3dd1dc71155181a5bd92b231cee4951433dfd8514a86136c9390214fda65b23f",
+    "train.bin": "db686b9bc60cfd5a9d98d48641053319201079b5fa68ea6b161acee959656fc8",
+    "train.jsonl": "a5f5126f77a6fc4f9e6d32d49af97d97e31c7e7052e939fa6a78da1a53b4a090"
+  },
+  "rejected": {
+    "braces": 12,
+    "context": 471,
+    "depth": 2708,
+    "duplicate": 44,
+    "empty equation": 11,
+    "length": 211,
+    "markup": 2870,
+    "math_render": 794,
+    "no_clean_end": 1451,
+    "overlap": 1068,
+    "reserved_or_absent": 3115,
+    "statement": 4788,
+    "unsafe or ambiguous": 514,
+    "unsupported equation": 1634
+  },
+  "seed": 5412,
+  "source_sha256": "5ecbad2ad0078aa679d48d219148a96bca2c9bc2a3c04d8476b7eb725602f5a5",
+  "stats": {
+    "dev": {
+      "math_spans": 3151,
+      "records": 156,
+      "tokens": 63515
+    },
+    "train": {
+      "math_spans": 14162,
+      "records": 720,
+      "tokens": 249625
+    }
+  },
+  "tokenizer": "gpt2"
+}
