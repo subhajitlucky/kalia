@@ -1,0 +1,150 @@
+{
+  "counts": {
+    "fineweb": 420000788,
+    "val_fineweb": 1501097,
+    "val_verified": 289621,
+    "verified": 79999695
+  },
+  "dataset": "kalia-advanced-v1",
+  "eval_reference_windows": 1324705,
+  "files": {
+    "review-fineweb.jsonl": "134e08277b33d450ee46f822830fbb4134c94401082f48a6dcd95a4ad2b5aded",
+    "review-verified.jsonl": "58c386c99b83a43a81764de6c3a76427452f06854ecd50402a6ec36269b855b4",
+    "train.bin": "ad4b45886bf1d7749328b1cfc78222366a8310fe99cf6a30ff58131a12c3e66c",
+    "val.bin": "33f7b6a1f42a115fc96ea6cf5b09e961dde7fe038f7b21fcf683a1b6803fcac6"
+  },
+  "rejections": {
+    "fineweb_eval_overlap": 138
+  },
+  "review_files": {
+    "review-fineweb.jsonl": "134e08277b33d450ee46f822830fbb4134c94401082f48a6dcd95a4ad2b5aded",
+    "review-verified.jsonl": "58c386c99b83a43a81764de6c3a76427452f06854ecd50402a6ec36269b855b4"
+  },
+  "seconds": 842.0811005490001,
+  "sources": {
+    "fineweb": [
+      {
+        "bytes": 2152819114,
+        "file": "sample/10BT/000_00000.parquet",
+        "license": "ODC-By-1.0",
+        "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+        "rows_seen_docs": 83848,
+        "sha256": "b1ba7b2ce4cb5ea6ef42dca40263eabb85f37700d01693a68e9b30a31d78e871",
+        "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/resolve/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT/000_00000.parquet"
+      },
+      {
+        "bytes": 2152222432,
+        "file": "sample/10BT/001_00000.parquet",
+        "license": "ODC-By-1.0",
+        "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+        "rows_seen_docs": 84054,
+        "sha256": "3fcf2dc69cd52503986276d3d2d26a8c356d0f2ea28a0de4fdbda8cf87755693",
+        "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/resolve/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT/001_00000.parquet"
+      },
+      {
+        "bytes": 2151796315,
+        "file": "sample/10BT/002_00000.parquet",
+        "license": "ODC-By-1.0",
+        "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+        "rows_seen_docs": 84823,
+        "sha256": "547ae182d132c9f06b6ce63149567208ea9f57630bfd9b1a2938e504f0c9ebd7",
+        "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/resolve/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT/002_00000.parquet"
+      },
+      {
+        "bytes": 2152437524,
+        "file": "sample/10BT/003_00000.parquet",
+        "license": "ODC-By-1.0",
+        "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+        "rows_seen_docs": 85864,
+        "sha256": "22184e6eb25759ddd97783751ffc73e1705dfa2542e630dae1f2a8bac8ee6ddb",
+        "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/resolve/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT/003_00000.parquet"
+      },
+      {
+        "bytes": 2152338550,
+        "file": "sample/10BT/004_00000.parquet",
+        "license": "ODC-By-1.0",
+        "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+        "rows_seen_docs": 81657,
+        "sha256": "33557ddd87a07a4ae6fcaf7a4789c7b484e5cc0c273ca12a65b74200e6d8748b",
+        "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu/resolve/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT/004_00000.parquet"
+      }
+    ],
+    "verified": {
+      "exact_english": {
+        "cap": 20000000,
+        "file": "exact-english/train.bin",
+        "sha256": "d3d4d6317159be488a80c6b6fa7348ba79c520b8681dae26aeba2faec9bed3f9",
+        "tokens": 19999822
+      },
+      "lean_strict": {
+        "cap": null,
+        "file": "lean-strict/train.bin",
+        "sha256": "3c6669f38536f6adc3871a0b9fc1ddb9516d23ac829446cb5f6a1e9ab5878e15",
+        "tokens": 1216973
+      },
+      "metamath": {
+        "cap": 30000000,
+        "file": "math-1024-train.bin",
+        "sha256": "4f4dd4c91ef7b342ba9258164ddf68cd1137c6d31e76ebe743f42ef23fc5f8ab",
+        "tokens": 29999926
+      },
+      "mix_E": {
+        "cap": null,
+        "file": "mix/E-train.bin",
+        "sha256": "bedc4a55e637562ce0a03062681b006c61e56b89cee55ebea281a50ef3419f51",
+        "tokens": 9385700
+      },
+      "mix_F": {
+        "cap": null,
+        "file": "mix/F-train.bin",
+        "sha256": "c7af41911c77c1326f09be47d84c8309f7f05f73f554454f975dd3847d840157",
+        "tokens": 9225908
+      },
+      "mix_G": {
+        "cap": null,
+        "file": "mix/G-train.bin",
+        "sha256": "c95219a1fd91ec7ac44483372ddf01d71b7f5f9d4666874cba0eea5a5caa6b94",
+        "tokens": 8385211
+      },
+      "mix_I": {
+        "cap": null,
+        "file": "mix/I-train.bin",
+        "sha256": "38024bc8a3b17739ced1960a3357e044ad50fe73131b181fbe7fd8d40b343636",
+        "tokens": 923897
+      },
+      "mix_R": {
+        "cap": null,
+        "file": "mix/R-train.bin",
+        "sha256": "df0393757f16caada25ffcc9500ba8fb758ea82e439f0e4f556fe50f332e141f",
+        "tokens": 317998
+      },
+      "openstax": {
+        "cap": null,
+        "file": "books-01-train.bin",
+        "sha256": "076a0941fb6fa451ec5d3eb2a70a79575af3929511f3c89034b52102f803b983",
+        "tokens": 544260
+      }
+    },
+    "wikitext": {
+      "files": {
+        "test-00000-of-00001": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91",
+        "validation-00000-of-00001": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c"
+      },
+      "revision": "b08601e04326c79dfdd32d625aee71d232d685c3"
+    }
+  },
+  "targets": {
+    "train": {
+      "fineweb": 420000000,
+      "verified": 80000000
+    },
+    "val": {
+      "fineweb": 1500000,
+      "verified": 320000
+    }
+  },
+  "tokenizer": "gpt2",
+  "train_tokens": 500000483,
+  "val_tokens": 1790718,
+  "vocab_size": 50257
+}
