@@ -1,0 +1,137 @@
+{
+  "baselines": {
+    "copy_first": {
+      "correct": 19,
+      "n": 384
+    },
+    "copy_last": {
+      "correct": 8,
+      "n": 384
+    },
+    "copy_last_pairs": {
+      "both_correct": 4,
+      "flip": 168,
+      "pairs": 192
+    },
+    "majority_global": {
+      "answer": "blue",
+      "correct": 4,
+      "n": 384
+    },
+    "majority_stream_oracle": {
+      "A": {
+        "answer": "7",
+        "correct": 2,
+        "n": 48
+      },
+      "B": {
+        "answer": "192.7179",
+        "correct": 1,
+        "n": 48
+      },
+      "C": {
+        "answer": "116",
+        "correct": 2,
+        "n": 48
+      },
+      "D": {
+        "answer": "58.298",
+        "correct": 1,
+        "n": 48
+      },
+      "E": {
+        "answer": "-41/22, 149/66",
+        "correct": 1,
+        "n": 48
+      },
+      "F": {
+        "answer": "18",
+        "correct": 2,
+        "n": 48
+      },
+      "G": {
+        "answer": "blue",
+        "correct": 4,
+        "n": 48
+      },
+      "H": {
+        "answer": "14295/124",
+        "correct": 1,
+        "n": 48
+      }
+    }
+  },
+  "confirmation_ref_windows": 50345,
+  "english": 500,
+  "english_targets": 48000,
+  "files": 11,
+  "methods_by_stream": {
+    "A": [
+      "join",
+      "read",
+      "recover",
+      "repeat",
+      "ungroup",
+      "write"
+    ],
+    "B": [
+      "decimal_compare",
+      "digit_exchange",
+      "fraction_compare",
+      "nearest_value",
+      "round_multiple",
+      "signed_rank"
+    ],
+    "C": [
+      "add",
+      "divide",
+      "multiply",
+      "remainder_div",
+      "subtract",
+      "two_operations"
+    ],
+    "D": [
+      "decimal_difference",
+      "decimal_product",
+      "fraction_quotient",
+      "fraction_sum",
+      "reverse_discount",
+      "successive_percent"
+    ],
+    "E": [
+      "absolute_linear",
+      "clear_denominators",
+      "distribute_linear",
+      "linear_both_sides",
+      "quadratic_factors",
+      "system_elimination"
+    ],
+    "F": [
+      "cost_intersection",
+      "row_equation",
+      "rye_fraction",
+      "ticket_mix",
+      "two_speeds"
+    ],
+    "G": [
+      "cart_order",
+      "prerequisite_closure",
+      "report_consistency",
+      "room_exclusion",
+      "tag_colors"
+    ],
+    "H": [
+      "cart_coupling",
+      "conveyor_timing",
+      "echo_range",
+      "lift_efficiency",
+      "screw_encoder",
+      "stereo_depth"
+    ]
+  },
+  "pairs": 192,
+  "questions": 384,
+  "seconds": 15.531233676999989,
+  "status": "passed",
+  "unique_question_hashes": 384
+}

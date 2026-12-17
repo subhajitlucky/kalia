@@ -1,0 +1,146 @@
+{
+  "baselines": {
+    "copy_first": {
+      "correct": 19,
+      "n": 384
+    },
+    "copy_last": {
+      "correct": 8,
+      "n": 384
+    },
+    "copy_last_pairs": {
+      "both_correct": 4,
+      "flip": 168,
+      "pairs": 192
+    },
+    "majority_global": {
+      "answer": "blue",
+      "correct": 4,
+      "n": 384
+    },
+    "majority_stream_oracle": {
+      "A": {
+        "answer": "7",
+        "correct": 2,
+        "n": 48
+      },
+      "B": {
+        "answer": "192.7179",
+        "correct": 1,
+        "n": 48
+      },
+      "C": {
+        "answer": "116",
+        "correct": 2,
+        "n": 48
+      },
+      "D": {
+        "answer": "58.298",
+        "correct": 1,
+        "n": 48
+      },
+      "E": {
+        "answer": "-41/22, 149/66",
+        "correct": 1,
+        "n": 48
+      },
+      "F": {
+        "answer": "18",
+        "correct": 2,
+        "n": 48
+      },
+      "G": {
+        "answer": "blue",
+        "correct": 4,
+        "n": 48
+      },
+      "H": {
+        "answer": "14295/124",
+        "correct": 1,
+        "n": 48
+      }
+    }
+  },
+  "counts": {
+    "draws": 2,
+    "english": 500,
+    "english_targets": 48000,
+    "pairs": 192,
+    "pairs_per_stream_per_draw": 12,
+    "per_stream": {
+      "A": 48,
+      "B": 48,
+      "C": 48,
+      "D": 48,
+      "E": 48,
+      "F": 48,
+      "G": 48,
+      "H": 48
+    },
+    "prompts": 384
+  },
+  "exclusions": {
+    "confirmation_refs_sha": "8b2fa64090ac92151172be0c73ecb567e9c13cd0294ee37a62e80de61e1e062e",
+    "confirmation_refs_windows": 50345,
+    "existing_question_hashes_checked": 1604384,
+    "phase3_refs": "b01aa76b1b052420d5dd4c8b4cd0a59f5ce731006aefd2bc7eddcc3607c2bd19",
+    "prior_refs_windows": 43245110,
+    "prose_reference_windows": 43295506,
+    "rejections": {
+      "degenerate": 77,
+      "english_reference_overlap": 0,
+      "method": 1899,
+      "qhash": 11,
+      "same_answer": 4
+    }
+  },
+  "files": {
+    "english.jsonl": "acf653c97fcb01883134112cad6e7988d6dbeaa63ae5d87e1d680be4b65d72ae",
+    "phase4-refs.bin": "8b2fa64090ac92151172be0c73ecb567e9c13cd0294ee37a62e80de61e1e062e",
+    "questions.jsonl": "facafd4151ee1062bcee8b58e0bb25edb16a3e3077363d8fe39757f32522653f",
+    "review-A.txt": "ddb927d737895bd7b63313ab49990ab4c0cfcce68a26db6528c88a2547e51e5d",
+    "review-B.txt": "d43457e14fe67eafa178a43c0cb07946c59734347991e1d7d8a72a8638988cf7",
+    "review-C.txt": "bf862b004fc32283013ccc7a5dc3fdaee9a2f863863aacb623920d0620b265e5",
+    "review-D.txt": "ca268c6b795b491c20be0bc51b646fc2013ea531c6446fe2389f7180e3f1a70e",
+    "review-E.txt": "eb2c167bf174452d8806d2b90b7478340a5a50681c3a17b527a9a0c4ba3a9ba8",
+    "review-F.txt": "a34fba7095d1d9b895d389670a3336beeb87a753a1d8bc5c0dcb7de102816608",
+    "review-G.txt": "b17461c29cdccf5086f03c7692236d2079641b4cc4196d1981d7bfe39ff6886b",
+    "review-H.txt": "b411ab4d9588fc71915bc70fdb65df77bfa7704bfc234504486f8e4b6c438aaf"
+  },
+  "protocol": "docs/preregistrations/2026-12-17-x64-phase4-direct-answer.md",
+  "seconds": 274.523539167,
+  "seeds": {
+    "english": 62318,
+    "question_base": {
+      "A-d0": 950000000,
+      "A-d1": 960000000,
+      "B-d0": 960000000,
+      "B-d1": 970000000,
+      "C-d0": 970000000,
+      "C-d1": 980000000,
+      "D-d0": 980000000,
+      "D-d1": 990000000,
+      "E-d0": 990000000,
+      "E-d1": 1000000000,
+      "F-d0": 1000000000,
+      "F-d1": 1010000000,
+      "G-d0": 1010000000,
+      "G-d1": 1020000000,
+      "H-d0": 1020000000,
+      "H-d1": 1030000000
+    }
+  },
+  "sources": {
+    "books": "076a0941fb6fa451ec5d3eb2a70a79575af3929511f3c89034b52102f803b983",
+    "exact": "d3d4d6317159be488a80c6b6fa7348ba79c520b8681dae26aeba2faec9bed3f9",
+    "lean": "3c6669f38536f6adc3871a0b9fc1ddb9516d23ac829446cb5f6a1e9ab5878e15",
+    "math": "4f4dd4c91ef7b342ba9258164ddf68cd1137c6d31e76ebe743f42ef23fc5f8ab",
+    "mix": "bedc4a55e637562ce0a03062681b006c61e56b89cee55ebea281a50ef3419f51",
+    "phase1_refs": "3b34b7f5cab349680f3019e04d049198903e9d7b030ff8cc94bb6e63db4b08ad",
+    "phase1c": "bd7dce8755c1cee96bc782e4bea14de662b2332d0820304446a76b347bbb4ec5",
+    "phase3_refs": "b01aa76b1b052420d5dd4c8b4cd0a59f5ce731006aefd2bc7eddcc3607c2bd19",
+    "pilot": "757899e3ab466250ec4a299a011c33aa72162051acd4f4be998dded769e92f8b",
+    "wiki": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+  },
+  "wording_limitation": "same eight procedural template families as Phase 1C training; fresh seeds, operands, combinations and exact records only; not out-of-template transfer"
+}
