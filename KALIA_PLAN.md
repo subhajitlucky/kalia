@@ -1,6 +1,6 @@
 # Kalia · one foundation, four weeks
 
-**17 December 2026 · Step 5 · Phase 1C audited; Phase 2 curriculum 5e-6 passed fallback rule; Phase 3 confirmation failed; Phase 4 direct-answer/answer-masked fix failed the frozen rule. The user then authorized a new autonomous effort to improve a 150M model with a high-quality dataset; Kalia-Advanced-v1 is built and the first bounded continued-pretraining session from frozen X64 is running under [the new plan](docs/plans/2026-12-17-kalia-advanced-v1.md).** Original X64 remains preserved and unchanged; prior failed checkpoints are not promoted. No bulk training or publication beyond the bounded new continuation until held-out evaluation and retention checks pass.
+**18 December 2026 · Step 5 · Phase 1C audited; Phase 2 fallback passed; Phase 3 and Phase 4 fresh confirmations failed; Kalia-Advanced-v1 500M-token continuation completed all 3 sessions to step 5800 but did not improve reliably on fixed-val and regressed fresh confirmation answer NLL by ~0.32 nats on both suites. Retain original X64; do not promote; no further training without a new hypothesis.** [Advanced-v1 result](docs/plans/2026-12-17-kalia-advanced-v1.md) · [Evaluation](docs/results/kalia-advanced-v1/eval.json). Original X64 remains preserved and unchanged; training paused.
 
 ## Assets worth preserving
 

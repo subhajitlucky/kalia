@@ -28,3 +28,21 @@ CPU baseline kernel `subhajitlucky/kalia-advanced-v1-baseline` v1 completed in 5
 ## Expected scope
 
 At the measured X64 rate (~6.7k tokens/s on dual T4), 500M tokens is about 20.7 training hours. The first session is intentionally bounded to the free-tier quota; additional quota/sessions extend only after held-out validation improves.
+
+
+## Result and decision · 18 December 2026
+
+Three bounded dual-T4 sessions completed from frozen X64: session 1 to step 5159 (`489bd1b0…`), session 2 to step 5512 (`64eace00…`), session 3 to **step 5800** (`64d2efe5…`, final checkpoint 1.29 GB). Validation logs: step 5000 2.8839, 5250 2.9070, 5500 2.8823, 5750 2.9203 on randomized validation batches.
+
+Fixed-window evaluation (`docs/results/kalia-advanced-v1/eval.json`, private GPU kernel `kalia-advanced-v1-eval` v1):
+
+| Check | X64 | Candidate | Difference (95% paired interval) |
+|---|---:|---:|---:|
+| Fixed 100-window val loss | 2.94133 | 2.93534 | +0.00598 [−0.10511, +0.11147] |
+| Phase 1 English loss | 4.50715 | 4.49636 | +0.01079 [−0.00132, +0.02255] (guard passes) |
+| Phase 3 confirmation NLL | 6.7121 | 7.0349 | **−0.3228 [−0.4679, −0.1883]** |
+| Phase 3 exact answers | 1/384 | 0/384 | −0.26 pp |
+| Phase 4 confirmation NLL | 6.6705 | 6.9944 | **−0.3239 [−0.4666, −0.1887]** |
+| Phase 4 exact answers | 1/384 | 0/384 | −0.26 pp |
+
+The held-out loss improvement is tiny and its interval includes zero; English retention is slightly better, but fresh generated-answer NLL regressed significantly on both independent confirmation suites (mostly C/F/G streams). **Decision: do not promote the Advanced-v1 final checkpoint; retain original X64. No release or further scaling without a new hypothesis.** The single-pass 500M-token FineWeb-heavy continuation is not a reliable improvement.
