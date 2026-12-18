@@ -1,0 +1,79 @@
+{
+  "arc_challenge": {
+    "alias": "arc_challenge",
+    "acc,none": 0.2175767918088737,
+    "acc_stderr,none": 0.012057262020972428,
+    "acc_norm,none": 0.2525597269624573,
+    "acc_norm_stderr,none": 0.012696728980207687,
+    "kalia_scoring": "windowed-all-targets-v1",
+    "kalia_tokenization": "joint-context-continuation-v2"
+  },
+  "arc_easy": {
+    "alias": "arc_easy",
+    "acc,none": 0.5035,
+    "acc_stderr,none": 0.011182862030875674,
+    "acc_norm,none": 0.4545,
+    "acc_norm_stderr,none": 0.011136735987003647,
+    "kalia_scoring": "windowed-all-targets-v1",
+    "kalia_tokenization": "joint-context-continuation-v2"
+  },
+  "boolq": {
+    "alias": "boolq",
+    "acc,none": 0.5895,
+    "acc_stderr,none": 0.011002518016406547,
+    "kalia_scoring": "windowed-all-targets-v1",
+    "kalia_tokenization": "joint-context-continuation-v2"
+  },
+  "hellaswag": {
+    "alias": "hellaswag",
+    "acc,none": 0.332,
+    "acc_stderr,none": 0.010532970698519384,
+    "acc_norm,none": 0.39,
+    "acc_norm_stderr,none": 0.010909147755547919,
+    "kalia_scoring": "windowed-all-targets-v1",
+    "kalia_tokenization": "joint-context-continuation-v2"
+  },
+  "lambada_openai": {
+    "alias": "lambada_openai",
+    "perplexity,none": 84.3064603482566,
+    "perplexity_stderr,none": 6.339185529900604,
+    "acc,none": 0.2865,
+    "acc_stderr,none": 0.01011236891151135,
+    "kalia_scoring": "windowed-all-targets-v1",
+    "kalia_tokenization": "joint-context-continuation-v2"
+  },
+  "openbookqa": {
+    "alias": "openbookqa",
+    "acc,none": 0.18,
+    "acc_stderr,none": 0.017198592476314237,
+    "acc_norm,none": 0.3,
+    "acc_norm_stderr,none": 0.020514426225627987,
+    "kalia_scoring": "windowed-all-targets-v1",
+    "kalia_tokenization": "joint-context-continuation-v2"
+  },
+  "piqa": {
+    "alias": "piqa",
+    "acc,none": 0.6305767138193689,
+    "acc_stderr,none": 0.011260988628572235,
+    "acc_norm,none": 0.6224156692056583,
+    "acc_norm_stderr,none": 0.011310782787145712,
+    "kalia_scoring": "windowed-all-targets-v1",
+    "kalia_tokenization": "joint-context-continuation-v2"
+  },
+  "sciq": {
+    "alias": "sciq",
+    "acc,none": 0.739,
+    "acc_stderr,none": 0.013895037677965183,
+    "acc_norm,none": 0.651,
+    "acc_norm_stderr,none": 0.015080663991563052,
+    "kalia_scoring": "windowed-all-targets-v1",
+    "kalia_tokenization": "joint-context-continuation-v2"
+  },
+  "winogrande": {
+    "alias": "winogrande",
+    "acc,none": 0.5130228887134964,
+    "acc_stderr,none": 0.014047718393997596,
+    "kalia_scoring": "windowed-all-targets-v1",
+    "kalia_tokenization": "joint-context-continuation-v2"
+  }
+}
