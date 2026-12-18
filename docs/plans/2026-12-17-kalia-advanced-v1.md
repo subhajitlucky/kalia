@@ -46,3 +46,10 @@ Fixed-window evaluation (`docs/results/kalia-advanced-v1/eval.json`, private GPU
 | Phase 4 exact answers | 1/384 | 0/384 | −0.26 pp |
 
 The held-out loss improvement is tiny and its interval includes zero; English retention is slightly better, but fresh generated-answer NLL regressed significantly on both independent confirmation suites (mostly C/F/G streams). **Decision: do not promote the Advanced-v1 final checkpoint; retain original X64. No release or further scaling without a new hypothesis.** The single-pass 500M-token FineWeb-heavy continuation is not a reliable improvement.
+
+
+## Additional X64 continuation · Kalia-Advanced-v2 · 18 December 2026
+
+After user request to do more training on X64, built **Kalia-Advanced-v2** (499,999,189 train tokens) as 60% Advanced-v1 (249,999,290 FineWeb-Edu + 49,999,899 verified math/STEM) + 40% deterministic replay from the original X64 v2b corpus (200,000,000 tokens, SHA `313fc7ba…`), with 2,998,118 validation tokens (Advanced-v1 holdout + original v2b validation). `data-kernel` `kalia-advanced-v2-data` v1 completed in 67.7 s.
+
+Started `kalia-advanced-v2-train` v1 from frozen X64 with a fresh relative cosine (`rewarm:true`, 999 steps, warmup 50, AdamW peak 5e-5, Muon peak 0.002, floor 0.1, batch 524,288 tokens/step, checkpoint every 20 min). A persistent chain script will automatically launch sessions 2 and 3 from the saved checkpoints to reach 999 steps. Final promotion still requires fixed-val improvement and nine-task/confirmation retention.

@@ -1,0 +1,28 @@
+{
+  "dataset": "kalia-advanced-v2",
+  "files": {
+    "train_bin": "89683dce81cc23c56abf788ac4bd5942a865909f368ed5773c8f8475032afa40",
+    "val_bin": "fc7fe5d8f198c6b03bc4027bebb356dc9bcae8f5a50e81459d897efd0c2c97fc"
+  },
+  "mix": {
+    "advanced_fineweb": 249999290,
+    "advanced_share": 0.5999993511989477,
+    "advanced_verified": 49999899,
+    "replay_chunks": 200,
+    "replay_share": 0.40000064880105235,
+    "replay_v2b": 200000000
+  },
+  "seconds": 67.70391216799999,
+  "sources": {
+    "advanced_train": "ad4b45886bf1d7749328b1cfc78222366a8310fe99cf6a30ff58131a12c3e66c",
+    "advanced_v1_manifest_sha": null,
+    "advanced_val": "33f7b6a1f42a115fc96ea6cf5b09e961dde7fe038f7b21fcf683a1b6803fcac6",
+    "v2b_train": "313fc7bac2a4225085ff3e59fe787a970c6a6cf83dc70aeb6dab754843a82027",
+    "v2b_train_tokens": 2400000000,
+    "v2b_val": "625f8e5fdeae0f37b519fd6b898fd0c482ee6e7643899e0b4fe44eec64f464bc",
+    "v2b_val_tokens": 10000000
+  },
+  "tokenizer": "gpt2",
+  "train_tokens": 499999189,
+  "val_tokens": 2998118
+}

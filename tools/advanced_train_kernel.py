@@ -19,8 +19,9 @@ def find_match(root, name, digest):
 ROOT = Path('/kaggle/working')
 CODE = ROOT / 'code'
 DATA_MANIFEST = json.loads((CODE / 'advanced_manifest.json').read_text())
-TRAIN_SHA = DATA_MANIFEST['files']['train.bin']
-VAL_SHA = DATA_MANIFEST['files']['val.bin']
+files_meta = DATA_MANIFEST['files']
+TRAIN_SHA = files_meta.get('train.bin') or files_meta['train_bin']
+VAL_SHA = files_meta.get('val.bin') or files_meta['val_bin']
 train_path = find_match(Path('/kaggle/input'), 'train.bin', TRAIN_SHA)
 val_path = find_match(Path('/kaggle/input'), 'val.bin', VAL_SHA)
 assert train_path.parent == val_path.parent
